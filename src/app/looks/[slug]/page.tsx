@@ -8,6 +8,10 @@ import { Wardrobe } from "@/components/Wardrobe";
 import { articleUrl, shops } from "@/lib/shops";
 import { getEvents, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
 
+// La page attend de connaître le look avant de s'afficher (et renvoie une
+// vraie erreur 404 pour un look inconnu).
+export const instant = false;
+
 // Les looks d'exemple sont connus d'avance : leurs pages sont préparées à l'avance.
 export async function generateStaticParams() {
   const looks = await getLooks();
@@ -63,7 +67,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#ece4d6" }}
         >
           <Wardrobe articles={look.articles} size="large" animateIn />
-          <p className="pb-3 pt-2 text-center font-hand text-xl text-ink/60">Passe la souris sur les cintres…</p>
+          <p className="pb-3 pt-2 text-center font-hand text-xl text-ink/60">Fais bouger les cintres…</p>
         </div>
 
         <div>

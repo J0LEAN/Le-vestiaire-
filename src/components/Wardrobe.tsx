@@ -10,8 +10,8 @@ type Size = "card" | "large";
 // Largeur d'un vêtement selon le nombre de pièces sur le portant (en % du vestiaire).
 const hangWidth = [0, 52, 42, 34, 29, 25, 22];
 const sizes: Record<Size, { scale: number; shelf: number; height: string }> = {
-  card: { scale: 1, shelf: 25, height: "min-h-[19rem]" },
-  large: { scale: 1, shelf: 20, height: "min-h-[22rem] sm:min-h-[25rem]" },
+  card: { scale: 1, shelf: 25, height: "min-h-[15rem] sm:min-h-[19rem]" },
+  large: { scale: 1, shelf: 20, height: "min-h-[17rem] sm:min-h-[25rem]" },
 };
 
 export function Wardrobe({

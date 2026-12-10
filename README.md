@@ -6,7 +6,8 @@ Site de looks : chaque look est une tenue composée d'articles, classée par sty
 
 - **Next.js 16** (App Router, TypeScript) : le site.
 - **Tailwind CSS 4** : la mise en forme. Palette dans `src/app/globals.css` (`cream`, `ink`, `rose`, `sand`).
-- Polices : Playfair Display (titres, `font-serif`) et Inter (texte).
+- Polices : Bricolage Grotesque (titres, `font-serif`), Instrument Sans (texte) et Caveat (écriture des tickets, `font-hand`).
+- Les vêtements sont des dessins SVG (`src/components/Garment.tsx`) accrochés sur un portant (`src/components/Wardrobe.tsx`). Chaque article choisit une forme (`shape`), une couleur et un motif.
 - Hébergement prévu : Vercel (gratuit pour démarrer).
 - **Postgres** : la base de données (comptes, « j'aime », tenues enregistrées). N'importe quel hébergeur Postgres convient, par exemple Neon, qui s'ajoute en un clic depuis Vercel.
 - **Better Auth** : les comptes (inscription et connexion par e-mail et mot de passe).
@@ -21,11 +22,13 @@ Site de looks : chaque look est une tenue composée d'articles, classée par sty
 | `src/app/actions/` | Ce qui se passe quand on clique : connexion, inscription, déconnexion, j'aime, enregistrer. |
 | `scripts/setup-db.mjs` | Crée les tables de la base (`npm run db:setup`). |
 | `src/lib/looks.ts` | Le seul point d'accès aux données (`getLooks`, `getLookBySlug`, `getStyles`, `getEvents`). Les pages n'importent jamais `src/data` directement : le jour où on branche une base de données, seul ce fichier change. |
-| `src/data/` | Looks, styles et événements d'exemple (provisoires). |
+| `src/data/` | 50 looks d'exemple, styles et événements (provisoires). |
+| `src/lib/shops.ts` | Les boutiques (ASOS, Amazon, Kiabi, Zara, H&M, La Redoute, Decathlon, Vinted) et leurs liens de recherche. |
+| `src/lib/trending.ts` | Le classement des tenues tendance. |
 | `src/components/` | Morceaux réutilisables : en-tête, pied de page, carte de look. |
 | `src/app/` | Les pages. `page.tsx` = l'accueil. |
 
-Pages : `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`, `/inscription`, `/mes-tenues` (les looks enregistrés).
+Pages : `/tendances` (classement de la semaine), `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`, `/inscription`, `/mes-tenues` (les looks enregistrés).
 
 Le cœur et le marque-page d'un look sont dans `src/components/LookActions.tsx` : il suffit d'y passer le look (`<LookActions look={look} />`). Sans compte, un clic envoie vers la connexion puis ramène sur la page.
 
