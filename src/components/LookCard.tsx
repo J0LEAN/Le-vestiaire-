@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArticleSwatch } from "@/components/ArticleSwatch";
+import { LookActions } from "@/components/LookActions";
 import type { Event, Look, Style } from "@/lib/types";
 
 export function LookCard({
@@ -33,13 +34,7 @@ export function LookCard({
             </h3>
             <p className="mt-1 text-sm text-ink/60">{look.articles.length} articles</p>
           </div>
-          {/* Compteur provisoire : le bouton "j'aime" arrive avec les comptes. */}
-          <span className="flex shrink-0 items-center gap-1 text-sm text-rose" aria-label={`${look.likes} j'aime`}>
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-              <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z" />
-            </svg>
-            {look.likes}
-          </span>
+          <LookActions look={look} />
         </div>
         <ul className="flex flex-wrap gap-1.5">
           {tags.map((tag) => (

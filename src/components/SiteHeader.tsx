@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserMenu } from "@/components/UserMenu";
 
 export function SiteHeader() {
   return (
@@ -12,13 +13,7 @@ export function SiteHeader() {
           <Link href="/#styles" className="hover:text-rose">Styles</Link>
           <Link href="/#evenements" className="hover:text-rose">Événements</Link>
         </nav>
-        {/* Bouton provisoire : la connexion arrive avec les comptes. */}
-        <Link
-          href="/connexion"
-          className="rounded-full border border-ink px-4 py-1.5 text-sm transition hover:bg-ink hover:text-cream"
-        >
-          Se connecter
-        </Link>
+        <UserMenu />
       </div>
     </header>
   );
