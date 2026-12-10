@@ -25,9 +25,7 @@ Site de looks : chaque look est une tenue composée d'articles, classée par sty
 | `src/components/` | Morceaux réutilisables : en-tête, pied de page, carte de look. |
 | `src/app/` | Les pages. `page.tsx` = l'accueil. |
 
-Pages des comptes : `/connexion`, `/inscription`, `/mes-tenues` (les looks enregistrés).
-
-Pages prévues, pas encore créées : `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look).
+Pages : `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`, `/inscription`, `/mes-tenues` (les looks enregistrés).
 
 Le cœur et le marque-page d'un look sont dans `src/components/LookActions.tsx` : il suffit d'y passer le look (`<LookActions look={look} />`). Sans compte, un clic envoie vers la connexion puis ramène sur la page.
 
