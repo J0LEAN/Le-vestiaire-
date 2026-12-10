@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife } from "next/cache";
 import { cache } from "react";
 import { getCurrentUser } from "@/lib/auth";
 import { isDatabaseConfigured, pool } from "@/lib/db";
@@ -79,4 +80,22 @@ export async function getSavedLookIds(userId: string): Promise<string[]> {
     [userId],
   );
   return rows.map((r) => r.look_id);
+}
+
+// Nombre de "j'aime" par look : sur les 7 derniers jours et au total.
+// Pas lié à la personne connectée, donc gardé en cache quelques minutes.
+export async function getLikeStats(): Promise<{ week: Record<string, number>; total: Record<string, number> }> {
+  "use cache";
+  cacheLife("minutes");
+  if (!isDatabaseConfigured) return { week: {}, total: {} };
+  const { rows } = await pool.query<{ look_id: string; week: string; total: string }>(
+    `select look_id,
+            count(*) filter (where created_at > now() - interval '7 days') as week,
+            count(*) as total
+       from look_like group by look_id`,
+  );
+  return {
+    week: Object.fromEntries(rows.map((r) => [r.look_id, Number(r.week)])),
+    total: Object.fromEntries(rows.map((r) => [r.look_id, Number(r.total)])),
+  };
 }

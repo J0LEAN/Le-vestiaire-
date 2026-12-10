@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 export default function LooksPage({ searchParams }: PageProps<"/looks">) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="font-serif text-4xl sm:text-5xl">Les looks</h1>
-      <p className="mt-3 max-w-xl text-ink/70">
+      <p className="font-hand text-2xl text-rose">Tous les portants</p>
+      <h1 className="font-serif text-5xl font-extrabold tracking-tight sm:text-6xl">Les looks</h1>
+      <p className="mt-3 max-w-xl text-lg text-ink/70">
         Choisis un style, une occasion, ou les deux, pour trouver la tenue qu&apos;il te faut.
       </p>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement des looks…</p>}>
@@ -45,7 +46,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
 
   return (
     <>
-      <div className="mt-8 rounded-2xl bg-white p-5 ring-1 ring-ink/5">
+      <div className="mt-8 rounded-[1.5rem] border-2 border-ink bg-white p-5">
         <LookFilters styles={styles} events={events} activeStyle={style?.slug} activeEvent={event?.slug} />
       </div>
 
@@ -70,7 +71,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
         </div>
       ) : (
         <div className="mt-4 rounded-2xl border border-dashed border-ink/20 px-6 py-16 text-center">
-          <p className="font-serif text-2xl">Aucun look pour cette combinaison… pour l&apos;instant.</p>
+          <p className="font-serif text-2xl font-bold">Aucun look pour cette combinaison… pour l&apos;instant.</p>
           <p className="mt-2 text-ink/60">Essaie un autre style ou une autre occasion.</p>
           <Link
             href="/looks"

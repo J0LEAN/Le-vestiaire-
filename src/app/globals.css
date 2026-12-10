@@ -1,16 +1,123 @@
 @import "tailwindcss";
 
-/* Palette du site : crème, encre, rose poudré et sable. */
+/* Palette du vestiaire : papier crème, encre, rouge tomate, vert mousse,
+   jaune beurre et bois du portant. (rose = la couleur d'accent, gardée sous
+   ce nom pour que toutes les pages suivent.) */
 @theme inline {
-  --color-cream: #faf7f2;
-  --color-ink: #1f1b18;
-  --color-rose: #b5525c;
-  --color-sand: #efe6da;
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --color-cream: #f3ece0;
+  --color-ink: #1f1c19;
+  --color-rose: #d94a2b;
+  --color-sand: #e8dcc8;
+  --color-moss: #2f4a3c;
+  --color-butter: #f2c14e;
+  --color-blush: #f1c9bd;
+  --color-wood: #b9824f;
+  --font-sans: var(--font-instrument);
+  --font-serif: var(--font-bricolage); /* titres */
+  --font-hand: var(--font-caveat); /* écriture des étiquettes */
 }
 
 body {
   background: var(--color-cream);
   color: var(--color-ink);
+}
+
+/* Grain de papier, très léger */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ——— Le portant ——— */
+.rail {
+  background: linear-gradient(180deg, #d9a36d 0%, #b9824f 45%, #8f5d33 100%);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.shelf {
+  background: linear-gradient(180deg, #c99263 0%, #a8713f 60%, #85562f 100%);
+  box-shadow: 0 6px 10px -6px rgba(60, 35, 15, 0.45);
+}
+
+/* Les cintres se balancent au survol de la carte */
+@keyframes swing {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(5deg); }
+  45% { transform: rotate(-3.5deg); }
+  65% { transform: rotate(2deg); }
+  85% { transform: rotate(-0.8deg); }
+  100% { transform: rotate(0deg); }
+}
+.hanger {
+  transform-origin: 50% 2px;
+}
+.group:hover .hanger,
+.hanger:hover {
+  animation: swing 1.6s ease-out;
+}
+
+/* Les vêtements glissent sur le portant à l'arrivée */
+@keyframes slide-on-rail {
+  from { transform: translateX(-60px) rotate(-6deg); opacity: 0; }
+  60% { transform: translateX(4px) rotate(2deg); opacity: 1; }
+  to { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+.slide-on-rail {
+  animation: slide-on-rail 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Léger balancement permanent (accueil) */
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+.sway {
+  transform-origin: 50% 2px;
+  animation: sway 5s ease-in-out infinite;
+}
+
+/* Bandeau des boutiques qui défile */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Le cœur qui bondit */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.45); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heart-pop 0.45s ease-out;
+}
+@keyframes burst {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+.burst {
+  animation: burst 0.6s ease-out forwards;
+}
+
+/* Le ticket de vestiaire */
+.ticket {
+  --notch: 7px;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanger, .group:hover .hanger, .slide-on-rail, .sway, .marquee, .heart-pop, .burst {
+    animation: none !important;
+  }
 }

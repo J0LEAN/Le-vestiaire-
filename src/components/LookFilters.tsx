@@ -19,8 +19,8 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
         aria-current={active ? "page" : undefined}
         className={
           active
-            ? "block rounded-full bg-ink px-4 py-1.5 text-sm text-cream"
-            : "block rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm transition hover:border-ink"
+            ? "block rounded-full border-2 border-ink bg-ink px-4 py-1.5 text-sm font-medium text-cream"
+            : "block rounded-full border-2 border-ink/15 bg-white px-4 py-1.5 text-sm font-medium transition hover:border-ink hover:bg-butter"
         }
       >
         {children}
