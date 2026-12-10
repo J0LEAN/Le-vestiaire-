@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Palette du site : crème, encre, rose poudré et sable. */
+@theme inline {
+  --color-cream: #faf7f2;
+  --color-ink: #1f1b18;
+  --color-rose: #b5525c;
+  --color-sand: #efe6da;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
