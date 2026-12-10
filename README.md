@@ -19,7 +19,7 @@ Site de looks : chaque look est une tenue composée d'articles, classée par sty
 | `src/components/` | Morceaux réutilisables : en-tête, pied de page, carte de look. |
 | `src/app/` | Les pages. `page.tsx` = l'accueil. |
 
-Pages prévues, pas encore créées : `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`.
+Pages : `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look). Prévue : `/connexion`.
 
 ## Lancer le site sur un ordinateur
 
