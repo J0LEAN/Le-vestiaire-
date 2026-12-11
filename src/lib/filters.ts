@@ -1,0 +1,73 @@
+import type { ColorFamily, Look, Material } from "@/lib/types";
+
+// Libellés et pastilles des filtres « couleur », « matière » et « budget ».
+
+export const colorFilters: { slug: ColorFamily; name: string; swatch: string }[] = [
+  { slug: "noir", name: "Noir", swatch: "#1c1c1c" },
+  { slug: "blanc", name: "Blanc & crème", swatch: "#f6f2e8" },
+  { slug: "beige", name: "Beige & camel", swatch: "#d2b48c" },
+  { slug: "marron", name: "Marron", swatch: "#6b4430" },
+  { slug: "gris", name: "Gris", swatch: "#8a8a8a" },
+  { slug: "bleu", name: "Bleu & jean", swatch: "#5d7fa8" },
+  { slug: "vert", name: "Vert", swatch: "#4f7a52" },
+  { slug: "rose", name: "Rose", swatch: "#f1a7b8" },
+  { slug: "rouge", name: "Rouge & bordeaux", swatch: "#8e2232" },
+  { slug: "violet", name: "Violet", swatch: "#7d5a9e" },
+  { slug: "jaune", name: "Jaune", swatch: "#f0d870" },
+  { slug: "dore", name: "Doré & argenté", swatch: "linear-gradient(135deg,#e8c66a,#c9cbd0)" },
+];
+
+export const materialFilters: { slug: Material; name: string }[] = [
+  { slug: "coton", name: "Coton" },
+  { slug: "jean", name: "Jean" },
+  { slug: "maille", name: "Maille" },
+  { slug: "laine", name: "Laine" },
+  { slug: "satin", name: "Satin" },
+  { slug: "dentelle-tulle", name: "Dentelle & tulle" },
+  { slug: "fluide", name: "Viscose & lyocell" },
+  { slug: "cuir", name: "Cuir & daim" },
+  { slug: "similicuir", name: "Similicuir" },
+  { slug: "paille", name: "Paille" },
+  { slug: "synthetique", name: "Polyester & synthétique" },
+];
+
+// Budget = prix total du look (toutes les pièces).
+export const budgetFilters: { slug: string; name: string; min: number; max: number }[] = [
+  { slug: "moins-100", name: "Moins de 100 €", min: 0, max: 100 },
+  { slug: "100-150", name: "100 à 150 €", min: 100, max: 150 },
+  { slug: "150-250", name: "150 à 250 €", min: 150, max: 250 },
+  { slug: "plus-250", name: "Plus de 250 €", min: 250, max: Infinity },
+];
+
+export function lookTotal(look: Look): number {
+  return Math.round(look.articles.reduce((sum, a) => sum + (a.price ?? 0), 0) * 100) / 100;
+}
+
+export function colorName(slug?: string) {
+  return colorFilters.find((c) => c.slug === slug)?.name;
+}
+
+export function materialName(slug?: string) {
+  return materialFilters.find((m) => m.slug === slug)?.name;
+}
+
+export type LookFilter = {
+  style?: string;
+  event?: string;
+  color?: string;
+  material?: string;
+  budget?: string;
+};
+
+export function matchesFilter(look: Look, filter: LookFilter): boolean {
+  if (filter.style && !look.styles.includes(filter.style)) return false;
+  if (filter.event && !look.events.includes(filter.event)) return false;
+  if (filter.color && !look.articles.some((a) => a.colorFamily === filter.color)) return false;
+  if (filter.material && !look.articles.some((a) => a.material === filter.material)) return false;
+  if (filter.budget) {
+    const range = budgetFilters.find((b) => b.slug === filter.budget);
+    const total = lookTotal(look);
+    if (range && (total < range.min || total >= range.max)) return false;
+  }
+  return true;
+}

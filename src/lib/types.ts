@@ -67,6 +67,52 @@ export type ShopId =
   | "decathlon"
   | "vinted";
 
+// Familles de couleurs et de matières utilisées par les filtres.
+export type ColorFamily =
+  | "noir"
+  | "blanc"
+  | "beige"
+  | "marron"
+  | "gris"
+  | "bleu"
+  | "vert"
+  | "rose"
+  | "rouge"
+  | "violet"
+  | "jaune"
+  | "dore";
+
+export type Material =
+  | "coton"
+  | "jean"
+  | "maille"
+  | "laine"
+  | "satin"
+  | "dentelle-tulle"
+  | "fluide"
+  | "cuir"
+  | "similicuir"
+  | "paille"
+  | "synthetique"
+  | "autre";
+
+// Un vrai article vendu en ligne (voir src/data/products.ts).
+export type Product = {
+  id: string;
+  name: string;
+  shop: ShopId;
+  url: string; // page produit exacte, SANS paramètre d'affiliation (ajouté par src/lib/affiliate.ts)
+  imageUrl: string; // photo fournie par la boutique
+  price: number; // en euros, relevé à la date du catalogue
+  shape: Shape; // dessin de secours si la photo ne charge pas
+  color: string; // couleur du dessin
+  colorFamily: ColorFamily;
+  material: Material;
+  composition: string; // texte de la fiche produit, ex. "100% coton"
+  pattern?: Pattern;
+  accent?: string;
+};
+
 export type Article = {
   id: string;
   name: string;
@@ -79,6 +125,9 @@ export type Article = {
   price?: number; // en euros, prix indicatif
   imageUrl?: string; // photo de l'article (sinon, le dessin)
   shopUrl?: string; // lien exact vers l'article (sinon, une recherche dans la boutique)
+  colorFamily?: ColorFamily;
+  material?: Material;
+  composition?: string;
 };
 
 export type Look = {

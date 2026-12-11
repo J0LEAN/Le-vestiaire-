@@ -1,3 +1,4 @@
+import { affiliateUrl } from "@/lib/affiliate";
 import type { Article, ShopId } from "@/lib/types";
 
 // Les boutiques. Tant qu'on n'a pas le lien exact d'un article, on renvoie
@@ -20,6 +21,15 @@ export const shops: Record<ShopId, { name: string; color: string; search: (q: st
 
 export const shopList = Object.values(shops).map((shop) => shop.name);
 
+// Lien « Voir sur la boutique » : page produit exacte (affiliée si réglé
+// dans src/lib/affiliate.ts), sinon une recherche dans la boutique.
 export function articleUrl(article: Article): string {
-  return article.shopUrl ?? shops[article.shop].search(encodeURIComponent(article.name));
+  const url = article.shopUrl ?? shops[article.shop].search(encodeURIComponent(article.name));
+  return affiliateUrl(article.shop, url);
+}
+
+// Photo de la boutique à une taille raisonnable (les photos ASOS acceptent un paramètre de largeur).
+export function productImage(url: string, width = 600): string {
+  if (url.includes("images.asos-media.com")) return `${url}?$n_${width >= 480 ? 640 : 320}w$&wid=${width}&fit=constrain`;
+  return url;
 }

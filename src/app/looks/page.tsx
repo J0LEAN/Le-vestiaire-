@@ -3,11 +3,20 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LookCard } from "@/components/LookCard";
 import { LookFilters } from "@/components/LookFilters";
+import {
+  budgetFilters,
+  colorFilters,
+  colorName,
+  materialFilters,
+  materialName,
+  matchesFilter,
+  type LookFilter,
+} from "@/lib/filters";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
 
 export const metadata: Metadata = {
   title: "Les looks · Le vestiaire",
-  description: "Tous les looks, à filtrer par style et par événement.",
+  description: "Tous les looks, à filtrer par style, événement, budget, couleur et matière.",
 };
 
 // Le titre s'affiche tout de suite ; les filtres et les looks dépendent de
@@ -18,7 +27,7 @@ export default function LooksPage({ searchParams }: PageProps<"/looks">) {
       <p className="font-hand text-2xl text-rose">Tous les portants</p>
       <h1 className="font-serif text-5xl font-extrabold tracking-tight sm:text-6xl">Les looks</h1>
       <p className="mt-3 max-w-xl text-lg text-ink/70">
-        Choisis un style, une occasion, ou les deux, pour trouver la tenue qu&apos;il te faut.
+        Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
       </p>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement des looks…</p>}>
         <FilteredLooks searchParams={searchParams} />
@@ -33,28 +42,55 @@ function firstValue(value: string | string[] | undefined) {
 
 async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks">["searchParams"] }) {
   const params = await searchParams;
-  const [styles, events] = await Promise.all([getStyles(), getEvents()]);
+  const [styles, events, allLooks] = await Promise.all([getStyles(), getEvents(), getLooks()]);
 
   // Un filtre inconnu dans l'adresse est simplement ignoré.
-  const styleParam = firstValue(params.style);
-  const eventParam = firstValue(params.evenement);
-  const style = styles.find((s) => s.slug === styleParam);
-  const event = events.find((e) => e.slug === eventParam);
+  const pick = <T extends { slug: string }>(list: T[], value: string | undefined) =>
+    list.find((item) => item.slug === value)?.slug;
+  const active: LookFilter = {
+    style: pick(styles, firstValue(params.style)),
+    event: pick(events, firstValue(params.evenement)),
+    color: pick(colorFilters, firstValue(params.couleur)),
+    material: pick(materialFilters, firstValue(params.matiere)),
+    budget: pick(budgetFilters, firstValue(params.budget)),
+  };
 
-  const looks = await getLooks({ style: style?.slug, event: event?.slug });
-  const hasFilter = Boolean(style || event);
+  const looks = allLooks.filter((look) => matchesFilter(look, active));
+  const hasFilter = Object.values(active).some(Boolean);
+
+  // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
+  const countFor = (key: keyof LookFilter, slugs: string[]) =>
+    Object.fromEntries(
+      slugs.map((slug) => [slug, allLooks.filter((look) => matchesFilter(look, { ...active, [key]: slug })).length]),
+    );
+  const counts = {
+    style: countFor("style", styles.map((s) => s.slug)),
+    event: countFor("event", events.map((e) => e.slug)),
+    color: countFor("color", colorFilters.map((c) => c.slug)),
+    material: countFor("material", materialFilters.map((m) => m.slug)),
+    budget: countFor("budget", budgetFilters.map((b) => b.slug)),
+  };
+
+  const labels = [
+    styles.find((s) => s.slug === active.style)?.name,
+    events.find((e) => e.slug === active.event)?.name,
+    budgetFilters.find((b) => b.slug === active.budget)?.name,
+    colorName(active.color),
+    materialName(active.material),
+  ].filter(Boolean);
 
   return (
     <>
       <div className="mt-8 rounded-[1.5rem] border-2 border-ink bg-white p-5">
-        <LookFilters styles={styles} events={events} activeStyle={style?.slug} activeEvent={event?.slug} />
+        <LookFilters styles={styles} events={events} active={active} counts={counts} />
       </div>
 
       <div className="mt-8 flex items-baseline justify-between gap-4">
         <p className="text-sm text-ink/60">
           {looks.length} {looks.length > 1 ? "looks" : "look"}
-          {style && <> · {style.name}</>}
-          {event && <> · {event.name}</>}
+          {labels.map((label) => (
+            <span key={label}> · {label}</span>
+          ))}
         </p>
         {hasFilter && (
           <Link href="/looks" scroll={false} className="text-sm underline underline-offset-4">

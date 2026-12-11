@@ -1,5 +1,9 @@
 import Link from "next/link";
+import { products } from "@/data/products";
 import { shops } from "@/lib/shops";
+
+// Boutiques réellement présentes dans le catalogue, et marques vendues par leur intermédiaire.
+const catalogueShops = [...new Set(Object.values(products).map((p) => shops[p.shop].name))].join(" · ");
 
 export function SiteFooter() {
   return (
@@ -19,11 +23,13 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="font-hand text-xl text-butter">Les boutiques</p>
-          <p className="mt-2 text-sm text-cream/80">{Object.values(shops).map((s) => s.name).join(" · ")}</p>
+          <p className="mt-2 text-sm text-cream/80">{catalogueShops}</p>
         </div>
       </div>
       <p className="border-t border-cream/15 px-5 py-4 text-center text-xs text-cream/50">
-        Prix indicatifs. Les liens ouvrent une recherche de l&apos;article sur le site de la boutique.
+        Chaque pièce renvoie vers la page de l&apos;article sur le site de la boutique ; prix relevés à la
+        date indiquée sur chaque look. Le vestiaire peut percevoir une commission sur les achats faits
+        via ces liens (liens affiliés), sans surcoût pour toi.
       </p>
     </footer>
   );

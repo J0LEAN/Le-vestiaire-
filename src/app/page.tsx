@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { zoneOf } from "@/components/Garment";
 import { LookCard, styleBackdrops } from "@/components/LookCard";
+import { LookPhotos } from "@/components/LookPhotos";
 import { ShopMarquee } from "@/components/ShopMarquee";
+import { budgetFilters } from "@/lib/filters";
 import { Wardrobe } from "@/components/Wardrobe";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import { getTrendingFallback, getTrendingLooks } from "@/lib/trending";
@@ -28,8 +29,9 @@ export default async function Home() {
             Le vestiaire
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
-            Des tenues complètes, pièce par pièce, prises chez ASOS, Kiabi, Zara, Amazon et les autres. Fouille les
-            portants, aime ce qui te plaît, et garde tes tenues préférées.
+            Des tenues complètes faites de vraies pièces à acheter en un clic (Mango, Levi&apos;s, adidas, Vagabond…
+            via ASOS). Filtre par style, occasion, budget, couleur ou matière, aime ce qui te plaît et garde tes
+            tenues préférées.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -48,6 +50,18 @@ export default async function Home() {
           <p className="mt-6 text-sm text-ink/55">
             {looks.length} looks · {styles.length} styles · {events.length} occasions
           </p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Chercher par budget">
+            {budgetFilters.map((b) => (
+              <li key={b.slug}>
+                <Link
+                  href={`/looks?budget=${b.slug}`}
+                  className="block rounded-full border border-ink/20 bg-white px-3 py-1 text-sm transition hover:border-ink hover:bg-butter"
+                >
+                  {b.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="relative rounded-[2.5rem] bg-sand px-4 pt-6 shadow-[inset_0_-30px_60px_-40px_rgba(60,35,15,0.35)]">
@@ -83,8 +97,8 @@ export default async function Home() {
                   className="group relative overflow-hidden rounded-[1.5rem] px-2 pb-4 pt-2 text-ink transition hover:-translate-y-1"
                   style={{ backgroundColor: styleBackdrops[style.slug] }}
                 >
-                  <div className="pointer-events-none h-52 overflow-hidden">
-                    <Wardrobe articles={sample.articles.filter((a) => zoneOf(a.shape) !== "etagere").slice(0, 3)} />
+                  <div className="pointer-events-none">
+                    <LookPhotos articles={sample.articles} />
                   </div>
                   <div className="px-3">
                     <p className="font-serif text-2xl font-bold">{style.name}</p>

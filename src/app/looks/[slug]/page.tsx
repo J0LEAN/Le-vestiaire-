@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Garment } from "@/components/Garment";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
-import { Wardrobe } from "@/components/Wardrobe";
+import { sortForDisplay } from "@/components/LookPhotos";
+import { ProductPhoto } from "@/components/ProductPhoto";
+import { CATALOGUE_CHECKED_AT } from "@/data/products";
+import { colorName, lookTotal, materialName } from "@/lib/filters";
 import { articleUrl, shops } from "@/lib/shops";
 import { getEvents, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
 
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/looks/[slug]">): 
   return { title: `${look.title} · Le vestiaire`, description: look.description };
 }
 
-const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
 export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const { slug } = await params;
@@ -39,7 +41,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
   const lookStyles = styles.filter((s) => look.styles.includes(s.slug));
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
-  const total = look.articles.reduce((sum, a) => sum + (a.price ?? 0), 0);
+  const total = lookTotal(look);
+  const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   // Looks qui partagent au moins un style ou un événement.
   const similar = allLooks
@@ -63,11 +66,30 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
         {/* La tenue sur son portant */}
         <div
-          className="group self-start rounded-[2rem] px-4 pt-6 lg:sticky lg:top-24"
+          className="self-start rounded-[2rem] px-3 pt-3 lg:sticky lg:top-24"
           style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#ece4d6" }}
         >
-          <Wardrobe articles={look.articles} size="large" animateIn />
-          <p className="pb-3 pt-2 text-center font-hand text-xl text-ink/60">Fais bouger les cintres…</p>
+          <div className="grid grid-cols-2 gap-2 pb-4">
+            {sortForDisplay(look.articles).map((article, i) => (
+              <a
+                key={article.id}
+                href={articleUrl(article)}
+                target="_blank"
+                rel="sponsored noopener"
+                className="group/photo relative aspect-[3/4] overflow-hidden rounded-2xl"
+              >
+                <ProductPhoto
+                  article={article}
+                  width={480}
+                  priority={i < 3}
+                  className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
+                />
+                <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/90 px-3 py-1 text-xs font-medium shadow-sm">
+                  {article.name}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div>
@@ -104,32 +126,38 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
           <h2 className="mt-10 font-serif text-3xl font-extrabold tracking-tight">Les pièces du look</h2>
           <ul className="mt-4 space-y-3">
-            {look.articles.map((article) => {
+            {sortForDisplay(look.articles).map((article) => {
               const shop = shops[article.shop];
               return (
                 <li
                   key={article.id}
                   className="flex items-center gap-4 rounded-2xl bg-white p-3 ring-1 ring-ink/10 transition hover:ring-ink/30"
                 >
-                  <div className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-sand/70 p-1">
-                    <Garment article={article} className="max-h-full w-full" />
-                  </div>
+                  <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium leading-snug">{article.name}</p>
-                    <p className="mt-0.5 flex items-center gap-2 text-sm text-ink/60">
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
                       <span
                         className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
                         style={{ backgroundColor: shop.color }}
                       >
                         {shop.name}
                       </span>
-                      {article.price !== undefined && <span>env. {euro.format(article.price)}</span>}
+                      {article.price !== undefined && (
+                        <span className="font-semibold text-ink">{euro.format(article.price)}</span>
+                      )}
+                      {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
                     </p>
+                    {article.composition && (
+                      <p className="mt-0.5 text-xs text-ink/50">
+                        {materialName(article.material)} · {article.composition}
+                      </p>
+                    )}
                   </div>
                   <a
                     href={articleUrl(article)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener"
                     className="shrink-0 rounded-full border-2 border-ink px-3 py-1.5 text-sm font-medium transition hover:bg-ink hover:text-cream"
                   >
                     Voir <span className="hidden sm:inline">sur {shop.name}</span> ↗
@@ -141,9 +169,14 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           {total > 0 && (
             <p className="mt-4 flex items-center justify-between rounded-2xl bg-ink px-5 py-3 text-cream">
               <span>Le look complet</span>
-              <span className="font-serif text-2xl font-bold">env. {euro.format(total)}</span>
+              <span className="font-serif text-2xl font-bold">{euro.format(total)}</span>
             </p>
           )}
+          <p className="mt-3 text-xs leading-relaxed text-ink/50">
+            Prix relevés le {checkedAt} sur le site de la boutique : ils peuvent avoir changé depuis.
+            Certains liens sont affiliés : si tu achètes après avoir cliqué, Le vestiaire peut toucher une
+            petite commission, sans surcoût pour toi.
+          </p>
         </div>
       </div>
 

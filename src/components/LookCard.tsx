@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LookActions } from "@/components/LookActions";
-import { Wardrobe } from "@/components/Wardrobe";
+import { LookPhotos } from "@/components/LookPhotos";
+import { lookTotal } from "@/lib/filters";
 import type { Event, Look, Style } from "@/lib/types";
 
 // Fond du vestiaire : une couleur par style, pour que la grille respire.
@@ -11,6 +12,8 @@ export const styleBackdrops: Record<string, string> = {
   streetwear: "#d9dde3",
   minimaliste: "#e9e4da",
 };
+
+const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
 export function ticketNumber(look: Look) {
   return `N° ${look.id.padStart(3, "0")}`;
@@ -31,17 +34,17 @@ export function LookCard({
     ...look.styles.map((s) => styles.find((x) => x.slug === s)?.name),
     ...look.events.map((e) => events.find((x) => x.slug === e)?.name),
   ].filter(Boolean);
-  const total = look.articles.reduce((sum, a) => sum + (a.price ?? 0), 0);
+  const total = lookTotal(look);
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)] ring-1 ring-ink/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(60,35,15,0.45)]">
       <Link
         href={`/looks/${look.slug}`}
-        className="relative block px-3 pt-3"
+        className="relative block p-2"
         style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#ece4d6" }}
         aria-label={look.title}
       >
-        <Wardrobe articles={look.articles} />
+        <LookPhotos articles={look.articles} />
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -61,7 +64,7 @@ export function LookCard({
               </Link>
             </h3>
             <p className="mt-0.5 text-sm text-ink/55">
-              {look.articles.length} pièces · environ {total} €
+              {look.articles.length} pièces · {euro.format(total)}
             </p>
           </div>
           <div className="relative z-10">
