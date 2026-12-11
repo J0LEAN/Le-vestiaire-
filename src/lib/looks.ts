@@ -1,18 +1,15 @@
 import { events, styles } from "@/data/categories";
 import { looks } from "@/data/looks";
+import { matchesFilter, type LookFilter } from "@/lib/filters";
 import type { Event, Look, Style } from "@/lib/types";
 
 // Point d'accès unique aux données. Aujourd'hui les looks viennent de
 // src/data ; plus tard ces fonctions liront la base de données sans que
 // les pages aient à changer.
 
-export async function getLooks(filter?: {
-  style?: string;
-  event?: string;
-}): Promise<Look[]> {
+export async function getLooks(filter?: LookFilter): Promise<Look[]> {
   return looks
-    .filter((look) => !filter?.style || look.styles.includes(filter.style))
-    .filter((look) => !filter?.event || look.events.includes(filter.event))
+    .filter((look) => !filter || matchesFilter(look, filter))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 

@@ -21,15 +21,113 @@ export type ArticleCategory =
   | "sac"
   | "accessoire";
 
+// Forme du dessin de l'article (vêtement sur cintre, chaussure sur l'étagère…).
+export type Shape =
+  // sur un cintre
+  | "tshirt"
+  | "chemise"
+  | "pull"
+  | "sweat"
+  | "debardeur"
+  | "blazer"
+  | "manteau"
+  | "blouson"
+  | "robe"
+  | "robe-longue"
+  | "jupe"
+  | "pantalon"
+  | "short"
+  | "combinaison"
+  | "echarpe"
+  // accroché par la anse
+  | "sac"
+  | "tote"
+  // sur l'étagère
+  | "baskets"
+  | "bottines"
+  | "escarpins"
+  | "sandales"
+  | "mocassins"
+  | "pochette"
+  | "chapeau"
+  | "casquette"
+  | "lunettes"
+  | "collier"
+  | "ceinture";
+
+export type Pattern = "uni" | "rayures" | "pois" | "fleurs" | "carreaux" | "denim" | "cotele" | "leopard";
+
+export type ShopId =
+  | "asos"
+  | "amazon"
+  | "kiabi"
+  | "zara"
+  | "hm"
+  | "laredoute"
+  | "decathlon"
+  | "vinted";
+
+// Familles de couleurs et de matières utilisées par les filtres.
+export type ColorFamily =
+  | "noir"
+  | "blanc"
+  | "beige"
+  | "marron"
+  | "gris"
+  | "bleu"
+  | "vert"
+  | "rose"
+  | "rouge"
+  | "violet"
+  | "jaune"
+  | "dore";
+
+export type Material =
+  | "coton"
+  | "jean"
+  | "maille"
+  | "laine"
+  | "satin"
+  | "dentelle-tulle"
+  | "fluide"
+  | "cuir"
+  | "similicuir"
+  | "paille"
+  | "synthetique"
+  | "autre";
+
+// Un vrai article vendu en ligne (voir src/data/products.ts).
+export type Product = {
+  id: string;
+  name: string;
+  shop: ShopId;
+  url: string; // page produit exacte, SANS paramètre d'affiliation (ajouté par src/lib/affiliate.ts)
+  imageUrl: string; // photo fournie par la boutique
+  price: number; // en euros, relevé à la date du catalogue
+  shape: Shape; // dessin de secours si la photo ne charge pas
+  color: string; // couleur du dessin
+  colorFamily: ColorFamily;
+  material: Material;
+  composition: string; // texte de la fiche produit, ex. "100% coton"
+  pattern?: Pattern;
+  accent?: string;
+};
+
 export type Article = {
   id: string;
   name: string;
-  brand?: string;
   category: ArticleCategory;
-  price?: number; // en euros
-  imageUrl?: string; // photo de l'article (vide = couleur de remplacement)
-  shopUrl?: string; // lien vers la boutique
-  color: string; // couleur de remplacement tant qu'il n'y a pas de photo
+  shape: Shape;
+  color: string; // couleur principale du dessin
+  accent?: string; // deuxième couleur (motif, semelle, boutons…)
+  pattern?: Pattern;
+  shop: ShopId; // boutique où le trouver
+  price?: number; // en euros, prix indicatif
+  imageUrl?: string; // photo de l'article (sinon, le dessin)
+  shopUrl?: string; // lien exact vers l'article (sinon, une recherche dans la boutique)
+  colorFamily?: ColorFamily;
+  material?: Material;
+  composition?: string;
 };
 
 export type Look = {
@@ -41,6 +139,7 @@ export type Look = {
   events: Event["slug"][];
   articles: Article[];
   coverImageUrl?: string;
-  likes: number; // compteur affiché ; deviendra une vraie table de "j'aime"
+  likes: number; // compteur d'exemple, affiché seulement sans base de données
+  buzz: number; // popularité de départ (0-100) pour classer les tendances avant les premiers "j'aime"
   createdAt: string; // date ISO
 };
