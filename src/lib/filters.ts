@@ -57,7 +57,23 @@ export type LookFilter = {
   color?: string;
   material?: string;
   budget?: string;
+  sort?: string; // ordre d'affichage (voir sortOptions), pas un filtre
 };
+
+export const sortOptions = [
+  { slug: "recents", name: "Les plus récents" },
+  { slug: "populaires", name: "Les plus aimés" },
+  { slug: "prix-croissant", name: "Prix croissant" },
+  { slug: "prix-decroissant", name: "Prix décroissant" },
+];
+
+export function sortLooks(looks: Look[], sort?: string): Look[] {
+  const list = [...looks];
+  if (sort === "populaires") return list.sort((a, b) => b.buzz - a.buzz);
+  if (sort === "prix-croissant") return list.sort((a, b) => lookTotal(a) - lookTotal(b));
+  if (sort === "prix-decroissant") return list.sort((a, b) => lookTotal(b) - lookTotal(a));
+  return list; // déjà du plus récent au plus ancien
+}
 
 export function matchesFilter(look: Look, filter: LookFilter): boolean {
   if (filter.style && !look.styles.includes(filter.style)) return false;

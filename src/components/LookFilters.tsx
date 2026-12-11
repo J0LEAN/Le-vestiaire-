@@ -9,6 +9,7 @@ const paramNames: Record<keyof LookFilter, string> = {
   color: "couleur",
   material: "matiere",
   budget: "budget",
+  sort: "tri",
 };
 
 // Construit l'adresse /looks en gardant les autres filtres déjà choisis.

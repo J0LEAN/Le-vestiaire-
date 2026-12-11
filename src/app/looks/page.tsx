@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LookCard } from "@/components/LookCard";
-import { LookFilters } from "@/components/LookFilters";
+import { LookFilters, looksHref } from "@/components/LookFilters";
 import {
   budgetFilters,
   colorFilters,
@@ -10,6 +10,8 @@ import {
   materialFilters,
   materialName,
   matchesFilter,
+  sortLooks,
+  sortOptions,
   type LookFilter,
 } from "@/lib/filters";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
@@ -53,10 +55,15 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
     color: pick(colorFilters, firstValue(params.couleur)),
     material: pick(materialFilters, firstValue(params.matiere)),
     budget: pick(budgetFilters, firstValue(params.budget)),
+    sort: pick(sortOptions, firstValue(params.tri)),
   };
 
-  const looks = allLooks.filter((look) => matchesFilter(look, active));
-  const hasFilter = Object.values(active).some(Boolean);
+  const looks = sortLooks(
+    allLooks.filter((look) => matchesFilter(look, active)),
+    active.sort,
+  );
+  const { sort, ...filters } = active;
+  const hasFilter = Object.values(filters).some(Boolean);
 
   // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
   const countFor = (key: keyof LookFilter, slugs: string[]) =>
@@ -85,18 +92,35 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
         <LookFilters styles={styles} events={events} active={active} counts={counts} />
       </div>
 
-      <div className="mt-8 flex items-baseline justify-between gap-4">
+      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-ink/60">
           {looks.length} {looks.length > 1 ? "looks" : "look"}
           {labels.map((label) => (
             <span key={label}> · {label}</span>
           ))}
         </p>
-        {hasFilter && (
-          <Link href="/looks" scroll={false} className="text-sm underline underline-offset-4">
-            Effacer les filtres
-          </Link>
-        )}
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+          <span className="text-ink/50">Trier :</span>
+          {sortOptions.map((option) => {
+            const current = (sort ?? "recents") === option.slug;
+            return (
+              <Link
+                key={option.slug}
+                href={looksHref({ ...active, sort: option.slug === "recents" ? undefined : option.slug })}
+                scroll={false}
+                aria-current={current ? "true" : undefined}
+                className={current ? "font-semibold text-ink" : "text-ink/60 hover:text-ink"}
+              >
+                {option.name}
+              </Link>
+            );
+          })}
+          {hasFilter && (
+            <Link href="/looks" scroll={false} className="underline underline-offset-4">
+              Effacer les filtres
+            </Link>
+          )}
+        </div>
       </div>
 
       {looks.length > 0 ? (
