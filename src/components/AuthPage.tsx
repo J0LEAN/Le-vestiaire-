@@ -12,7 +12,7 @@ export function AuthPage({
 }) {
   return (
     <div className="mx-auto max-w-md px-5 py-16">
-      <h1 className="text-center font-serif text-5xl font-normal tracking-tight">{title}</h1>
+      <h1 className="text-center font-serif text-5xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-3 text-center text-ink-muted">{intro}</p>
       <div className="glass-strong mt-10 rounded-[2rem] p-6 sm:p-8">
         <Suspense>

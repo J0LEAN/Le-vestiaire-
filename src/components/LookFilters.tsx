@@ -47,7 +47,7 @@ function Chip({
         className={
           active
             ? "lv-btn flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-sm font-bold text-cream shadow-[0_6px_14px_rgb(38_18_31/0.25)]"
-            : "lv-btn flex items-center gap-1.5 rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold hover:bg-white"
+            : "lv-btn flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-4 py-1.5 text-sm font-bold hover:bg-white"
         }
       >
         {children}

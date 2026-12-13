@@ -17,11 +17,11 @@ export default async function TendancesPage() {
   const [styles, events, fallback] = await Promise.all([getStyles(), getEvents(), getTrendingFallback(10)]);
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <p className="inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold backdrop-blur">
+      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
         Le classement de la semaine
       </p>
-      <h1 className="mt-4 font-serif text-5xl font-normal tracking-tight sm:text-7xl">
-        Tenues <em className="font-medium text-rose">tendance</em>
+      <h1 className="mt-4 font-serif text-5xl font-semibold tracking-tight sm:text-7xl">
+        Tenues <em className="text-rose not-italic">tendance</em>
       </h1>
       <p className="mt-4 max-w-xl text-lg text-ink-muted">
         Les looks qui reçoivent le plus de « j&apos;aime » en ce moment. Ton cœur compte : aime un look pour le faire
@@ -51,11 +51,11 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
       >
         <LookPhotos articles={first.articles} priority />
         <div>
-          <span className="inline-block -rotate-3 rounded-full bg-rose px-4 py-1 font-serif font-medium text-xl text-cream">
+          <span className="inline-block rounded-full bg-rose px-4 py-1 font-serif font-semibold text-xl text-cream">
             N° 1 de la semaine
           </span>
           <p className="mt-4 text-sm font-bold text-ink-muted">Tenue {ticketNumber(first)}</p>
-          <h2 className="mt-1 font-serif text-5xl font-normal leading-none tracking-tight">{first.title}</h2>
+          <h2 className="mt-1 font-serif text-5xl font-semibold leading-none tracking-tight">{first.title}</h2>
           <p className="mt-3 text-lg text-ink-muted">{first.description}</p>
           {first.weekLikes ? (
             <p className="mt-2 text-sm font-medium text-rose">+{first.weekLikes} j&apos;aime cette semaine</p>

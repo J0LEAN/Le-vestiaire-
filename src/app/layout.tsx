@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { GarmentDefs } from "@/components/Garment";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-// Fraunces (titres, avec son italique) et Nunito (texte), comme sur la maquette.
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"] });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+// Bricolage Grotesque pour les titres (caractère original, très lisible)
+// et Figtree pour le texte (simple et net).
+const titre = Bricolage_Grotesque({ variable: "--font-titre", subsets: ["latin"] });
+const texte = Figtree({ variable: "--font-texte", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Le vestiaire",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${nunito.variable} h-full antialiased`}>
+    <html lang="fr" className={`${titre.variable} ${texte.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <GarmentDefs />
         <SiteHeader />

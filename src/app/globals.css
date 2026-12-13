@@ -1,66 +1,60 @@
 @import "tailwindcss";
 
-/* Palette « rose poudré » (reprise de la maquette Le Vestiaire) : papier
-   rosé, encre prune, accent framboise, halos pastel et cartes en verre.
+/* Palette « rose poudré » adoucie : papier presque blanc, encre prune,
+   un seul accent vieux rose, cartes blanches discrètes.
    Les anciens noms (cream, rose, butter…) sont gardés pour que toutes les
    pages suivent sans tout réécrire. */
 @theme inline {
-  --color-cream: #fff5fa; /* texte clair sur fond prune */
-  --color-paper: #f6eef3; /* fond de page */
-  --color-mist: #fbf4f7; /* fond des photos */
-  --color-ink: #26121f;
-  --color-ink-muted: #6a4c62;
-  --color-rose: #d11f5a; /* accent framboise */
-  --color-sand: #f8e6ef;
-  --color-moss: #6a4c62;
-  --color-butter: #ffd3e4; /* surlignage rose pastel */
-  --color-blush: #ffc9dd;
-  --color-wood: #e9cfdc;
-  --color-halo-rose: #ff9bc4;
-  --color-halo-peche: #ffb48a;
-  --color-halo-lilas: #b9a0ff;
-  --font-sans: var(--font-nunito);
-  --font-serif: var(--font-fraunces); /* titres */
-  --font-hand: var(--font-fraunces); /* mots en italique framboise */
+  --color-cream: #fdf9fa; /* texte clair sur fond prune */
+  --color-paper: #f8f4f3; /* fond de page */
+  --color-mist: #f4efee; /* fond des photos */
+  --color-ink: #2b1a24;
+  --color-ink-muted: #6e5d66;
+  --color-rose: #a8446a; /* accent vieux rose */
+  --color-sand: #f1e8e9;
+  --color-moss: #6e5d66;
+  --color-butter: #f3dfe5;
+  --color-blush: #ecd3dc;
+  --color-wood: #e6d8dc;
+  --color-halo-rose: #e7b3c6;
+  --color-halo-peche: #f0cdb8;
+  --color-halo-lilas: #d7cdea;
+  --font-sans: var(--font-texte);
+  --font-serif: var(--font-titre); /* titres */
+  --font-hand: var(--font-titre);
 }
 
-/* Fond rosé avec de grands halos pastel flous, fixés derrière la page */
+/* Fond clair avec un seul halo rosé très léger en haut de page */
 body {
   background-color: var(--color-paper);
-  background-image:
-    radial-gradient(42rem 32rem at 8% 6%, rgb(255 155 196 / 0.55), transparent 70%),
-    radial-gradient(36rem 30rem at 92% 18%, rgb(185 160 255 / 0.35), transparent 70%),
-    radial-gradient(40rem 30rem at 55% 60%, rgb(255 180 138 / 0.28), transparent 70%),
-    radial-gradient(36rem 30rem at 10% 95%, rgb(240 106 160 / 0.25), transparent 70%);
-  background-attachment: fixed;
+  background-image: radial-gradient(60rem 36rem at 15% -10%, rgb(231 179 198 / 0.35), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--color-ink);
 }
 
 ::selection {
-  background: #ffc9dd;
+  background: #ecd3dc;
 }
 
-/* Les mots mis en valeur sont en italique (ancienne écriture manuscrite) */
+.font-serif {
+  letter-spacing: -0.02em;
+}
+
 .font-hand {
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
 }
 
-/* Carte « en verre » : blanc rosé translucide, bord lumineux, ombre prune */
-.glass {
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  background: rgb(255 248 252 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.9);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 16px 32px rgb(110 30 80 / 0.12);
+/* Carte claire : blanc presque opaque, bord fin, ombre très douce */
+.glass,
+.glass-strong {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(43 26 36 / 0.07);
+  box-shadow: 0 6px 18px rgb(43 26 36 / 0.05);
 }
 .glass-strong {
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  background: rgb(255 248 252 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.9);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 16px 32px rgb(110 30 80 / 0.12);
+  background: rgb(255 255 255 / 0.9);
 }
 
 /* Cartes qui se soulèvent et photos qui zooment doucement */
@@ -68,14 +62,14 @@ body {
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
 }
 .lv-card:hover {
-  transform: translateY(-6px);
-  box-shadow: inset 0 1px 0 #fff, 0 26px 50px rgb(110 30 80 / 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(43 26 36 / 0.09);
 }
 .lv-card img {
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .lv-card:hover img {
-  transform: scale(1.05);
+  transform: scale(1.02);
 }
 
 /* Boutons qui rebondissent */
@@ -83,60 +77,35 @@ body {
   transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, background-color 0.2s;
 }
 .lv-btn:hover {
-  filter: brightness(1.06);
-  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
 }
 .lv-btn:active {
-  transform: scale(0.96);
-}
-
-/* Reflet qui passe sur le bouton principal */
-@keyframes lv-shine {
-  0% { transform: translateX(-160%) skewX(-20deg); }
-  55%, 100% { transform: translateX(320%) skewX(-20deg); }
-}
-.lv-shine {
-  position: relative;
-  overflow: hidden;
-}
-.lv-shine::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 36%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  animation: lv-shine 3.8s ease-in-out 1s infinite;
+  transform: scale(0.98);
 }
 
 /* Les blocs montent en douceur à l'arrivée */
 @keyframes lv-up {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.lv-up { animation: lv-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lv-up { animation: lv-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .lv-up.s1 { animation-delay: 0.1s; }
 .lv-up.s2 { animation-delay: 0.2s; }
 .lv-up.s3 { animation-delay: 0.32s; }
 
-/* Le macaron « Copie-la en 1 clic » qui tourne */
-@keyframes lv-spin { to { transform: rotate(360deg); } }
-.lv-spin { animation: lv-spin 12s linear infinite; }
-
 /* ——— Le portant ——— */
 .rail {
-  background: linear-gradient(180deg, #ffffff 0%, #f6e3ec 55%, #e2c3d3 100%);
-  box-shadow: 0 3px 8px rgb(110 30 80 / 0.15), inset 0 1px 0 #fff;
+  background: #d9c8ce;
 }
 
 /* Léger balancement permanent (accueil) */
 @keyframes sway {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
 }
 .sway {
   transform-origin: 50% 2px;
-  animation: sway 5s ease-in-out infinite;
+  animation: sway 7s ease-in-out infinite;
 }
 
 /* Bandeau des boutiques qui défile */
@@ -145,7 +114,7 @@ body {
   to { transform: translateX(-50%); }
 }
 .marquee {
-  animation: marquee 28s linear infinite;
+  animation: marquee 45s linear infinite;
 }
 
 /* Le cœur qui bondit */
@@ -176,7 +145,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sway, .marquee, .heart-pop, .burst,
-  .lv-shine::after, .lv-up, .lv-spin, .lv-card, .lv-card img, .lv-btn {
+  .lv-up, .lv-card, .lv-card img, .lv-btn {
     animation: none !important;
     transition: none !important;
   }

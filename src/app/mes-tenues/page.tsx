@@ -12,8 +12,8 @@ export const metadata: Metadata = { title: "Mes tenues · Le vestiaire" };
 export default function MesTenuesPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="font-serif text-5xl font-normal tracking-tight sm:text-6xl">
-        Mon <em className="font-medium text-rose">portant</em>
+      <h1 className="font-serif text-5xl font-semibold tracking-tight sm:text-6xl">
+        Mon <em className="text-rose not-italic">portant</em>
       </h1>
       <p className="mt-3 text-lg text-ink-muted">Les looks que tu as enregistrés.</p>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement…</p>}>

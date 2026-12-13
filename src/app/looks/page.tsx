@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 export default function LooksPage({ searchParams }: PageProps<"/looks">) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="font-serif text-5xl font-normal tracking-tight sm:text-7xl">
-        Tous les <em className="font-medium text-rose">looks</em>
+      <h1 className="font-serif text-5xl font-semibold tracking-tight sm:text-7xl">
+        Tous les <em className="text-rose not-italic">looks</em>
       </h1>
       <p className="mt-4 max-w-xl text-lg text-ink-muted">
         Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
@@ -132,7 +132,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
         </div>
       ) : (
         <div className="glass mt-4 rounded-[2rem] px-6 py-16 text-center">
-          <p className="font-serif font-medium text-2xl">Aucun look pour cette combinaison… pour l&apos;instant.</p>
+          <p className="font-serif font-semibold text-2xl">Aucun look pour cette combinaison… pour l&apos;instant.</p>
           <p className="mt-2 text-ink/60">Essaie un autre style ou une autre occasion.</p>
           <Link
             href="/looks"

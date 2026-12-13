@@ -21,11 +21,11 @@ export default async function Home() {
       {/* ——— Accueil ——— */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-12 pt-10 lg:grid-cols-[1.2fr_1fr] lg:pt-16">
         <div>
-          <p className="lv-up inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold backdrop-blur">
+          <p className="lv-up text-sm font-semibold uppercase tracking-[0.14em] text-rose">
             Le vestiaire des tenues complètes
           </p>
-          <h1 className="lv-up s1 mt-6 font-serif text-[clamp(2.8rem,7vw,5.2rem)] font-normal leading-[0.98] tracking-[-0.03em]">
-            Tu ne sais pas quoi porter ? <em className="font-medium text-rose">Copie la tenue.</em>
+          <h1 className="lv-up s1 mt-6 font-serif text-[clamp(2.8rem,7vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.03em]">
+            Tu ne sais pas quoi porter ? <em className="text-rose not-italic">Copie la tenue.</em>
           </h1>
           <p className="lv-up s2 mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
             Des tenues complètes faites de vraies pièces à acheter en un clic (Mango, Levi&apos;s, adidas, Vagabond…
@@ -35,7 +35,7 @@ export default async function Home() {
           <div className="lv-up s3 mt-8 flex flex-wrap gap-3">
             <Link
               href="/looks"
-              className="lv-btn lv-shine rounded-full bg-rose px-7 py-3.5 font-extrabold text-cream shadow-[0_10px_24px_rgb(209_31_90/0.35)]"
+              className="lv-btn rounded-full bg-rose px-7 py-3.5 font-bold text-cream"
             >
               Voir les looks
             </Link>
@@ -44,9 +44,9 @@ export default async function Home() {
             </Link>
             <Link
               href="/#styles"
-              className="lv-btn rounded-full border-2 border-dashed border-rose px-6 py-3 font-bold text-rose hover:bg-white/60"
+              className="rounded-full px-4 py-3.5 font-bold text-rose underline-offset-4 hover:underline"
             >
-              Par style
+              Par style →
             </Link>
           </div>
           <p className="mt-7 text-sm font-bold text-ink-muted">
@@ -57,7 +57,7 @@ export default async function Home() {
               <li key={b.slug}>
                 <Link
                   href={`/looks?budget=${b.slug}`}
-                  className="lv-btn block rounded-full border border-white/90 bg-white/55 px-3.5 py-1.5 text-sm font-bold backdrop-blur hover:bg-white"
+                  className="lv-btn block rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-sm font-bold hover:border-ink/30"
                 >
                   {b.name}
                 </Link>
@@ -86,7 +86,6 @@ export default async function Home() {
               </p>
             </Link>
           )}
-          <CopyBadge />
         </div>
       </section>
 
@@ -101,9 +100,9 @@ export default async function Home() {
       </section>
 
       {/* ——— Par style ——— */}
-      <section id="styles" className="mx-3 scroll-mt-28 rounded-[2.5rem] bg-ink py-16 text-cream sm:mx-5">
+      <section id="styles" className="mx-3 scroll-mt-28 rounded-[2.5rem] bg-sand py-16 sm:mx-5">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionTitle kicker="Choisis ton portant" title="Par style" dark />
+          <SectionTitle kicker="Choisis ton portant" title="Par style" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {styles.map((style, i) => {
               const ofStyle = looks.filter((look) => look.styles.includes(style.slug));
@@ -119,7 +118,7 @@ export default async function Home() {
                     <LookPhotos articles={sample.articles} />
                   </div>
                   <div className="px-3">
-                    <p className="mt-1 font-serif font-medium text-2xl">{style.name}</p>
+                    <p className="mt-1 font-serif font-semibold text-2xl">{style.name}</p>
                     <p className="text-sm font-bold text-ink-muted">{ofStyle.length} looks →</p>
                   </div>
                 </Link>
@@ -133,17 +132,16 @@ export default async function Home() {
       <section id="evenements" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-16">
         <SectionTitle kicker="Pour quelle occasion ?" title="Par événement" />
         <ul className="mt-8 flex flex-wrap gap-4">
-          {events.map((event, i) => (
+          {events.map((event) => (
             <li key={event.slug}>
               <Link
                 href={`/looks?evenement=${event.slug}`}
                 className="lv-card glass block rounded-[1.75rem] px-7 py-4"
-                style={{ rotate: `${[-1.5, 1, -0.8, 1.5, -1][i % 5]}deg` }}
               >
                 <span className="block font-hand text-lg text-rose">
                   {looks.filter((l) => l.events.includes(event.slug)).length} looks
                 </span>
-                <span className="font-serif font-medium text-2xl">{event.name}</span>
+                <span className="font-serif font-semibold text-2xl">{event.name}</span>
               </Link>
             </li>
           ))}
@@ -180,13 +178,13 @@ function SectionTitle({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p
-          className={`inline-block rounded-full px-3.5 py-1 text-sm font-bold ${
-            dark ? "bg-white/10 text-blush" : "border border-white/90 bg-white/60 text-ink backdrop-blur"
+          className={`text-sm font-semibold uppercase tracking-[0.14em] ${
+            dark ? "text-blush" : "text-rose"
           }`}
         >
           {kicker}
         </p>
-        <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{title}</h2>
+        <h2 className="mt-2 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
       </div>
       {href && link && (
         <Link href={href} className="lv-btn glass rounded-full px-4 py-2 text-sm font-bold hover:text-rose">
@@ -208,26 +206,6 @@ function Podium({ looks, styles, events }: { looks: Look[]; styles: Style[]; eve
       {looks.map((look, i) => (
         <LookCard key={look.id} look={look} styles={styles} events={events} rank={i + 1} />
       ))}
-    </div>
-  );
-}
-
-// Macaron rond « Copie-la en 1 clic » qui tourne doucement au coin du portant.
-function CopyBadge() {
-  return (
-    <div className="absolute -right-1 top-16 z-30 grid h-28 w-28 place-items-center rounded-full bg-rose text-cream shadow-[0_10px_24px_rgb(209_31_90/0.4)] sm:-right-5" aria-hidden="true">
-      <svg viewBox="0 0 100 100" className="lv-spin absolute inset-0 h-full w-full">
-        <defs>
-          <path id="badge-circle" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
-        </defs>
-        <text fill="currentColor" fontSize="11" fontWeight="800" letterSpacing="2.4">
-          <textPath href="#badge-circle">COPIE-LA ✦ EN 1 CLIC ✦</textPath>
-        </text>
-      </svg>
-      <svg viewBox="0 0 34 26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-8">
-        <path d="M17 9.5V7.5c0-1.4 2.6-1.8 2.6-3.6A2.6 2.6 0 0 0 14.4 3.6" />
-        <path d="M17 9.5 3 21.5c-.8.7-.3 1.5.6 1.5h26.8c.9 0 1.4-.8.6-1.5L17 9.5Z" />
-      </svg>
     </div>
   );
 }

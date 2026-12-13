@@ -95,10 +95,10 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
         </div>
 
         <div>
-          <span className="inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold backdrop-blur">
+          <span className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
             Tenue {ticketNumber(look)}
           </span>
-          <h1 className="mt-4 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.02em] sm:text-6xl">{look.title}</h1>
+          <h1 className="mt-4 font-serif text-5xl font-semibold leading-[0.98] tracking-[-0.02em] sm:text-6xl">{look.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{look.description}</p>
 
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               <li key={e.slug}>
                 <Link
                   href={`/looks?evenement=${e.slug}`}
-                  className="lv-btn block rounded-full border border-white/90 bg-white/60 px-3.5 py-1.5 text-sm font-bold hover:bg-white"
+                  className="lv-btn block rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-sm font-bold hover:bg-white"
                 >
                   {e.name}
                 </Link>
@@ -128,8 +128,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             <LookActions look={look} variant="large" />
           </div>
 
-          <h2 className="mt-10 font-serif text-3xl font-normal tracking-tight">
-            Les pièces <em className="font-medium text-rose">du look</em>
+          <h2 className="mt-10 font-serif text-3xl font-semibold tracking-tight">
+            Les pièces <em className="text-rose not-italic">du look</em>
           </h2>
           <ul className="mt-4 space-y-3">
             {sortForDisplay(look.articles).map((article) => {
@@ -164,7 +164,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                     href={articleUrl(article)}
                     target="_blank"
                     rel="sponsored noopener"
-                    className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream shadow-[0_6px_14px_rgb(209_31_90/0.3)]"
+                    className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream"
                   >
                     Voir <span className="hidden sm:inline">sur {shop.name}</span> ↗
                   </a>
@@ -175,7 +175,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           {total > 0 && (
             <p className="mt-4 flex items-center justify-between rounded-full bg-ink px-6 py-3 font-bold text-cream">
               <span>Le look complet</span>
-              <span className="font-serif font-medium text-2xl">{euro.format(total)}</span>
+              <span className="font-serif font-semibold text-2xl">{euro.format(total)}</span>
             </p>
           )}
           <p className="mt-3 text-xs leading-relaxed text-ink/50">
@@ -188,8 +188,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
       {similar.length > 0 && (
         <section className="mt-20">
-          <h2 className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
-            Dans le <em className="font-medium text-rose">même esprit</em>
+          <h2 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
+            Dans le <em className="text-rose not-italic">même esprit</em>
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((other) => (

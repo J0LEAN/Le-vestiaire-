@@ -54,7 +54,7 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
       <button
         type="submit"
         disabled={pending}
-        className="lv-btn mt-2 rounded-full bg-rose px-6 py-3 font-bold text-cream shadow-[0_10px_24px_rgb(209_31_90/0.3)] disabled:opacity-60"
+        className="lv-btn mt-2 rounded-full bg-rose px-6 py-3 font-bold text-cream disabled:opacity-60"
       >
         {pending ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Créer mon compte"}
       </button>

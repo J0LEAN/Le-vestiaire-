@@ -58,7 +58,7 @@ export function LookCard({
               )}
               <span className="truncate">{tags.join(" · ")}</span>
             </p>
-            <h3 className="mt-1 font-serif text-2xl font-medium leading-[1.1] tracking-tight">
+            <h3 className="mt-1 font-serif text-2xl font-semibold leading-[1.1] tracking-tight">
               <Link href={`/looks/${look.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-rose">
                 {look.title}
               </Link>
