@@ -59,6 +59,9 @@ export type Pattern = "uni" | "rayures" | "pois" | "fleurs" | "carreaux" | "deni
 
 export type ShopId =
   | "asos"
+  | "zalando"
+  | "mango"
+  | "cos"
   | "amazon"
   | "kiabi"
   | "zara"
