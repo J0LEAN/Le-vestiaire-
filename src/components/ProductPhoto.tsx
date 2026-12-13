@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Garment } from "@/components/Garment";
 import { productImage } from "@/lib/shops";
 import type { Article } from "@/lib/types";
@@ -27,6 +27,14 @@ export function ProductPhoto({
   priority?: boolean;
 }) {
   const [attempt, setAttempt] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Si la photo a déjà échoué avant que la page soit active (onError raté),
+  // on passe quand même à l'essai suivant.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setAttempt((n) => n + 1);
+  }, [attempt]);
 
   if (!article.imageUrl || attempt >= 2) {
     return (
@@ -41,6 +49,7 @@ export function ProductPhoto({
     // évite de les faire transiter par notre serveur.
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={imgRef}
       src={attempt === 0 ? productImage(article.imageUrl, width) : viaOurServer(article.imageUrl, width)}
       alt={article.name}
       loading={priority ? "eager" : "lazy"}
