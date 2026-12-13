@@ -62,6 +62,7 @@ export type ShopId =
   | "zalando"
   | "mango"
   | "cos"
+  | "shein"
   | "amazon"
   | "kiabi"
   | "zara"

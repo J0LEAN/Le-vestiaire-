@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "img01.ztat.net", pathname: "/article/**" },
       { protocol: "https", hostname: "media.mango.com", pathname: "/is/image/**" },
       { protocol: "https", hostname: "media.cos.com", pathname: "/assets/**" },
+      { protocol: "https", hostname: "img.ltwebstatic.com", pathname: "/v4/**" },
     ],
   },
   partialPrefetching: true,
