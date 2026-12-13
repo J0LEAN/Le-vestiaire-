@@ -16,14 +16,14 @@ export function LookPhotos({ articles, priority = false }: { articles: Article[]
   const more = rest.length - side.length;
 
   return (
-    <div className="grid aspect-[4/3.6] grid-cols-[1.6fr_1fr] gap-1.5">
-      {main && <ProductPhoto article={main} width={480} priority={priority} className="h-full w-full rounded-2xl" />}
-      <div className="grid grid-rows-2 gap-1.5">
+    <div className="grid aspect-[4/3.6] grid-cols-[1.6fr_1fr] gap-2">
+      {main && <ProductPhoto article={main} width={480} priority={priority} className="h-full w-full rounded-[1.1rem]" />}
+      <div className="grid grid-rows-2 gap-2">
         {side.map((article, i) => (
-          <div key={article.id} className="relative overflow-hidden rounded-2xl">
+          <div key={article.id} className="relative overflow-hidden rounded-[1.1rem]">
             <ProductPhoto article={article} width={300} className="h-full w-full" />
             {i === side.length - 1 && more > 0 && (
-              <span className="absolute bottom-1.5 right-1.5 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-medium text-cream">
+              <span className="absolute bottom-1.5 right-1.5 rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-extrabold text-ink backdrop-blur">
                 +{more}
               </span>
             )}

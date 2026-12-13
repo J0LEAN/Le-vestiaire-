@@ -7,22 +7,22 @@ const catalogueShops = [...new Set(Object.values(products).map((p) => shops[p.sh
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-ink text-cream">
+    <footer className="mx-3 mb-3 mt-24 rounded-[2rem] bg-ink text-cream sm:mx-5 sm:mb-5 sm:rounded-[2.5rem]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-3xl font-extrabold tracking-tight">Le vestiaire</p>
+          <p className="font-serif font-semibold text-3xl tracking-tight">Le vestiaire</p>
           <p className="mt-2 max-w-xs text-cream/70">Des looks à composer, aimer et garder. Laisse ton manteau, prends ton ticket.</p>
         </div>
         <div>
-          <p className="font-hand text-xl text-butter">Explorer</p>
+          <p className="font-hand text-xl text-halo-rose">Explorer</p>
           <ul className="mt-2 space-y-1 text-sm text-cream/80">
-            <li><Link href="/looks" className="hover:text-butter">Tous les looks</Link></li>
-            <li><Link href="/tendances" className="hover:text-butter">Tendances</Link></li>
-            <li><Link href="/mes-tenues" className="hover:text-butter">Mes tenues</Link></li>
+            <li><Link href="/looks" className="hover:text-halo-rose">Tous les looks</Link></li>
+            <li><Link href="/tendances" className="hover:text-halo-rose">Tendances</Link></li>
+            <li><Link href="/mes-tenues" className="hover:text-halo-rose">Mes tenues</Link></li>
           </ul>
         </div>
         <div>
-          <p className="font-hand text-xl text-butter">Les boutiques</p>
+          <p className="font-hand text-xl text-halo-rose">Les boutiques</p>
           <p className="mt-2 text-sm text-cream/80">{catalogueShops}</p>
         </div>
       </div>

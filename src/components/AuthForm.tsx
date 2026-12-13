@@ -6,7 +6,7 @@ import { useActionState } from "react";
 import { signIn, signUp, type FormState } from "@/app/actions/account";
 
 const inputClass =
-  "w-full rounded-xl border border-ink/20 bg-white px-4 py-2.5 outline-none transition focus:border-ink";
+  "w-full rounded-xl border border-white bg-white/80 px-4 py-2.5 outline-none transition focus:border-rose";
 
 // Formulaire de connexion ou d'inscription.
 export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
@@ -54,7 +54,7 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 rounded-full bg-ink px-6 py-3 text-cream transition hover:bg-rose disabled:opacity-60"
+        className="lv-btn mt-2 rounded-full bg-rose px-6 py-3 font-bold text-cream disabled:opacity-60"
       >
         {pending ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Créer mon compte"}
       </button>
