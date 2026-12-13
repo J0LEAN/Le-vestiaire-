@@ -20,11 +20,11 @@ async function UserMenuInner() {
     <div className="flex items-center gap-3 text-sm">
       <Link
         href="/mes-tenues"
-        className="rounded-full bg-ink px-4 py-1.5 text-cream transition hover:bg-rose"
+        className="lv-btn rounded-full bg-ink px-5 py-2.5 font-bold text-cream hover:bg-rose"
       >
         Mes tenues
       </Link>
-      <span className="hidden text-ink/70 md:inline">{user.name}</span>
+      <span className="hidden font-bold text-ink-muted lg:inline">{user.name}</span>
       <form action={signOut}>
         <button type="submit" className="text-ink/60 underline-offset-4 hover:text-ink hover:underline">
           Déconnexion
@@ -38,7 +38,7 @@ function SignInLink() {
   return (
     <Link
       href="/connexion"
-      className="rounded-full border border-ink px-4 py-1.5 text-sm transition hover:bg-ink hover:text-cream"
+      className="lv-btn rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream hover:bg-rose"
     >
       Se connecter
     </Link>

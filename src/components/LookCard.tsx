@@ -4,13 +4,13 @@ import { LookPhotos } from "@/components/LookPhotos";
 import { lookTotal } from "@/lib/filters";
 import type { Event, Look, Style } from "@/lib/types";
 
-// Fond du vestiaire : une couleur par style, pour que la grille respire.
+// Fond des photos : un rose très pâle, nuancé selon le style.
 export const styleBackdrops: Record<string, string> = {
-  chic: "#ecd9cf",
-  casual: "#dfe6dc",
-  boheme: "#f0dfc0",
-  streetwear: "#d9dde3",
-  minimaliste: "#e9e4da",
+  chic: "#fbf0f4",
+  casual: "#fbf4f7",
+  boheme: "#fcf3ef",
+  streetwear: "#f6f2fa",
+  minimaliste: "#faf6f7",
 };
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -37,47 +37,41 @@ export function LookCard({
   const total = lookTotal(look);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)] ring-1 ring-ink/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(60,35,15,0.45)]">
+    <article className="lv-card glass group relative flex flex-col rounded-[2rem] p-2.5">
       <Link
         href={`/looks/${look.slug}`}
-        className="relative block p-2"
-        style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#ece4d6" }}
+        className="relative block overflow-hidden rounded-[1.5rem] p-2"
+        style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#fbf4f7" }}
         aria-label={look.title}
       >
         <LookPhotos articles={look.articles} />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-2 px-2.5 pb-2 pt-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            {rank !== undefined && (
-              <span className="mr-2 inline-grid h-9 w-9 -rotate-6 place-items-center rounded-full bg-rose align-middle font-serif text-base font-extrabold text-cream">
-                #{rank}
-              </span>
-            )}
-            <span className="ticket inline-block bg-butter px-3 py-0.5 font-hand text-lg leading-tight text-ink">
-              {ticketNumber(look)}
-            </span>
-            <h3 className="mt-1.5 font-serif text-xl font-semibold leading-tight tracking-tight">
-              <Link href={`/looks/${look.slug}`} className="after:absolute after:inset-0 after:content-['']">
+            <p className="flex items-center gap-2 text-[13px] font-bold text-ink-muted">
+              {rank !== undefined && (
+                <span className="grid h-7 min-w-7 place-items-center rounded-full bg-rose px-1.5 text-xs font-extrabold text-cream">
+                  #{rank}
+                </span>
+              )}
+              <span className="truncate">{tags.join(" · ")}</span>
+            </p>
+            <h3 className="mt-1 font-serif text-2xl font-medium leading-[1.1] tracking-tight">
+              <Link href={`/looks/${look.slug}`} className="after:absolute after:inset-0 after:content-[''] hover:text-rose">
                 {look.title}
               </Link>
             </h3>
-            <p className="mt-0.5 text-sm text-ink/55">
-              {look.articles.length} pièces · {euro.format(total)}
-            </p>
           </div>
           <div className="relative z-10">
             <LookActions look={look} />
           </div>
         </div>
-        <ul className="mt-auto flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <li key={tag} className="rounded-full border border-ink/15 px-2.5 py-0.5 text-xs">
-              {tag}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
+          <span>{look.articles.length} pièces</span>
+          <span className="rounded-full bg-ink px-3 py-1 text-cream">≈ {euro.format(total)}</span>
+        </p>
       </div>
     </article>
   );

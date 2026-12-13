@@ -1,64 +1,132 @@
 @import "tailwindcss";
 
-/* Palette du vestiaire : papier crème, encre, rouge tomate, vert mousse,
-   jaune beurre et bois du portant. (rose = la couleur d'accent, gardée sous
-   ce nom pour que toutes les pages suivent.) */
+/* Palette « rose poudré » (reprise de la maquette Le Vestiaire) : papier
+   rosé, encre prune, accent framboise, halos pastel et cartes en verre.
+   Les anciens noms (cream, rose, butter…) sont gardés pour que toutes les
+   pages suivent sans tout réécrire. */
 @theme inline {
-  --color-cream: #f3ece0;
-  --color-ink: #1f1c19;
-  --color-rose: #d94a2b;
-  --color-sand: #e8dcc8;
-  --color-moss: #2f4a3c;
-  --color-butter: #f2c14e;
-  --color-blush: #f1c9bd;
-  --color-wood: #b9824f;
-  --font-sans: var(--font-instrument);
-  --font-serif: var(--font-bricolage); /* titres */
-  --font-hand: var(--font-caveat); /* écriture des étiquettes */
+  --color-cream: #fff5fa; /* texte clair sur fond prune */
+  --color-paper: #f6eef3; /* fond de page */
+  --color-mist: #fbf4f7; /* fond des photos */
+  --color-ink: #26121f;
+  --color-ink-muted: #6a4c62;
+  --color-rose: #d11f5a; /* accent framboise */
+  --color-sand: #f8e6ef;
+  --color-moss: #6a4c62;
+  --color-butter: #ffd3e4; /* surlignage rose pastel */
+  --color-blush: #ffc9dd;
+  --color-wood: #e9cfdc;
+  --color-halo-rose: #ff9bc4;
+  --color-halo-peche: #ffb48a;
+  --color-halo-lilas: #b9a0ff;
+  --font-sans: var(--font-nunito);
+  --font-serif: var(--font-fraunces); /* titres */
+  --font-hand: var(--font-fraunces); /* mots en italique framboise */
 }
 
-/* Fond crème avec un grain de papier très léger */
+/* Fond rosé avec de grands halos pastel flous, fixés derrière la page */
 body {
-  background-color: var(--color-cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(42rem 32rem at 8% 6%, rgb(255 155 196 / 0.55), transparent 70%),
+    radial-gradient(36rem 30rem at 92% 18%, rgb(185 160 255 / 0.35), transparent 70%),
+    radial-gradient(40rem 30rem at 55% 60%, rgb(255 180 138 / 0.28), transparent 70%),
+    radial-gradient(36rem 30rem at 10% 95%, rgb(240 106 160 / 0.25), transparent 70%);
+  background-attachment: fixed;
   color: var(--color-ink);
 }
 
+::selection {
+  background: #ffc9dd;
+}
+
+/* Les mots mis en valeur sont en italique (ancienne écriture manuscrite) */
+.font-hand {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Carte « en verre » : blanc rosé translucide, bord lumineux, ombre prune */
+.glass {
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgb(255 248 252 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 16px 32px rgb(110 30 80 / 0.12);
+}
+.glass-strong {
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  background: rgb(255 248 252 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 16px 32px rgb(110 30 80 / 0.12);
+}
+
+/* Cartes qui se soulèvent et photos qui zooment doucement */
+.lv-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+.lv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: inset 0 1px 0 #fff, 0 26px 50px rgb(110 30 80 / 0.2);
+}
+.lv-card img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Boutons qui rebondissent */
+.lv-btn {
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, background-color 0.2s;
+}
+.lv-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px) scale(1.03);
+}
+.lv-btn:active {
+  transform: scale(0.96);
+}
+
+/* Reflet qui passe sur le bouton principal */
+@keyframes lv-shine {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  55%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+.lv-shine {
+  position: relative;
+  overflow: hidden;
+}
+.lv-shine::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: lv-shine 3.8s ease-in-out 1s infinite;
+}
+
+/* Les blocs montent en douceur à l'arrivée */
+@keyframes lv-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.lv-up { animation: lv-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lv-up.s1 { animation-delay: 0.1s; }
+.lv-up.s2 { animation-delay: 0.2s; }
+.lv-up.s3 { animation-delay: 0.32s; }
+
+/* Le macaron « Copie-la en 1 clic » qui tourne */
+@keyframes lv-spin { to { transform: rotate(360deg); } }
+.lv-spin { animation: lv-spin 12s linear infinite; }
+
 /* ——— Le portant ——— */
 .rail {
-  background: linear-gradient(180deg, #d9a36d 0%, #b9824f 45%, #8f5d33 100%);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.shelf {
-  background: linear-gradient(180deg, #c99263 0%, #a8713f 60%, #85562f 100%);
-  box-shadow: 0 6px 10px -6px rgba(60, 35, 15, 0.45);
-}
-
-/* Les cintres se balancent au survol de la carte */
-@keyframes swing {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(5deg); }
-  45% { transform: rotate(-3.5deg); }
-  65% { transform: rotate(2deg); }
-  85% { transform: rotate(-0.8deg); }
-  100% { transform: rotate(0deg); }
-}
-.hanger {
-  transform-origin: 50% 2px;
-}
-.group:hover .hanger,
-.hanger:hover {
-  animation: swing 1.6s ease-out;
-}
-
-/* Les vêtements glissent sur le portant à l'arrivée */
-@keyframes slide-on-rail {
-  from { transform: translateX(-60px) rotate(-6deg); opacity: 0; }
-  60% { transform: translateX(4px) rotate(2deg); opacity: 1; }
-  to { transform: translateX(0) rotate(0deg); opacity: 1; }
-}
-.slide-on-rail {
-  animation: slide-on-rail 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  background: linear-gradient(180deg, #ffffff 0%, #f6e3ec 55%, #e2c3d3 100%);
+  box-shadow: 0 3px 8px rgb(110 30 80 / 0.15), inset 0 1px 0 #fff;
 }
 
 /* Léger balancement permanent (accueil) */
@@ -107,7 +175,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hanger, .group:hover .hanger, .slide-on-rail, .sway, .marquee, .heart-pop, .burst {
+  .sway, .marquee, .heart-pop, .burst,
+  .lv-shine::after, .lv-up, .lv-spin, .lv-card, .lv-card img, .lv-btn {
     animation: none !important;
+    transition: none !important;
   }
 }

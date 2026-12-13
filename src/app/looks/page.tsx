@@ -26,9 +26,10 @@ export const metadata: Metadata = {
 export default function LooksPage({ searchParams }: PageProps<"/looks">) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <p className="font-hand text-2xl text-rose">Tous les portants</p>
-      <h1 className="font-serif text-5xl font-extrabold tracking-tight sm:text-6xl">Les looks</h1>
-      <p className="mt-3 max-w-xl text-lg text-ink/70">
+      <h1 className="font-serif text-5xl font-normal tracking-tight sm:text-7xl">
+        Tous les <em className="font-medium text-rose">looks</em>
+      </h1>
+      <p className="mt-4 max-w-xl text-lg text-ink-muted">
         Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
       </p>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement des looks…</p>}>
@@ -88,19 +89,19 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
 
   return (
     <>
-      <div className="mt-8 rounded-[1.5rem] border-2 border-ink bg-white p-5">
+      <div className="glass mt-8 rounded-[2rem] p-5 sm:p-6">
         <LookFilters styles={styles} events={events} active={active} counts={counts} />
       </div>
 
       <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm font-bold text-ink-muted">
           {looks.length} {looks.length > 1 ? "looks" : "look"}
           {labels.map((label) => (
             <span key={label}> · {label}</span>
           ))}
         </p>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-          <span className="text-ink/50">Trier :</span>
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
+          <span className="font-bold text-ink-muted">Trier :</span>
           {sortOptions.map((option) => {
             const current = (sort ?? "recents") === option.slug;
             return (
@@ -109,7 +110,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
                 href={looksHref({ ...active, sort: option.slug === "recents" ? undefined : option.slug })}
                 scroll={false}
                 aria-current={current ? "true" : undefined}
-                className={current ? "font-semibold text-ink" : "text-ink/60 hover:text-ink"}
+                className={current ? "rounded-full bg-ink px-3 py-1 font-bold text-cream" : "rounded-full px-3 py-1 font-bold text-ink-muted hover:bg-white/70 hover:text-ink"}
               >
                 {option.name}
               </Link>
@@ -130,13 +131,13 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
           ))}
         </div>
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-ink/20 px-6 py-16 text-center">
-          <p className="font-serif text-2xl font-bold">Aucun look pour cette combinaison… pour l&apos;instant.</p>
+        <div className="glass mt-4 rounded-[2rem] px-6 py-16 text-center">
+          <p className="font-serif font-medium text-2xl">Aucun look pour cette combinaison… pour l&apos;instant.</p>
           <p className="mt-2 text-ink/60">Essaie un autre style ou une autre occasion.</p>
           <Link
             href="/looks"
             scroll={false}
-            className="mt-6 inline-block rounded-full bg-ink px-5 py-2 text-sm text-cream transition hover:bg-rose"
+            className="lv-btn mt-6 inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream hover:bg-rose"
           >
             Voir tous les looks
           </Link>

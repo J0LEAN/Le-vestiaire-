@@ -52,7 +52,7 @@ function Burst() {
         <span
           key={i}
           className="burst absolute h-1.5 w-1.5 rounded-full"
-          style={{ "--dx": `${dx}px`, "--dy": `${dy}px`, background: i % 2 ? "#f2c14e" : "#d94a2b" } as React.CSSProperties}
+          style={{ "--dx": `${dx}px`, "--dy": `${dy}px`, background: i % 2 ? "#ff9bc4" : "#d11f5a" } as React.CSSProperties}
         />
       ))}
     </span>
@@ -112,7 +112,7 @@ export function LikeButton({
       title={label}
       className={
         variant === "large"
-          ? `relative flex items-center gap-2 rounded-full border-2 px-5 py-2.5 font-medium transition ${liked ? "border-rose bg-rose text-cream" : "border-rose text-rose hover:bg-rose/10"}`
+          ? `relative flex items-center gap-2 rounded-full border-2 px-5 py-2.5 font-bold transition ${liked ? "border-rose bg-rose text-cream" : "border-rose text-rose hover:bg-rose/10"}`
           : "relative flex items-center gap-1 rounded-full px-2 py-1 text-sm text-rose transition hover:bg-rose/10"
       }
     >
@@ -171,7 +171,7 @@ export function SaveButton({
       title={label}
       className={
         variant === "large"
-          ? `flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-medium transition ${saved ? "bg-ink text-cream" : "hover:bg-butter"}`
+          ? `flex items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 font-bold transition ${saved ? "bg-ink text-cream" : "bg-white/60 hover:bg-white"}`
           : "rounded-full p-1.5 text-ink transition hover:bg-ink/10"
       }
     >

@@ -38,7 +38,7 @@ export function ProductPhoto({
 
   if (!article.imageUrl || attempt >= 2) {
     return (
-      <div className={`grid place-items-center bg-sand/60 p-3 ${className}`}>
+      <div className={`grid place-items-center bg-mist p-3 ${className}`}>
         <Garment article={article} className="max-h-full w-4/5" />
       </div>
     );
@@ -56,7 +56,7 @@ export function ProductPhoto({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setAttempt((n) => n + 1)}
-      className={`bg-[#f3f1ee] object-cover object-top ${className}`}
+      className={`bg-mist object-cover object-top ${className}`}
     />
   );
 }

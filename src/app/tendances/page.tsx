@@ -17,9 +17,13 @@ export default async function TendancesPage() {
   const [styles, events, fallback] = await Promise.all([getStyles(), getEvents(), getTrendingFallback(10)]);
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <p className="font-hand text-2xl text-rose">Le classement de la semaine</p>
-      <h1 className="font-serif text-5xl font-extrabold tracking-tight sm:text-7xl">Tenues tendance 🔥</h1>
-      <p className="mt-3 max-w-xl text-lg text-ink/70">
+      <p className="inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold backdrop-blur">
+        Le classement de la semaine
+      </p>
+      <h1 className="mt-4 font-serif text-5xl font-normal tracking-tight sm:text-7xl">
+        Tenues <em className="font-medium text-rose">tendance</em>
+      </h1>
+      <p className="mt-4 max-w-xl text-lg text-ink-muted">
         Les looks qui reçoivent le plus de « j&apos;aime » en ce moment. Ton cœur compte : aime un look pour le faire
         monter.
       </p>
@@ -42,17 +46,17 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
     <>
       {/* Le n° 1, en grand */}
       <section
-        className="group mt-10 grid items-center gap-6 overflow-hidden rounded-[2rem] border-2 border-ink p-6 lg:grid-cols-[1.1fr_1fr]"
+        className="lv-card glass group mt-10 grid items-center gap-6 overflow-hidden rounded-[2.5rem] p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr]"
         style={{ backgroundColor: styleBackdrops[first.styles[0]] }}
       >
         <LookPhotos articles={first.articles} priority />
         <div>
-          <span className="inline-block -rotate-3 rounded-full bg-rose px-4 py-1 font-serif text-xl font-extrabold text-cream">
+          <span className="inline-block -rotate-3 rounded-full bg-rose px-4 py-1 font-serif font-medium text-xl text-cream">
             N° 1 de la semaine
           </span>
-          <p className="mt-4 font-hand text-2xl">{ticketNumber(first)}</p>
-          <h2 className="font-serif text-5xl font-extrabold leading-none tracking-tight">{first.title}</h2>
-          <p className="mt-3 text-lg text-ink/75">{first.description}</p>
+          <p className="mt-4 text-sm font-bold text-ink-muted">Tenue {ticketNumber(first)}</p>
+          <h2 className="mt-1 font-serif text-5xl font-normal leading-none tracking-tight">{first.title}</h2>
+          <p className="mt-3 text-lg text-ink-muted">{first.description}</p>
           {first.weekLikes ? (
             <p className="mt-2 text-sm font-medium text-rose">+{first.weekLikes} j&apos;aime cette semaine</p>
           ) : null}
@@ -60,7 +64,7 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
             <LookActions look={first} variant="large" />
             <Link
               href={`/looks/${first.slug}`}
-              className="rounded-full bg-ink px-5 py-2.5 font-medium text-cream transition hover:bg-rose"
+              className="lv-btn rounded-full bg-rose px-5 py-2.5 font-bold text-cream"
             >
               Voir les pièces →
             </Link>

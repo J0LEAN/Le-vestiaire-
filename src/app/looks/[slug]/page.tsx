@@ -59,24 +59,26 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <Link href="/looks" className="text-sm font-medium text-ink/60 hover:text-ink">
+      <Link href="/looks" className="lv-btn glass inline-block rounded-full px-4 py-2 text-sm font-bold">
         ← Retour au vestiaire
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
         {/* La tenue sur son portant */}
         <div
-          className="self-start rounded-[2rem] px-3 pt-3 lg:sticky lg:top-24"
-          style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#ece4d6" }}
+          className="glass self-start rounded-[2.5rem] p-3 lg:sticky lg:top-28"
         >
-          <div className="grid grid-cols-2 gap-2 pb-4">
+          <div
+            className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
+            style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#fbf4f7" }}
+          >
             {sortForDisplay(look.articles).map((article, i) => (
               <a
                 key={article.id}
                 href={articleUrl(article)}
                 target="_blank"
                 rel="sponsored noopener"
-                className="group/photo relative aspect-[3/4] overflow-hidden rounded-2xl"
+                className="group/photo relative aspect-[3/4] overflow-hidden rounded-[1.4rem]"
               >
                 <ProductPhoto
                   article={article}
@@ -84,7 +86,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                   priority={i < 3}
                   className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
                 />
-                <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/90 px-3 py-1 text-xs font-medium shadow-sm">
+                <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur">
                   {article.name}
                 </span>
               </a>
@@ -93,16 +95,18 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
         </div>
 
         <div>
-          <span className="ticket inline-block bg-butter px-4 py-1 font-hand text-2xl">{ticketNumber(look)}</span>
-          <h1 className="mt-3 font-serif text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">{look.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink/75">{look.description}</p>
+          <span className="inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-sm font-bold backdrop-blur">
+            Tenue {ticketNumber(look)}
+          </span>
+          <h1 className="mt-4 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.02em] sm:text-6xl">{look.title}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{look.description}</p>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {lookStyles.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/looks?style=${s.slug}`}
-                  className="block rounded-full border-2 border-ink px-3 py-1 text-sm font-medium transition hover:bg-ink hover:text-cream"
+                  className="lv-btn block rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold text-cream hover:bg-rose"
                 >
                   {s.name}
                 </Link>
@@ -112,7 +116,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               <li key={e.slug}>
                 <Link
                   href={`/looks?evenement=${e.slug}`}
-                  className="block rounded-full bg-sand px-3 py-1 text-sm font-medium transition hover:bg-butter"
+                  className="lv-btn block rounded-full border border-white/90 bg-white/60 px-3.5 py-1.5 text-sm font-bold hover:bg-white"
                 >
                   {e.name}
                 </Link>
@@ -124,18 +128,20 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             <LookActions look={look} variant="large" />
           </div>
 
-          <h2 className="mt-10 font-serif text-3xl font-extrabold tracking-tight">Les pièces du look</h2>
+          <h2 className="mt-10 font-serif text-3xl font-normal tracking-tight">
+            Les pièces <em className="font-medium text-rose">du look</em>
+          </h2>
           <ul className="mt-4 space-y-3">
             {sortForDisplay(look.articles).map((article) => {
               const shop = shops[article.shop];
               return (
                 <li
                   key={article.id}
-                  className="flex items-center gap-4 rounded-2xl bg-white p-3 ring-1 ring-ink/10 transition hover:ring-ink/30"
+                  className="glass flex items-center gap-4 rounded-[1.5rem] p-3 transition hover:bg-white/80"
                 >
                   <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium leading-snug">{article.name}</p>
+                    <p className="font-bold leading-snug">{article.name}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
                       <span
                         className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
@@ -158,7 +164,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                     href={articleUrl(article)}
                     target="_blank"
                     rel="sponsored noopener"
-                    className="shrink-0 rounded-full border-2 border-ink px-3 py-1.5 text-sm font-medium transition hover:bg-ink hover:text-cream"
+                    className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream shadow-[0_6px_14px_rgb(209_31_90/0.3)]"
                   >
                     Voir <span className="hidden sm:inline">sur {shop.name}</span> ↗
                   </a>
@@ -167,9 +173,9 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             })}
           </ul>
           {total > 0 && (
-            <p className="mt-4 flex items-center justify-between rounded-2xl bg-ink px-5 py-3 text-cream">
+            <p className="mt-4 flex items-center justify-between rounded-full bg-ink px-6 py-3 font-bold text-cream">
               <span>Le look complet</span>
-              <span className="font-serif text-2xl font-bold">{euro.format(total)}</span>
+              <span className="font-serif font-medium text-2xl">{euro.format(total)}</span>
             </p>
           )}
           <p className="mt-3 text-xs leading-relaxed text-ink/50">
@@ -182,8 +188,9 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
       {similar.length > 0 && (
         <section className="mt-20">
-          <p className="font-hand text-2xl text-rose">Sur le même portant</p>
-          <h2 className="font-serif text-4xl font-extrabold tracking-tight">Dans le même esprit</h2>
+          <h2 className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
+            Dans le <em className="font-medium text-rose">même esprit</em>
+          </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((other) => (
               <LookCard key={other.id} look={other} styles={styles} events={events} />
