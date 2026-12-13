@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { LookCard } from "@/components/LookCard";
+import { LookFilters, looksHref } from "@/components/LookFilters";
+import {
+  budgetFilters,
+  colorFilters,
+  colorName,
+  materialFilters,
+  materialName,
+  matchesFilter,
+  sortLooks,
+  sortOptions,
+  type LookFilter,
+} from "@/lib/filters";
+import { getEvents, getLooks, getStyles } from "@/lib/looks";
+
+export const metadata: Metadata = {
+  title: "Les looks · Le vestiaire",
+  description: "Tous les looks, à filtrer par style, événement, budget, couleur et matière.",
+};
+
+// Le titre s'affiche tout de suite ; les filtres et les looks dépendent de
+// l'adresse (?style=…&evenement=…) et arrivent juste après.
+export default function LooksPage({ searchParams }: PageProps<"/looks">) {
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-12">
+      <p className="font-hand text-2xl text-rose">Tous les portants</p>
+      <h1 className="font-serif text-5xl font-extrabold tracking-tight sm:text-6xl">Les looks</h1>
+      <p className="mt-3 max-w-xl text-lg text-ink/70">
+        Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
+      </p>
+      <Suspense fallback={<p className="mt-10 text-ink/50">Chargement des looks…</p>}>
+        <FilteredLooks searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+function firstValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks">["searchParams"] }) {
+  const params = await searchParams;
+  const [styles, events, allLooks] = await Promise.all([getStyles(), getEvents(), getLooks()]);
+
+  // Un filtre inconnu dans l'adresse est simplement ignoré.
+  const pick = <T extends { slug: string }>(list: T[], value: string | undefined) =>
+    list.find((item) => item.slug === value)?.slug;
+  const active: LookFilter = {
+    style: pick(styles, firstValue(params.style)),
+    event: pick(events, firstValue(params.evenement)),
+    color: pick(colorFilters, firstValue(params.couleur)),
+    material: pick(materialFilters, firstValue(params.matiere)),
+    budget: pick(budgetFilters, firstValue(params.budget)),
+    sort: pick(sortOptions, firstValue(params.tri)),
+  };
+
+  const looks = sortLooks(
+    allLooks.filter((look) => matchesFilter(look, active)),
+    active.sort,
+  );
+  const { sort, ...filters } = active;
+  const hasFilter = Object.values(filters).some(Boolean);
+
+  // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
+  const countFor = (key: keyof LookFilter, slugs: string[]) =>
+    Object.fromEntries(
+      slugs.map((slug) => [slug, allLooks.filter((look) => matchesFilter(look, { ...active, [key]: slug })).length]),
+    );
+  const counts = {
+    style: countFor("style", styles.map((s) => s.slug)),
+    event: countFor("event", events.map((e) => e.slug)),
+    color: countFor("color", colorFilters.map((c) => c.slug)),
+    material: countFor("material", materialFilters.map((m) => m.slug)),
+    budget: countFor("budget", budgetFilters.map((b) => b.slug)),
+  };
+
+  const labels = [
+    styles.find((s) => s.slug === active.style)?.name,
+    events.find((e) => e.slug === active.event)?.name,
+    budgetFilters.find((b) => b.slug === active.budget)?.name,
+    colorName(active.color),
+    materialName(active.material),
+  ].filter(Boolean);
+
+  return (
+    <>
+      <div className="mt-8 rounded-[1.5rem] border-2 border-ink bg-white p-5">
+        <LookFilters styles={styles} events={events} active={active} counts={counts} />
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <p className="text-sm text-ink/60">
+          {looks.length} {looks.length > 1 ? "looks" : "look"}
+          {labels.map((label) => (
+            <span key={label}> · {label}</span>
+          ))}
+        </p>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+          <span className="text-ink/50">Trier :</span>
+          {sortOptions.map((option) => {
+            const current = (sort ?? "recents") === option.slug;
+            return (
+              <Link
+                key={option.slug}
+                href={looksHref({ ...active, sort: option.slug === "recents" ? undefined : option.slug })}
+                scroll={false}
+                aria-current={current ? "true" : undefined}
+                className={current ? "font-semibold text-ink" : "text-ink/60 hover:text-ink"}
+              >
+                {option.name}
+              </Link>
+            );
+          })}
+          {hasFilter && (
+            <Link href="/looks" scroll={false} className="underline underline-offset-4">
+              Effacer les filtres
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {looks.length > 0 ? (
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {looks.map((look) => (
+            <LookCard key={look.id} look={look} styles={styles} events={events} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-4 rounded-2xl border border-dashed border-ink/20 px-6 py-16 text-center">
+          <p className="font-serif text-2xl font-bold">Aucun look pour cette combinaison… pour l&apos;instant.</p>
+          <p className="mt-2 text-ink/60">Essaie un autre style ou une autre occasion.</p>
+          <Link
+            href="/looks"
+            scroll={false}
+            className="mt-6 inline-block rounded-full bg-ink px-5 py-2 text-sm text-cream transition hover:bg-rose"
+          >
+            Voir tous les looks
+          </Link>
+        </div>
+      )}
+    </>
+  );
+}
