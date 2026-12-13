@@ -5,8 +5,16 @@ import { Garment } from "@/components/Garment";
 import { productImage } from "@/lib/shops";
 import type { Article } from "@/lib/types";
 
-// Photo de l'article fournie par la boutique. Si elle ne charge pas (photo
-// retirée, réseau…), on affiche le dessin du vêtement à la place.
+// Photo de l'article fournie par la boutique, en trois essais :
+// 1. directement chez la boutique (le plus rapide) ;
+// 2. si la boutique refuse (blocage des liens directs…), via le serveur du
+//    site (/_next/image, autorisé dans next.config.ts) ;
+// 3. si rien ne marche (photo retirée…), le dessin du vêtement.
+function viaOurServer(url: string, width: number) {
+  const w = width <= 384 ? 384 : 640; // tailles acceptées par défaut par /_next/image
+  return `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=75`;
+}
+
 export function ProductPhoto({
   article,
   width = 600,
@@ -18,9 +26,9 @@ export function ProductPhoto({
   className?: string;
   priority?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
-  if (!article.imageUrl || failed) {
+  if (!article.imageUrl || attempt >= 2) {
     return (
       <div className={`grid place-items-center bg-sand/60 p-3 ${className}`}>
         <Garment article={article} className="max-h-full w-4/5" />
@@ -33,12 +41,12 @@ export function ProductPhoto({
     // évite de les faire transiter par notre serveur.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={productImage(article.imageUrl, width)}
+      src={attempt === 0 ? productImage(article.imageUrl, width) : viaOurServer(article.imageUrl, width)}
       alt={article.name}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setAttempt((n) => n + 1)}
       className={`bg-[#f3f1ee] object-cover object-top ${className}`}
     />
   );
