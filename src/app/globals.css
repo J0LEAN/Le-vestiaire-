@@ -104,7 +104,7 @@ body {
   50% { transform: rotate(1deg); }
 }
 .sway {
-  transform-origin: 50% 8%;
+  transform-origin: 54.5% 20%;
   animation: sway 7s ease-in-out infinite;
 }
 

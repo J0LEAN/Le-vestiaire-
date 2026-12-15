@@ -68,10 +68,10 @@ export default async function Home() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md pt-2">
-          {/* La barre du portant et le cintre en bois accroché dessus */}
+          {/* La barre du portant et le cintre accroché dessus */}
           <div className="relative">
-            <div className="rail absolute inset-x-2 top-[25px] z-20 h-3 rounded-full" />
-            <HangerArt className="sway relative z-10 mx-auto block w-60" />
+            <div className="rail absolute inset-x-2 top-[11px] z-20 h-3 rounded-full" />
+            <HangerArt className="sway relative z-10 mx-auto block w-60 text-ink" />
           </div>
           {featured && (
             <Link href={`/looks/${featured.slug}`} className="lv-card glass relative -mt-2 block rounded-[2.5rem] p-3">
