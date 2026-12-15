@@ -45,8 +45,8 @@ Sans `DATABASE_URL`, le site s'affiche quand même, avec les compteurs d'exemple
 
 ## Mettre en ligne sur Vercel
 
-1. Dans le projet Vercel, onglet *Storage*, ajouter une base Postgres (Neon). Vercel remplit `DATABASE_URL` tout seul.
-2. Dans *Settings > Environment Variables*, ajouter `BETTER_AUTH_SECRET` (une longue suite au hasard) et `BETTER_AUTH_URL` (l'adresse du site).
-3. Lancer une fois `npm run db:setup` avec cette `DATABASE_URL` pour créer les tables.
+1. Dans le projet Vercel, onglet *Storage*, ajouter une base Postgres (Neon) et la relier au projet. Vercel remplit `DATABASE_URL` tout seul.
+2. Redéployer. Les tables sont créées toutes seules (avant chaque build, et au démarrage du site).
+3. Facultatif : `BETTER_AUTH_SECRET` (sinon une clé est tirée de `DATABASE_URL`) et `BETTER_AUTH_URL` (l'adresse du site).
 
 Puis ouvrir http://localhost:3000.

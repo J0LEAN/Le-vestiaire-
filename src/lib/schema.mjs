@@ -1,0 +1,77 @@
+// Tables de la base de données : comptes (Better Auth), « j'aime »,
+// tenues enregistrées et looks créés par les membres.
+// Utilisé au démarrage du site (src/instrumentation.ts) et par `npm run db:setup`.
+// On peut le relancer sans risque : rien n'est effacé.
+import { betterAuth } from "better-auth";
+import { getMigrations } from "better-auth/db/migration";
+
+const SQL = `
+  create table if not exists look_like (
+    user_id text not null references "user"(id) on delete cascade,
+    look_id text not null,
+    created_at timestamptz not null default now(),
+    primary key (user_id, look_id)
+  );
+  create index if not exists look_like_look_id on look_like (look_id);
+
+  create table if not exists saved_look (
+    user_id text not null references "user"(id) on delete cascade,
+    look_id text not null,
+    created_at timestamptz not null default now(),
+    primary key (user_id, look_id)
+  );
+
+  create table if not exists user_photo (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    mime text not null,
+    width integer not null,
+    height integer not null,
+    data bytea not null,
+    created_at timestamptz not null default now()
+  );
+
+  create table if not exists user_look (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    mode text not null check (mode in ('photo', 'articles')),
+    title text not null,
+    description text not null default '',
+    style text,
+    event text,
+    photo_id text references user_photo(id) on delete set null,
+    created_at timestamptz not null default now()
+  );
+  create index if not exists user_look_user_id on user_look (user_id);
+
+  create table if not exists user_look_item (
+    look_id text not null references user_look(id) on delete cascade,
+    position integer not null,
+    name text not null,
+    category text not null,
+    url text,
+    price numeric(8, 2),
+    photo_id text references user_photo(id) on delete set null,
+    outline jsonb,
+    primary key (look_id, position)
+  );
+`;
+
+/** @param {import("pg").Pool} pool */
+export async function setupDatabase(pool) {
+  const client = await pool.connect();
+  try {
+    // Un seul serveur à la fois prépare la base (plusieurs peuvent démarrer ensemble).
+    await client.query("select pg_advisory_lock(424242)");
+    // Mêmes réglages que src/lib/auth.ts pour les tables des comptes.
+    const { runMigrations } = await getMigrations(
+      // (la clé ne sert à rien ici : cette instance ne fait que lister les tables)
+      betterAuth({ database: pool, secret: "preparation-des-tables-seulement", emailAndPassword: { enabled: true } }).options,
+    );
+    await runMigrations();
+    await client.query(SQL);
+  } finally {
+    await client.query("select pg_advisory_unlock(424242)").catch(() => {});
+    client.release();
+  }
+}
