@@ -93,21 +93,6 @@ body {
 .lv-up.s2 { animation-delay: 0.2s; }
 .lv-up.s3 { animation-delay: 0.32s; }
 
-/* ——— Le portant ——— */
-.rail {
-  background: #d9c8ce;
-}
-
-/* Léger balancement permanent (accueil) */
-@keyframes sway {
-  0%, 100% { transform: rotate(-1deg); }
-  50% { transform: rotate(1deg); }
-}
-.sway {
-  transform-origin: 50% 2px;
-  animation: sway 7s ease-in-out infinite;
-}
-
 /* Bandeau des boutiques qui défile */
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -144,7 +129,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sway, .marquee, .heart-pop, .burst,
+  .marquee, .heart-pop, .burst,
   .lv-up, .lv-card, .lv-card img, .lv-btn {
     animation: none !important;
     transition: none !important;
