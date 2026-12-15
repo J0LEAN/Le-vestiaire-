@@ -46,8 +46,8 @@ function Chip({
         aria-label={label}
         className={
           active
-            ? "flex items-center gap-1.5 rounded-full border-2 border-ink bg-ink px-3.5 py-1 text-sm font-medium text-cream"
-            : "flex items-center gap-1.5 rounded-full border-2 border-ink/15 bg-white px-3.5 py-1 text-sm font-medium transition hover:border-ink hover:bg-butter"
+            ? "lv-btn flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-sm font-bold text-cream shadow-[0_6px_14px_rgb(38_18_31/0.25)]"
+            : "lv-btn flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-4 py-1.5 text-sm font-bold hover:bg-white"
         }
       >
         {children}
@@ -59,7 +59,7 @@ function Chip({
 function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-      <p className="w-28 shrink-0 pt-1.5 text-sm font-medium text-ink/60">{title}</p>
+      <p className="w-28 shrink-0 pt-1.5 text-sm font-bold text-ink-muted">{title}</p>
       <ul className="flex flex-wrap gap-2">{children}</ul>
     </div>
   );
@@ -110,7 +110,7 @@ export function LookFilters({
         )}
       </Row>
       <details className="group/more" open>
-        <summary className="cursor-pointer list-none text-sm font-medium text-ink/70 hover:text-ink [&::-webkit-details-marker]:hidden">
+        <summary className="cursor-pointer list-none text-sm font-bold text-rose hover:text-ink [&::-webkit-details-marker]:hidden">
           <span className="group-open/more:hidden">+ Afficher couleur et matière</span>
           <span className="hidden group-open/more:inline">− Masquer couleur et matière</span>
         </summary>

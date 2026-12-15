@@ -1,75 +1,97 @@
 @import "tailwindcss";
 
-/* Palette du vestiaire : papier crème, encre, rouge tomate, vert mousse,
-   jaune beurre et bois du portant. (rose = la couleur d'accent, gardée sous
-   ce nom pour que toutes les pages suivent.) */
+/* Palette « rose poudré » adoucie : papier presque blanc, encre prune,
+   un seul accent vieux rose, cartes blanches discrètes.
+   Les anciens noms (cream, rose, butter…) sont gardés pour que toutes les
+   pages suivent sans tout réécrire. */
 @theme inline {
-  --color-cream: #f3ece0;
-  --color-ink: #1f1c19;
-  --color-rose: #d94a2b;
-  --color-sand: #e8dcc8;
-  --color-moss: #2f4a3c;
-  --color-butter: #f2c14e;
-  --color-blush: #f1c9bd;
-  --color-wood: #b9824f;
-  --font-sans: var(--font-instrument);
-  --font-serif: var(--font-bricolage); /* titres */
-  --font-hand: var(--font-caveat); /* écriture des étiquettes */
+  --color-cream: #fdf9fa; /* texte clair sur fond prune */
+  --color-paper: #f8f4f3; /* fond de page */
+  --color-mist: #f4efee; /* fond des photos */
+  --color-ink: #2b1a24;
+  --color-ink-muted: #6e5d66;
+  --color-rose: #a8446a; /* accent vieux rose */
+  --color-sand: #f1e8e9;
+  --color-moss: #6e5d66;
+  --color-butter: #f3dfe5;
+  --color-blush: #ecd3dc;
+  --color-wood: #e6d8dc;
+  --color-halo-rose: #e7b3c6;
+  --color-halo-peche: #f0cdb8;
+  --color-halo-lilas: #d7cdea;
+  --font-sans: var(--font-texte);
+  --font-serif: var(--font-titre); /* titres */
+  --font-hand: var(--font-titre);
 }
 
-/* Fond crème avec un grain de papier très léger */
+/* Fond clair avec un seul halo rosé très léger en haut de page */
 body {
-  background-color: var(--color-cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: var(--color-paper);
+  background-image: radial-gradient(60rem 36rem at 15% -10%, rgb(231 179 198 / 0.35), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--color-ink);
 }
 
-/* ——— Le portant ——— */
-.rail {
-  background: linear-gradient(180deg, #d9a36d 0%, #b9824f 45%, #8f5d33 100%);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.shelf {
-  background: linear-gradient(180deg, #c99263 0%, #a8713f 60%, #85562f 100%);
-  box-shadow: 0 6px 10px -6px rgba(60, 35, 15, 0.45);
+::selection {
+  background: #ecd3dc;
 }
 
-/* Les cintres se balancent au survol de la carte */
-@keyframes swing {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(5deg); }
-  45% { transform: rotate(-3.5deg); }
-  65% { transform: rotate(2deg); }
-  85% { transform: rotate(-0.8deg); }
-  100% { transform: rotate(0deg); }
-}
-.hanger {
-  transform-origin: 50% 2px;
-}
-.group:hover .hanger,
-.hanger:hover {
-  animation: swing 1.6s ease-out;
+.font-serif {
+  letter-spacing: -0.02em;
 }
 
-/* Les vêtements glissent sur le portant à l'arrivée */
-@keyframes slide-on-rail {
-  from { transform: translateX(-60px) rotate(-6deg); opacity: 0; }
-  60% { transform: translateX(4px) rotate(2deg); opacity: 1; }
-  to { transform: translateX(0) rotate(0deg); opacity: 1; }
-}
-.slide-on-rail {
-  animation: slide-on-rail 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.font-hand {
+  font-weight: 600;
 }
 
-/* Léger balancement permanent (accueil) */
-@keyframes sway {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
+/* Carte claire : blanc presque opaque, bord fin, ombre très douce */
+.glass,
+.glass-strong {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(43 26 36 / 0.07);
+  box-shadow: 0 6px 18px rgb(43 26 36 / 0.05);
 }
-.sway {
-  transform-origin: 50% 2px;
-  animation: sway 5s ease-in-out infinite;
+.glass-strong {
+  background: rgb(255 255 255 / 0.9);
 }
+
+/* Cartes qui se soulèvent et photos qui zooment doucement */
+.lv-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+.lv-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(43 26 36 / 0.09);
+}
+.lv-card img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lv-card:hover img {
+  transform: scale(1.02);
+}
+
+/* Boutons qui rebondissent */
+.lv-btn {
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, background-color 0.2s;
+}
+.lv-btn:hover {
+  filter: brightness(1.08);
+}
+.lv-btn:active {
+  transform: scale(0.98);
+}
+
+/* Les blocs montent en douceur à l'arrivée */
+@keyframes lv-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.lv-up { animation: lv-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lv-up.s1 { animation-delay: 0.1s; }
+.lv-up.s2 { animation-delay: 0.2s; }
+.lv-up.s3 { animation-delay: 0.32s; }
 
 /* Bandeau des boutiques qui défile */
 @keyframes marquee {
@@ -77,7 +99,7 @@ body {
   to { transform: translateX(-50%); }
 }
 .marquee {
-  animation: marquee 28s linear infinite;
+  animation: marquee 45s linear infinite;
 }
 
 /* Le cœur qui bondit */
@@ -107,7 +129,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hanger, .group:hover .hanger, .slide-on-rail, .sway, .marquee, .heart-pop, .burst {
+  .marquee, .heart-pop, .burst,
+  .lv-up, .lv-card, .lv-card img, .lv-btn {
     animation: none !important;
+    transition: none !important;
   }
 }
