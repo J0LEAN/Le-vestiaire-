@@ -99,3 +99,12 @@ export async function getLikeStats(): Promise<{ week: Record<string, number>; to
     total: Object.fromEntries(rows.map((r) => [r.look_id, Number(r.total)])),
   };
 }
+
+// Les looks qu'une personne aime, le plus récent d'abord.
+export async function getLikedLookIds(userId: string): Promise<string[]> {
+  const { rows } = await pool.query<{ look_id: string }>(
+    "select look_id from look_like where user_id = $1 order by created_at desc",
+    [userId],
+  );
+  return rows.map((r) => r.look_id);
+}

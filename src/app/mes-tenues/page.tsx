@@ -23,7 +23,7 @@ export default function MesTenuesPage() {
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement…</p>}>
         <SavedLooks />
       </Suspense>
-      <h2 className="mt-16 font-serif text-4xl font-semibold tracking-tight">
+      <h2 id="creations" className="mt-16 scroll-mt-28 font-serif text-4xl font-semibold tracking-tight">
         Mes <span className="text-rose">créations</span>
       </h2>
       <p className="mt-2 text-ink-muted">Les looks que tu as publiés.</p>
