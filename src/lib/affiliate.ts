@@ -54,6 +54,8 @@ export const affiliatePrograms: Partial<Record<ShopId, Program>> = {
   // Mango et COS : programmes à vérifier (Awin pour Mango selon les pays). Sans réglage, lien normal.
   // Amazon Partenaires : un simple « tag » ajouté au lien.
   amazon: { programme: "Amazon Partenaires", wrap: addParam("tag"), id: process.env.NEXT_PUBLIC_AMAZON_TAG },
+  // Rouje, Balzac, Musier, Des Petits Hauts, Polène, Sœur, Galeries Lafayette, & Other Stories, Jonak…
+  // ont souvent un programme (Awin, Effiliation, Affilae, Kwanko) : à ajouter ici une fois inscrite.
   // Kiabi, La Redoute, H&M… passent par Awin, Effiliation ou Kwanko : à ajouter ici le jour venu.
 };
 

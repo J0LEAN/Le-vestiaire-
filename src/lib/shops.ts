@@ -10,6 +10,21 @@ export const shops: Record<ShopId, { name: string; color: string; search: (q: st
   mango: { name: "Mango", color: "#1a1a1a", search: (q) => `https://shop.mango.com/fr/fr/search?q=${q}` },
   cos: { name: "COS", color: "#000000", search: (q) => `https://www.cos.com/fr-fr/search?q=${q}` },
   shein: { name: "SHEIN", color: "#222222", search: (q) => `https://fr.shein.com/pdsearch/${q}/` },
+  rouje: { name: "Rouje", color: "#b3202a", search: (q) => `https://www.rouje.com/search?q=${q}` },
+  balzac: { name: "Balzac Paris", color: "#6e1f2a", search: (q) => `https://www.balzac-paris.fr/search?q=${q}` },
+  musier: { name: "Musier Paris", color: "#3a2a20", search: (q) => `https://www.musier-paris.com/search?q=${q}` },
+  despetitshauts: { name: "Des Petits Hauts", color: "#2747a8", search: (q) => `https://www.despetitshauts.com/search?q=${q}` },
+  polene: { name: "Polène", color: "#6b4230", search: (q) => `https://www.polene-paris.com/search?q=${q}` },
+  soeur: { name: "Sœur", color: "#7d8452", search: (q) => `https://www.soeur.fr/search?q=${q}` },
+  leonharper: { name: "Leon & Harper", color: "#1d1d1d", search: (q) => `https://www.leonandharper.com/search?q=${q}` },
+  petitemendigote: { name: "Petite Mendigote", color: "#4b2440", search: (q) => `https://www.petitemendigote.fr/search?q=${q}` },
+  louisemisha: { name: "Louise Misha", color: "#1c2340", search: (q) => `https://www.louisemisha.com/search?q=${q}` },
+  jonak: { name: "Jonak", color: "#141414", search: (q) => `https://www.jonak.fr/recherche?q=${q}` },
+  stories: { name: "& Other Stories", color: "#1a1a1a", search: (q) => `https://www.stories.com/fr-fr/search/?q=${q}` },
+  galerieslafayette: { name: "Galeries Lafayette", color: "#000000", search: (q) => `https://www.galerieslafayette.com/s/${q}` },
+  armorlux: { name: "Armor-Lux", color: "#1c2a4a", search: (q) => `https://www.armorlux.com/search?q=${q}` },
+  patine: { name: "Patine", color: "#4f6f9a", search: (q) => `https://www.patine.fr/search?q=${q}` },
+  bensimon: { name: "Bensimon", color: "#1f2a4a", search: (q) => `https://www.bensimon.com/recherche?q=${q}` },
   amazon: { name: "Amazon", color: "#f08804", search: (q) => `https://www.amazon.fr/s?k=${q}` },
   kiabi: { name: "Kiabi", color: "#00a0df", search: (q) => `https://www.kiabi.com/search?q=${q}` },
   zara: { name: "Zara", color: "#111111", search: (q) => `https://www.zara.com/fr/fr/search?searchTerm=${q}` },
@@ -37,6 +52,9 @@ export function productImage(url: string, width = 600): string {
   if (url.includes("images.asos-media.com")) return `${url}?$n_${width >= 480 ? 640 : 320}w$&wid=${width}&fit=constrain`;
   if (url.includes("img01.ztat.net") || url.includes("media.cos.com")) return `${url}?imwidth=${width}`;
   if (url.includes("media.mango.com")) return `${url}?wid=${width}`;
+  if (url.includes("media.stories.com")) return `${url}?imwidth=${width}`;
+  // Boutiques Shopify (Rouje, Balzac, Musier, Polène…) : paramètre width.
+  if (url.includes("cdn.shopify.com")) return `${url}${url.includes("?") ? "&" : "?"}width=${width}`;
   // SHEIN : la photo est déjà fournie en 900 px de large.
   return url;
 }
