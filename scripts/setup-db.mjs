@@ -7,13 +7,15 @@ import { setupDatabase } from "../src/lib/schema.mjs";
 
 const optional = process.argv.includes("--if-configured");
 
-if (!process.env.DATABASE_URL) {
+const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+
+if (!databaseUrl) {
   if (optional) process.exit(0);
   console.error("DATABASE_URL manque : ajoute-la dans .env.local.");
   process.exit(1);
 }
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new pg.Pool({ connectionString: databaseUrl });
 try {
   await setupDatabase(pool);
   console.log("Base de données prête.");

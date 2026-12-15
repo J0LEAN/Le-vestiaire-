@@ -4,7 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { createHash } from "node:crypto";
 import { cache } from "react";
 import { headers } from "next/headers";
-import { isDatabaseConfigured, pool } from "@/lib/db";
+import { databaseUrl, isDatabaseConfigured, pool } from "@/lib/db";
 
 // Comptes : inscription et connexion par e-mail + mot de passe (Better Auth).
 // Les mots de passe sont chiffrés, les sessions sont gardées dans la base.
@@ -16,8 +16,8 @@ import { isDatabaseConfigured, pool } from "@/lib/db";
 //   sont acceptées pour se connecter.
 const secret =
   process.env.BETTER_AUTH_SECRET ||
-  (process.env.DATABASE_URL
-    ? createHash("sha256").update(`le-vestiaire:${process.env.DATABASE_URL}`).digest("base64url")
+  (databaseUrl
+    ? createHash("sha256").update(`le-vestiaire:${databaseUrl}`).digest("base64url")
     : undefined);
 
 const vercelOrigins = [
