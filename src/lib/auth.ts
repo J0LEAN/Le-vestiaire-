@@ -39,12 +39,17 @@ export const auth = betterAuth({
   plugins: [nextCookies()],
 });
 
-export type CurrentUser = { id: string; name: string };
+export type CurrentUser = { id: string; name: string; email: string; createdAt: Date };
 
 // La personne connectée, ou null. Lue une seule fois par page.
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!isDatabaseConfigured) return null;
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
-  return { id: session.user.id, name: session.user.name };
+  return {
+    id: session.user.id,
+    name: session.user.name,
+    email: session.user.email,
+    createdAt: new Date(session.user.createdAt),
+  };
 });
