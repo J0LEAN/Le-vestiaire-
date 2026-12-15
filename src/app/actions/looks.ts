@@ -2,9 +2,12 @@
 
 import { toggleLike, toggleSave } from "@/lib/activity";
 import { getCurrentUser } from "@/lib/auth";
+import { isCreationId } from "@/lib/creation-types";
+import { creationExists } from "@/lib/creations";
 import { getLooks } from "@/lib/looks";
 
 async function checkLook(lookId: string) {
+  if (isCreationId(lookId)) return creationExists(lookId);
   const looks = await getLooks();
   return looks.some((look) => look.id === lookId);
 }

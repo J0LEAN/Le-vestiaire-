@@ -7,7 +7,7 @@ import type { Look } from "@/lib/types";
 // Le cœur "j'aime" et le bouton "enregistrer la tenue" d'un look.
 // Ils dépendent de la personne connectée, donc ils arrivent juste après
 // le reste de la page (le temps de lire la base).
-export function LookActions({ look, variant = "icon" }: { look: Look; variant?: ButtonVariant }) {
+export function LookActions({ look, variant = "icon" }: { look: Pick<Look, "id" | "likes">; variant?: ButtonVariant }) {
   return (
     <Suspense fallback={<StaticLikes count={null} />}>
       <LookActionsInner look={look} variant={variant} />
@@ -15,7 +15,7 @@ export function LookActions({ look, variant = "icon" }: { look: Look; variant?: 
   );
 }
 
-async function LookActionsInner({ look, variant }: { look: Look; variant: ButtonVariant }) {
+async function LookActionsInner({ look, variant }: { look: Pick<Look, "id" | "likes">; variant: ButtonVariant }) {
   const activity = await getLookActivity();
   // Sans base de données branchée : on affiche le compteur d'exemple.
   if (!activity) return <StaticLikes count={look.likes} />;

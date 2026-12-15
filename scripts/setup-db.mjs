@@ -33,6 +33,42 @@ await pool.query(`
     created_at timestamptz not null default now(),
     primary key (user_id, look_id)
   );
+
+  -- Looks créés par les membres : les photos envoyées, le look et ses articles.
+  create table if not exists user_photo (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    mime text not null,
+    width integer not null,
+    height integer not null,
+    data bytea not null,
+    created_at timestamptz not null default now()
+  );
+
+  create table if not exists user_look (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    mode text not null check (mode in ('photo', 'articles')),
+    title text not null,
+    description text not null default '',
+    style text,
+    event text,
+    photo_id text references user_photo(id) on delete set null,
+    created_at timestamptz not null default now()
+  );
+  create index if not exists user_look_user_id on user_look (user_id);
+
+  create table if not exists user_look_item (
+    look_id text not null references user_look(id) on delete cascade,
+    position integer not null,
+    name text not null,
+    category text not null,
+    url text,
+    price numeric(8, 2),
+    photo_id text references user_photo(id) on delete set null,
+    outline jsonb,
+    primary key (look_id, position)
+  );
 `);
 
 await pool.end();

@@ -4,9 +4,10 @@ import { UserMenu } from "@/components/UserMenu";
 const links = [
   { href: "/looks", label: "Looks" },
   { href: "/tendances", label: "Tendances" },
+  { href: "/communaute", label: "Communauté" },
   { href: "/#styles", label: "Styles" },
-  { href: "/#evenements", label: "Événements" },
 ];
+const mobileLinks = [...links.slice(0, 3), { href: "/creer", label: "Créer" }];
 
 // En-tête « pilule de verre » qui flotte au-dessus de la page.
 export function SiteHeader() {
@@ -28,10 +29,18 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <UserMenu />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/creer"
+            className="lv-btn hidden rounded-full border border-ink/10 bg-white px-4 py-2.5 text-sm font-bold hover:text-rose md:inline-block"
+          >
+            ＋ Créer un look
+          </Link>
+          <UserMenu />
+        </div>
       </div>
       <nav className="glass mx-auto mt-2 flex max-w-6xl justify-center gap-1 rounded-full p-1 text-sm font-bold md:hidden">
-        {links.map((link) => (
+        {mobileLinks.map((link) => (
           <Link key={link.href} href={link.href} className="rounded-full px-3 py-1.5 hover:bg-white/75">
             {link.label}
           </Link>
