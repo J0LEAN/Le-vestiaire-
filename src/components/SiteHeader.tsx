@@ -16,8 +16,8 @@ export function SiteHeader() {
         <Link href="/" className="group flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight">
           {/* petit cintre */}
           <svg viewBox="0 0 34 26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-8 transition-transform duration-500 group-hover:rotate-12" aria-hidden="true">
-            <path d="M17 9.5V7.5c0-1.4 2.6-1.8 2.6-3.6A2.6 2.6 0 0 0 14.4 3.6" />
-            <path d="M17 9.5 3 21.5c-.8.7-.3 1.5.6 1.5h26.8c.9 0 1.4-.8.6-1.5L17 9.5Z" />
+            <path d="M17 12V6.5a3.4 3.4 0 1 1 6.2-1.9" />
+            <path d="M17 11c-5 0-10 4-13.6 8.6-.8 1 .2 2 1.2 1.4C8 18.6 12.5 15 17 15s9 3.6 12.4 6c1 .6 2-.4 1.2-1.4C27 15 22 11 17 11Z" />
           </svg>
           Le vestiaire
         </Link>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HangerArt } from "@/components/HangerArt";
 import { Suspense } from "react";
 import { LookCard, styleBackdrops } from "@/components/LookCard";
 import { LookPhotos } from "@/components/LookPhotos";
@@ -67,14 +68,13 @@ export default async function Home() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md pt-2">
-          {/* La barre du portant et le cintre */}
-          <div className="rail mx-2 h-3 rounded-full" />
-          <svg viewBox="0 0 120 40" className="sway relative z-10 mx-auto -mt-1 block h-12 w-36 text-ink" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M60 16v-5c0-3 6-3.6 6-7.6A6 6 0 0 0 54 3" />
-            <path d="M60 16 6 36h108L60 16Z" />
-          </svg>
+          {/* La barre du portant et le cintre en bois accroché dessus */}
+          <div className="relative">
+            <div className="rail absolute inset-x-2 top-[25px] z-20 h-3 rounded-full" />
+            <HangerArt className="sway relative z-10 mx-auto block w-60" />
+          </div>
           {featured && (
-            <Link href={`/looks/${featured.slug}`} className="lv-card glass relative -mt-3 block rounded-[2.5rem] p-3">
+            <Link href={`/looks/${featured.slug}`} className="lv-card glass relative -mt-2 block rounded-[2.5rem] p-3">
               <div className="rounded-[2rem] bg-mist p-2">
                 <LookPhotos articles={featured.articles} priority />
               </div>
