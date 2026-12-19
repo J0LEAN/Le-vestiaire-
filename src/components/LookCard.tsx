@@ -70,10 +70,15 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
-        {why && (
+        {why ? (
           <p className="rounded-2xl bg-blush/45 px-3 py-2 text-sm leading-snug">
             <span className="font-bold text-rose">Pourquoi ça te va : </span>
             {why}
+          </p>
+        ) : (
+          <p className="line-clamp-2 text-sm leading-snug text-ink-muted">
+            <span className="font-bold text-rose">Pourquoi ça marche : </span>
+            {look.why}
           </p>
         )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">

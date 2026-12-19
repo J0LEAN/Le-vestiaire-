@@ -8,7 +8,7 @@ import { getLooks } from "@/lib/looks";
 
 async function checkLook(lookId: string) {
   if (isCreationId(lookId)) return creationExists(lookId);
-  const looks = await getLooks();
+  const looks = await getLooks(undefined, { withWithdrawn: true });
   return looks.some((look) => look.id === lookId);
 }
 

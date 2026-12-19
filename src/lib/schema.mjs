@@ -55,6 +55,28 @@ const SQL = `
     outline jsonb,
     primary key (look_id, position)
   );
+
+  -- Vérification des articles chez les boutiques (chaque nuit, /api/verifier-articles).
+  -- state : ok, out_of_stock (épuisé), gone (supprimé). streak = nombre de
+  -- vérifications d'affilée avec ce même résultat (on attend 2 avant d'agir).
+  create table if not exists product_check (
+    product_id text primary key,
+    url text not null,
+    state text not null,
+    price numeric(8, 2),
+    streak integer not null default 1,
+    seen_at timestamptz, -- dernière fois vu en vente
+    checked_at timestamptz not null default now(),
+    last_result text not null, -- dernier résultat, y compris « blocked » (boutique qui refuse les robots)
+    detail text not null default ''
+  );
+
+  create table if not exists product_check_run (
+    id serial primary key,
+    started_at timestamptz not null default now(),
+    finished_at timestamptz,
+    summary jsonb
+  );
 `;
 
 /** @param {import("pg").Pool} pool */

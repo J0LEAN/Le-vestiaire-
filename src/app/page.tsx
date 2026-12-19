@@ -50,8 +50,18 @@ export default async function Home() {
             </Link>
           </div>
           <Link
+            href="/trouve-ton-style"
+            className="lv-btn mt-6 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-rose/30 bg-blush/60 px-5 py-3.5 hover:border-rose"
+          >
+            <span>
+              <span className="block font-bold">Tu ne sais pas quel style te va ?</span>
+              <span className="block text-sm text-ink-muted">5 questions simples, et on te propose des tenues faites pour toi.</span>
+            </span>
+            <span className="shrink-0 font-bold text-rose">Trouve ton style →</span>
+          </Link>
+          <Link
             href="/assortir"
-            className="lv-btn mt-6 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-white px-5 py-3.5 hover:border-rose"
+            className="lv-btn mt-3 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-white px-5 py-3.5 hover:border-rose"
           >
             <span>
               <span className="block font-bold">Tu as déjà une pièce et tu ne sais pas avec quoi la porter ?</span>

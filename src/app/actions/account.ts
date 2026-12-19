@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { isDatabaseConfigured } from "@/lib/db";
+import { isEmailConfigured } from "@/lib/email";
 import { safeNext } from "@/lib/safe-next";
 
 export type FormState = { error?: string; email?: string; name?: string };
@@ -18,6 +19,7 @@ const messages: Record<string, string> = {
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Un compte existe déjà avec cet e-mail.",
   INVALID_PASSWORD: "Ton mot de passe actuel n'est pas le bon.",
   PASSWORD_TOO_LONG: "Ce mot de passe est trop long.",
+  INVALID_TOKEN: "Ce lien ne marche plus (il a déjà servi ou il a plus d'une heure). Demande un nouveau lien.",
 };
 
 function errorMessage(error: unknown): string {
@@ -98,4 +100,40 @@ export async function changePassword(_prev: AccountFormState, formData: FormData
     return { error: errorMessage(error) };
   }
   return { ok: "Mot de passe changé." };
+}
+
+export type ResetFormState = { error?: string; sent?: boolean; email?: string };
+
+// « Mot de passe oublié » : envoie un lien par e-mail. On répond la même chose
+// que le compte existe ou non, pour ne pas révéler qui est inscrit.
+export async function requestPasswordReset(_prev: ResetFormState, formData: FormData): Promise<ResetFormState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (!isDatabaseConfigured) return { error: "La base de données n'est pas encore branchée.", email };
+  if (!isEmailConfigured && process.env.NODE_ENV === "production") {
+    return { error: "L'envoi d'e-mails n'est pas encore branché sur le site. Réessaie plus tard.", email };
+  }
+  if (!email) return { error: "Écris ton adresse e-mail.", email };
+  try {
+    await auth.api.requestPasswordReset({ body: { email }, headers: await headers() });
+  } catch (error) {
+    return { error: errorMessage(error), email };
+  }
+  return { sent: true, email };
+}
+
+// Lien reçu par e-mail : choisir un nouveau mot de passe.
+export async function resetPassword(_prev: ResetFormState, formData: FormData): Promise<ResetFormState> {
+  const token = String(formData.get("token") ?? "");
+  const newPassword = String(formData.get("newPassword") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (!token) return { error: messages.INVALID_TOKEN };
+  if (newPassword.length < 8) return { error: messages.PASSWORD_TOO_SHORT };
+  if (newPassword !== confirm) return { error: "Les deux mots de passe ne sont pas pareils." };
+  try {
+    await auth.api.resetPassword({ body: { token, newPassword }, headers: await headers() });
+  } catch (error) {
+    return { error: errorMessage(error) };
+  }
+  revalidatePath("/", "layout");
+  redirect("/connexion?mot-de-passe=change");
 }
