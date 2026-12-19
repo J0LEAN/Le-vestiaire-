@@ -6,7 +6,7 @@ import { PiecePicker } from "@/components/match/PiecePicker";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT } from "@/data/products";
 import { colorFilters, colorName } from "@/lib/filters";
-import { getEvents, getLooks, getStyles } from "@/lib/looks";
+import { getEvents, getLiveCatalogue, getLooks, getStyles } from "@/lib/looks";
 import { colorTips, findMatches, goesWith, groupNames, pieceKinds, type LookMatch, type PieceKind } from "@/lib/match";
 import { articleUrl, shops } from "@/lib/shops";
 import type { Article, ColorFamily, Product } from "@/lib/types";
@@ -70,8 +70,8 @@ async function Results({ searchParams }: { searchParams: PageProps<"/assortir">[
 }
 
 async function Matches({ kind, color }: { kind: PieceKind; color: ColorFamily }) {
-  const [styles, events, allLooks] = await Promise.all([getStyles(), getEvents(), getLooks()]);
-  const { looks, suggestions } = findMatches(allLooks, kind, color);
+  const [styles, events, allLooks, catalogue] = await Promise.all([getStyles(), getEvents(), getLooks(), getLiveCatalogue()]);
+  const { looks, suggestions } = findMatches(allLooks, kind, color, undefined, catalogue);
   const kindName = pieceKinds.find((k) => k.slug === kind)!.name;
   const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
@@ -143,7 +143,7 @@ async function Matches({ kind, color }: { kind: PieceKind; color: ColorFamily })
           ))}
         </div>
         <p className="mt-4 text-xs leading-relaxed text-ink/50">
-          Prix relevés le {checkedAt} : ils peuvent avoir changé. Certains liens sont affiliés : si tu achètes après avoir
+          Prix vérifiés chaque nuit quand la boutique le permet (sinon relevés le {checkedAt}) : ils peuvent avoir changé. Certains liens sont affiliés : si tu achètes après avoir
           cliqué, Le vestiaire peut toucher une petite commission, sans surcoût pour toi.
         </p>
       </section>

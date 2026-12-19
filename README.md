@@ -32,6 +32,16 @@ Pages : `/tendances` (classement de la semaine), `/looks` (liste filtrée par `?
 
 Le cœur et le marque-page d'un look sont dans `src/components/LookActions.tsx` : il suffit d'y passer le look (`<LookActions look={look} />`). Sans compte, un clic envoie vers la connexion puis ramène sur la page.
 
+## Articles et prix à jour
+
+Chaque nuit (3 h UTC, `vercel.json`), Vercel appelle `/api/verifier-articles` : chaque article du catalogue est vérifié chez la boutique (`src/lib/verify-product.ts`). Résultats dans la table `product_check`, appliqués aux looks par `src/lib/catalogue-live.ts` :
+
+- prix lu sur la boutique → il remplace le prix du catalogue, avec « prix vu le … » ;
+- article épuisé ou supprimé **deux nuits de suite** → remplacé par la pièce la plus ressemblante (même type, même couleur) ;
+- pièce principale disparue sans remplaçant (ou look en photo portée) → le look disparaît des listes, sa page reste ouverte.
+
+Les boutiques qui bloquent les robots (ASOS, Zalando, COS, Mango, SHEIN, & Other Stories, Galeries Lafayette) gardent leurs prix du catalogue. Les boutiques Shopify (Balzac, Rouje, Musier…), Jonak et Bensimon sont vérifiées.
+
 ## Lancer le site sur un ordinateur
 
 ```bash
