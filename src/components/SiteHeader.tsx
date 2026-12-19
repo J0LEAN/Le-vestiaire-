@@ -4,6 +4,7 @@ import { UserMenu } from "@/components/UserMenu";
 const links = [
   { href: "/looks", label: "Looks" },
   { href: "/budget", label: "Mon budget" },
+  { href: "/assortir", label: "Assortir" },
   { href: "/tendances", label: "Tendances" },
   { href: "/communaute", label: "Communauté" },
   { href: "/#styles", label: "Styles" },
@@ -12,7 +13,7 @@ const mobileLinks = [
   links[0],
   { href: "/budget", label: "Budget" },
   links[2],
-  links[3],
+  links[4],
   { href: "/creer", label: "Créer" },
 ];
 
