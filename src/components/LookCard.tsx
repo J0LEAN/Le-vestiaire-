@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LookActions } from "@/components/LookActions";
-import { LookPhotos } from "@/components/LookPhotos";
+import { LookCover } from "@/components/LookCover";
 import { lookTotal } from "@/lib/filters";
 import type { Event, Look, Style } from "@/lib/types";
 
@@ -44,7 +44,7 @@ export function LookCard({
         style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
         aria-label={look.title}
       >
-        <LookPhotos articles={look.articles} />
+        <LookCover look={look} />
       </Link>
 
       <div className="flex flex-1 flex-col gap-2 px-2.5 pb-2 pt-3.5">

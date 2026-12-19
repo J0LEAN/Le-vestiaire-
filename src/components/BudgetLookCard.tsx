@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BuyAllButton } from "@/components/BuyAllButton";
 import { styleBackdrops } from "@/components/LookCard";
+import { LookCover } from "@/components/LookCover";
 import { LookPhotos, sortForDisplay } from "@/components/LookPhotos";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import type { BudgetLook } from "@/lib/budget";
@@ -26,7 +27,8 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
         style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
         aria-label={`Voir le look d'origine : ${original.title}`}
       >
-        <LookPhotos articles={articles} />
+        {/* La photo portée ne vaut que si aucune pièce n'a été changée. */}
+        {isAdapted ? <LookPhotos articles={articles} /> : <LookCover look={original} />}
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 px-2.5 pb-2 pt-3.5">
