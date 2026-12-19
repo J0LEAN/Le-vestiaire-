@@ -21,6 +21,7 @@ export type QuizQuestion = {
   key: "tenue" | "couleurs" | "priorite" | "evenement" | "budget";
   title: string;
   help: string;
+  multiple?: boolean; // plusieurs réponses possibles (bouton « Valider »)
   options: QuizOption[];
 };
 
@@ -40,13 +41,16 @@ export const quizQuestions: QuizQuestion[] = [
   {
     key: "couleurs",
     title: "Les couleurs que tu aimes porter",
-    help: "Celles que tu choisis sans réfléchir quand tu t'habilles.",
+    help: "Choisis-en autant que tu veux, puis valide.",
+    multiple: true,
     options: [
       { slug: "neutres", label: "Noir, blanc, gris", points: { minimaliste: 2, chic: 1 }, colors: ["noir", "blanc", "gris"], swatches: ["#1f1a1c", "#ffffff", "#9b9699"] },
       { slug: "naturels", label: "Beige, camel, marron", points: { boheme: 2, minimaliste: 1 }, colors: ["beige", "marron"], swatches: ["#e3d3bc", "#b98a5e", "#6b4a33"] },
-      { slug: "jean", label: "Bleu jean et blanc", points: { casual: 2 }, colors: ["bleu", "blanc"], swatches: ["#4d6b94", "#9db3d1", "#ffffff"] },
-      { slug: "douces", label: "Rose, tons poudrés", points: { chic: 1, boheme: 1 }, colors: ["rose", "violet"], swatches: ["#ecc4d0", "#d9a3b5", "#cdbfe0"] },
-      { slug: "vives", label: "Des couleurs vives", points: { streetwear: 2, casual: 1 }, colors: ["rouge", "vert", "jaune"], swatches: ["#c8343b", "#3f8a5a", "#e9c23d"] },
+      { slug: "jean", label: "Bleu, bleu jean", points: { casual: 2 }, colors: ["bleu"], swatches: ["#2f4468", "#4d6b94", "#9db3d1"] },
+      { slug: "douces", label: "Rose, lilas, tons poudrés", points: { chic: 1, boheme: 1 }, colors: ["rose", "violet"], swatches: ["#ecc4d0", "#d9a3b5", "#cdbfe0"] },
+      { slug: "rouges", label: "Rouge, bordeaux", points: { chic: 1, streetwear: 1 }, colors: ["rouge"], swatches: ["#c8343b", "#8c2333", "#5e1a26"] },
+      { slug: "verts", label: "Vert, kaki", points: { boheme: 1, casual: 1 }, colors: ["vert"], swatches: ["#a9c3a0", "#3f8a5a", "#6b6b3a"] },
+      { slug: "vives", label: "Jaune, couleurs pop", points: { streetwear: 2, casual: 1 }, colors: ["jaune", "dore"], swatches: ["#f3dc7a", "#e9c23d", "#e8873a"] },
     ],
   },
   {
@@ -68,6 +72,7 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       { slug: "quotidien", label: "Tous les jours" },
       { slug: "travail", label: "Le travail" },
+      { slug: "week-end", label: "Le week-end" },
       { slug: "soiree", label: "Une soirée" },
       { slug: "mariage", label: "Un mariage" },
       { slug: "vacances", label: "Les vacances" },
@@ -94,14 +99,22 @@ export function readAnswers(params: Record<string, string | string[] | undefined
   for (const q of quizQuestions) {
     const raw = params[q.key];
     const value = Array.isArray(raw) ? raw[0] : raw;
-    if (!value || !q.options.some((o) => o.slug === value)) return undefined;
-    answers[q.key] = value;
+    if (!value) return undefined;
+    // Plusieurs réponses : séparées par des virgules, ex. couleurs=neutres,douces
+    const picked = (q.multiple ? value.split(",") : [value]).filter((v) => q.options.some((o) => o.slug === v));
+    if (picked.length === 0) return undefined;
+    answers[q.key] = [...new Set(picked)].join(",");
   }
   return answers as QuizAnswers;
 }
 
 export function answersQuery(answers: QuizAnswers) {
   return new URLSearchParams(answers).toString();
+}
+
+// Les réponses choisies à une question (plusieurs pour les couleurs).
+export function picked(answers: QuizAnswers, key: QuizQuestion["key"]) {
+  return answers[key].split(",").map((slug) => option(key, slug));
 }
 
 function option(key: QuizQuestion["key"], slug: string) {
@@ -156,8 +169,10 @@ const ORDER: StyleSlug[] = ["casual", "chic", "minimaliste", "boheme", "streetwe
 export function scoreStyles(answers: QuizAnswers): { slug: StyleSlug; score: number }[] {
   const scores = Object.fromEntries(ORDER.map((s) => [s, 0])) as Record<StyleSlug, number>;
   for (const key of ["tenue", "couleurs", "priorite"] as const) {
-    for (const [style, pts] of Object.entries(option(key, answers[key]).points ?? {})) {
-      scores[style as StyleSlug] += pts;
+    const options = picked(answers, key);
+    for (const o of options) {
+      // Avec plusieurs couleurs, la question compte autant qu'avec une seule.
+      for (const [style, pts] of Object.entries(o.points ?? {})) scores[style as StyleSlug] += pts / options.length;
     }
   }
   // À égalité, la tenue choisie à la première question l'emporte.
@@ -191,7 +206,7 @@ function rank(looks: Look[], colors: ColorFamily[]) {
 export function quizResult(answers: QuizAnswers, allLooks: Look[], count = 9): QuizResult {
   const [best, next] = scoreStyles(answers);
   const second = next.score >= best.score - 1 && next.score > 0 ? next.slug : undefined;
-  const colors = option("couleurs", answers.couleurs).colors ?? [];
+  const colors = [...new Set(picked(answers, "couleurs").flatMap((o) => o.colors ?? []))];
 
   // D'abord les looks qui collent à tout (style, occasion, budget), puis on
   // complète avec les plus proches pour toujours proposer assez de tenues.
@@ -233,6 +248,9 @@ export function quizResult(answers: QuizAnswers, allLooks: Look[], count = 9): Q
   };
 }
 
-export function answerLabel(key: QuizQuestion["key"], slug: string) {
-  return option(key, slug).label;
+export function answerLabel(key: QuizQuestion["key"], value: string) {
+  return value
+    .split(",")
+    .map((slug) => option(key, slug).label)
+    .join(" + ");
 }
