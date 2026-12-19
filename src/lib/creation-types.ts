@@ -50,13 +50,14 @@ export type Creation = {
   photoWidth: number | null;
   photoHeight: number | null;
   author: string;
+  authorIsNew: boolean; // inscrit depuis moins de 30 jours : badge « Nouveau membre »
   authorId: string;
   createdAt: string;
   items: CreationItem[];
 };
 
 // Ce que le formulaire envoie au serveur.
-export type CreationInput = Omit<Creation, "id" | "author" | "authorId" | "createdAt" | "photoWidth" | "photoHeight">;
+export type CreationInput = Omit<Creation, "id" | "author" | "authorIsNew" | "authorId" | "createdAt" | "photoWidth" | "photoHeight">;
 
 // Les looks créés ont un identifiant qui commence par « c- » : il sert aussi
 // pour les « j'aime » et les tenues enregistrées.

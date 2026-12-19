@@ -181,6 +181,7 @@ type LookRow = {
   photo_width: number | null;
   photo_height: number | null;
   author: string;
+  author_is_new: boolean;
   user_id: string;
   created_at: Date;
 };
@@ -194,16 +195,20 @@ type ItemRow = {
   outline: Outline | null;
 };
 
-async function readCreations(where: string, params: unknown[], limit = 60): Promise<Creation[]> {
+// Un membre est « nouveau » pendant ses 30 premiers jours sur le site.
+const NEW_MEMBER_DAYS = 30;
+
+async function readCreations(where: string, params: unknown[], limit = 60, order = "desc"): Promise<Creation[]> {
   if (!isDatabaseConfigured) return [];
   const { rows: looks } = await pool.query<LookRow>(
     `select l.id, l.mode, l.title, l.description, l.style, l.event, l.photo_id, l.created_at, l.user_id,
-            p.width as photo_width, p.height as photo_height, u.name as author
+            p.width as photo_width, p.height as photo_height, u.name as author,
+            u."createdAt" > now() - interval '${NEW_MEMBER_DAYS} days' as author_is_new
        from user_look l
        join "user" u on u.id = l.user_id
        left join user_photo p on p.id = l.photo_id
       where ${where}
-      order by l.created_at desc
+      order by l.created_at ${order === "asc" ? "asc" : "desc"}
       limit ${limit}`,
     params,
   );
@@ -224,6 +229,7 @@ async function readCreations(where: string, params: unknown[], limit = 60): Prom
     photoWidth: l.photo_width,
     photoHeight: l.photo_height,
     author: l.author,
+    authorIsNew: l.author_is_new,
     authorId: l.user_id,
     createdAt: l.created_at.toISOString(),
     items: items
@@ -241,6 +247,11 @@ async function readCreations(where: string, params: unknown[], limit = 60): Prom
 
 export async function getCreations(): Promise<Creation[]> {
   return readCreations("true", []);
+}
+
+// Les tout premiers looks publiés sur le site (mis en avant sur la page Communauté).
+export async function getFirstCreations(limit: number): Promise<Creation[]> {
+  return readCreations("true", [], limit, "asc");
 }
 
 export async function getCreation(id: string): Promise<Creation | null> {
