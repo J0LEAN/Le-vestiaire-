@@ -23,7 +23,7 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
       <Link
         href={`/looks/${original.slug}`}
         className="relative block overflow-hidden rounded-[1.5rem] p-2"
-        style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#fbf4f7" }}
+        style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
         aria-label={`Voir le look d'origine : ${original.title}`}
       >
         <LookPhotos articles={articles} />

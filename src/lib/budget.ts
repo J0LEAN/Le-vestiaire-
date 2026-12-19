@@ -48,7 +48,7 @@ const key = (a: Article) => a.shopUrl ?? `${a.shop}:${a.name}`;
 
 function matches(look: Look, search: BudgetSearch) {
   if (search.event && !look.events.includes(search.event)) return false;
-  if (search.style && !look.styles.includes(search.style)) return false;
+  if (search.style && look.style !== search.style) return false;
   return true;
 }
 
@@ -127,7 +127,7 @@ export function findBudgetLooks(
   const poolLooks = looks.filter(
     (look) =>
       (!poolEvents || look.events.some((e) => poolEvents.includes(e))) &&
-      (!search.style || look.styles.includes(search.style)),
+      (!search.style || look.style === search.style),
   );
   const seen = new Set<string>();
   const pool: Article[] = [];

@@ -31,7 +31,7 @@ export function LookCard({
   rank?: number; // position dans les tendances
 }) {
   const tags = [
-    ...look.styles.map((s) => styles.find((x) => x.slug === s)?.name),
+    styles.find((x) => x.slug === look.style)?.name,
     ...look.events.map((e) => events.find((x) => x.slug === e)?.name),
   ].filter(Boolean);
   const total = lookTotal(look);
@@ -41,7 +41,7 @@ export function LookCard({
       <Link
         href={`/looks/${look.slug}`}
         className="relative block overflow-hidden rounded-[1.5rem] p-2"
-        style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#fbf4f7" }}
+        style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
         aria-label={look.title}
       >
         <LookPhotos articles={look.articles} />

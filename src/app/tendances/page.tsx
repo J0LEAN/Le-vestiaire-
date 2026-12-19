@@ -47,7 +47,7 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
       {/* Le n° 1, en grand */}
       <section
         className="lv-card glass group mt-10 grid items-center gap-6 overflow-hidden rounded-[2.5rem] p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr]"
-        style={{ backgroundColor: styleBackdrops[first.styles[0]] }}
+        style={{ backgroundColor: styleBackdrops[first.style] }}
       >
         <LookPhotos articles={first.articles} priority />
         <div>

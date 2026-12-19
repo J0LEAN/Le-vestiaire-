@@ -42,22 +42,22 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   ]);
   if (!look) notFound();
 
-  const lookStyles = styles.filter((s) => look.styles.includes(s.slug));
+  const lookStyles = styles.filter((s) => s.slug === look.style);
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
   const total = lookTotal(look);
   const smallBudget = smallBudgetTotal(look);
   const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
-  // Looks qui partagent au moins un style ou un événement.
+  // Looks qui partagent le style ou au moins un événement.
   const similar = allLooks
     .filter(
       (other) =>
         other.id !== look.id &&
-        (other.styles.some((s) => look.styles.includes(s)) || other.events.some((e) => look.events.includes(e))),
+        (other.style === look.style || other.events.some((e) => look.events.includes(e))),
     )
     .sort(
       (a, b) =>
-        b.styles.filter((s) => look.styles.includes(s)).length - a.styles.filter((s) => look.styles.includes(s)).length,
+        Number(b.style === look.style) - Number(a.style === look.style),
     )
     .slice(0, 3);
 
@@ -74,7 +74,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
         >
           <div
             className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
-            style={{ backgroundColor: styleBackdrops[look.styles[0]] ?? "#fbf4f7" }}
+            style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
           >
             {sortForDisplay(look.articles).map((article, i) => (
               <a

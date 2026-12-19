@@ -109,7 +109,7 @@ export default async function Home() {
           <SectionTitle kicker="Choisis ton portant" title="Par style" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {styles.map((style, i) => {
-              const ofStyle = looks.filter((look) => look.styles.includes(style.slug));
+              const ofStyle = looks.filter((look) => look.style === style.slug);
               const sample = ofStyle[i % ofStyle.length];
               return (
                 <Link

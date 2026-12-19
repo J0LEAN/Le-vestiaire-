@@ -76,7 +76,7 @@ export function sortLooks(looks: Look[], sort?: string): Look[] {
 }
 
 export function matchesFilter(look: Look, filter: LookFilter): boolean {
-  if (filter.style && !look.styles.includes(filter.style)) return false;
+  if (filter.style && look.style !== filter.style) return false;
   if (filter.event && !look.events.includes(filter.event)) return false;
   if (filter.color && !look.articles.some((a) => a.colorFamily === filter.color)) return false;
   if (filter.material && !look.articles.some((a) => a.material === filter.material)) return false;
