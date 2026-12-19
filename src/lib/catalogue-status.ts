@@ -37,3 +37,18 @@ export async function getProductChecks(): Promise<ProductChecks> {
     return {};
   }
 }
+
+// Photos mortes relevées par la vérification de la nuit (src/app/api/verifier-photos).
+export async function getBrokenImages(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CHECKS_TAG);
+  if (!isDatabaseConfigured) return [];
+  try {
+    const { rows } = await pool.query<{ url: string }>("select url from image_check where state = 'broken'");
+    return rows.map((r) => r.url);
+  } catch (error) {
+    console.error("Lecture des vérifications de photos impossible :", error);
+    return [];
+  }
+}

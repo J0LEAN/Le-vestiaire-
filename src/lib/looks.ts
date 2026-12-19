@@ -2,7 +2,7 @@ import { cache } from "react";
 import { events, styles } from "@/data/categories";
 import { looks } from "@/data/looks";
 import { liveCatalogue, liveLook } from "@/lib/catalogue-live";
-import { getProductChecks } from "@/lib/catalogue-status";
+import { getBrokenImages, getProductChecks } from "@/lib/catalogue-status";
 import { matchesFilter, type LookFilter } from "@/lib/filters";
 import type { Event, Look, Product, Style } from "@/lib/types";
 
@@ -14,10 +14,30 @@ import type { Event, Look, Product, Style } from "@/lib/types";
 // jour, pièces disparues remplacées) : voir src/lib/catalogue-live.ts.
 
 const getLive = cache(async (): Promise<{ catalogue: Record<string, Product>; looks: Look[] }> => {
-  const checks = await getProductChecks();
-  const catalogue = liveCatalogue(checks);
-  return { catalogue, looks: looks.map((look) => liveLook(look, checks, catalogue)) };
+  const [checks, broken] = await Promise.all([getProductChecks(), getBrokenImages()]);
+  const brokenImages = new Set(broken);
+  const catalogue = withoutBrokenImages(liveCatalogue(checks), brokenImages);
+  return {
+    catalogue,
+    looks: looks.map((look) => withoutBrokenPhotos(liveLook(look, checks, catalogue), brokenImages)),
+  };
 });
+
+// Photo d'article morte : on montre le dessin du vêtement à la place.
+function withoutBrokenImages(catalogue: Record<string, Product>, broken: Set<string>): Record<string, Product> {
+  if (broken.size === 0) return catalogue;
+  return Object.fromEntries(
+    Object.entries(catalogue).map(([id, p]) => [id, broken.has(p.imageUrl) ? { ...p, imageUrl: "" } : p]),
+  );
+}
+
+// Photo de look morte : le look est retiré des listes (jamais de carte vide).
+function withoutBrokenPhotos(look: Look, broken: Set<string>): Look {
+  if (broken.size === 0) return look;
+  const articles = look.articles.map((a) => (a.imageUrl && broken.has(a.imageUrl) ? { ...a, imageUrl: undefined } : a));
+  const photoBroken = look.photo !== undefined && broken.has(look.photo.url);
+  return { ...look, articles, withdrawn: look.withdrawn || photoBroken || undefined };
+}
 
 // Les articles encore en vente, à leur prix vérifié (pour les alternatives et suggestions).
 export async function getLiveCatalogue(): Promise<Record<string, Product>> {

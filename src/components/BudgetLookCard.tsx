@@ -20,7 +20,7 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
   const left = Math.round((max - total) * 100) / 100;
 
   return (
-    <article className="glass flex min-w-0 flex-col rounded-[2rem] p-2.5">
+    <article data-look-card className="glass flex min-w-0 flex-col rounded-[2rem] p-2.5">
       <Link
         href={`/looks/${original.slug}`}
         className="relative block overflow-hidden rounded-[1.5rem] p-2"

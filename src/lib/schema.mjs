@@ -91,6 +91,17 @@ const SQL = `
     detail text not null default ''
   );
 
+  -- Vérification de la nuit des photos (photos de looks et d'articles).
+  -- state : ok, broken (adresse morte : 404, pas une image…). Les refus
+  -- incertains (boutique qui bloque, réseau) ne changent pas l'état.
+  create table if not exists image_check (
+    url text primary key,
+    state text not null,
+    streak integer not null default 1,
+    checked_at timestamptz not null default now(),
+    detail text not null default ''
+  );
+
   create table if not exists product_check_run (
     id serial primary key,
     started_at timestamptz not null default now(),
