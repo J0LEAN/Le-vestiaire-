@@ -1,6 +1,6 @@
 // Tables de la base de données : comptes (Better Auth), « j'aime »,
 // tenues enregistrées et looks créés par les membres.
-// Utilisé au démarrage du site (src/instrumentation.ts) et par `npm run db:setup`.
+// Utilisé à chaque déploiement (avant le build) et par `npm run db:setup`.
 // On peut le relancer sans risque : rien n'est effacé.
 import { betterAuth } from "better-auth";
 import { getMigrations } from "better-auth/db/migration";
@@ -92,19 +92,27 @@ const SQL = `
 
 /** @param {import("pg").Pool} pool */
 export async function setupDatabase(pool) {
+  // Mêmes réglages que src/lib/auth.ts pour les tables des comptes.
+  const { runMigrations } = await getMigrations(
+    // (la clé ne sert à rien ici : cette instance ne fait que lister les tables)
+    betterAuth({ database: pool, secret: "preparation-des-tables-seulement", emailAndPassword: { enabled: true } }).options,
+  );
+  await runMigrations();
+
   const client = await pool.connect();
   try {
-    // Un seul serveur à la fois prépare la base (plusieurs peuvent démarrer ensemble).
-    await client.query("select pg_advisory_lock(424242)");
-    // Mêmes réglages que src/lib/auth.ts pour les tables des comptes.
-    const { runMigrations } = await getMigrations(
-      // (la clé ne sert à rien ici : cette instance ne fait que lister les tables)
-      betterAuth({ database: pool, secret: "preparation-des-tables-seulement", emailAndPassword: { enabled: true } }).options,
-    );
-    await runMigrations();
+    // Un seul à la fois prépare la base. Verrou lié à la transaction (et non à la
+    // connexion) : il est toujours rendu au commit, même derrière le « pooler » de
+    // Neon. Avec un verrou de connexion, il pouvait rester bloqué et figer le site.
+    await client.query("begin");
+    await client.query("set local lock_timeout = '20s'");
+    await client.query("select pg_advisory_xact_lock(424243)");
     await client.query(SQL);
+    await client.query("commit");
+  } catch (error) {
+    await client.query("rollback").catch(() => {});
+    throw error;
   } finally {
-    await client.query("select pg_advisory_unlock(424242)").catch(() => {});
     client.release();
   }
 }
