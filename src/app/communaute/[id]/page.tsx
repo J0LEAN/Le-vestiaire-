@@ -41,7 +41,11 @@ async function Creation({ params }: { params: PageProps<"/communaute/[id]">["par
   const header = (
     <div className="mb-10">
       <span className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
-        Look de {creation.author} · {date}
+        Look de{" "}
+        <Link href={`/membre/${creation.authorId}`} className="underline-offset-4 hover:underline">
+          {creation.author}
+        </Link>{" "}
+        · {date}
       </span>
       <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1] tracking-[-0.02em] sm:text-5xl">{creation.title}</h1>
       {creation.description && <p className="mt-4 text-lg leading-relaxed text-ink-muted">{creation.description}</p>}
@@ -70,7 +74,11 @@ async function Creation({ params }: { params: PageProps<"/communaute/[id]">["par
         </p>
       )}
       <p className="mt-3 text-xs leading-relaxed text-ink/50">
-        Look et liens ajoutés par {creation.author}. Certains liens peuvent être affiliés : si tu achètes après avoir
+        Look et liens ajoutés par{" "}
+        <Link href={`/membre/${creation.authorId}`} className="font-bold hover:text-rose">
+          {creation.author}
+        </Link>
+        . Certains liens peuvent être affiliés : si tu achètes après avoir
         cliqué, Le vestiaire peut toucher une petite commission, sans surcoût pour toi.
       </p>
     </>

@@ -3,14 +3,18 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions/account";
-import { NameForm, PasswordForm } from "@/components/AccountForms";
+import { PasswordForm } from "@/components/AccountForms";
+import { ProfileForm, ProfilePhotoPicker } from "@/components/ProfileForm";
+import { Avatar, ProfileHeader } from "@/components/ProfileHeader";
 import { CreationCard } from "@/components/CreationCard";
 import { LookCard } from "@/components/LookCard";
 import { getLikedLookIds, getSavedLookIds } from "@/lib/activity";
 import { getCurrentUser } from "@/lib/auth";
 import { isCreationId } from "@/lib/creation-types";
 import { getCreation, getCreationsByUser } from "@/lib/creations";
+import { creationPhoto } from "@/lib/creation-view";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
+import { getProfile } from "@/lib/profiles";
 
 export const metadata: Metadata = { title: "Mon compte · Le vestiaire" };
 
@@ -33,7 +37,7 @@ async function Account() {
     getSavedLookIds(user.id),
     getCreationsByUser(user.id),
   ]);
-  const since = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(user.createdAt);
+  const profile = { id: user.id, name: user.name, createdAt: user.createdAt, ...(await getProfile(user.id)) };
 
   const stats = [
     { n: saved.length, label: saved.length > 1 ? "tenues enregistrées" : "tenue enregistrée", href: "/mes-tenues" },
@@ -43,20 +47,14 @@ async function Account() {
 
   return (
     <>
-      <div className="flex items-center gap-4 sm:gap-5">
-        <div
-          aria-hidden="true"
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-rose font-serif text-2xl sm:h-20 sm:w-20 sm:text-4xl font-semibold text-cream"
-        >
-          {user.name.trim().charAt(0).toUpperCase() || "?"}
-        </div>
-        <div>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-6xl">Mon compte</h1>
-          <p className="mt-1 text-ink-muted sm:text-lg">
-            {user.name} · membre depuis {since}
-          </p>
-        </div>
-      </div>
+      <ProfileHeader profile={profile} title="Mon compte">
+        <Link href={`/membre/${user.id}`} className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm font-bold hover:text-rose">
+          Voir mon profil public
+        </Link>
+        <a href="#profil" className="lv-btn rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream hover:bg-rose">
+          Personnaliser mon profil
+        </a>
+      </ProfileHeader>
 
       <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
         {stats.map((s) => (
@@ -89,15 +87,48 @@ async function Account() {
         </Suspense>
       </section>
 
+      <section id="profil" className="mt-16 scroll-mt-28">
+        <h2 className="font-serif text-4xl font-semibold tracking-tight">
+          Personnaliser <span className="text-rose">mon profil</span>
+        </h2>
+        <p className="mt-2 text-ink-muted">Ce que les autres membres voient quand ils cliquent sur ton nom.</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-[2fr_3fr]">
+          <div className="flex flex-col gap-6 rounded-[1.5rem] bg-white p-6 shadow-sm sm:p-8">
+            <div>
+              <h3 className="font-serif text-2xl font-semibold">Photo de profil</h3>
+              <div className="mt-4 flex items-center gap-4">
+                <Avatar profile={profile} className="h-20 w-20 text-3xl" />
+                <ProfilePhotoPicker kind="avatar" hasPhoto={Boolean(profile.avatarId)} />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl font-semibold">Photo de couverture</h3>
+              <p className="mt-1 text-sm text-ink-muted">Une grande photo en haut de ton profil (en largeur, c&apos;est mieux).</p>
+              <div className="mt-4 h-24 overflow-hidden rounded-xl bg-gradient-to-br from-blush via-butter to-sand">
+                {profile.coverId && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={creationPhoto(profile.coverId)} alt="" className="h-full w-full object-cover" />
+                )}
+              </div>
+              <div className="mt-3">
+                <ProfilePhotoPicker kind="cover" hasPhoto={Boolean(profile.coverId)} />
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[1.5rem] bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="mb-5 font-serif text-2xl font-semibold">Mes infos et mes réseaux</h3>
+            <ProfileForm name={user.name} bio={profile.bio} links={profile.links} />
+          </div>
+        </div>
+      </section>
+
       <section className="mt-16">
-        <h2 className="font-serif text-4xl font-semibold tracking-tight">Mes informations</h2>
+        <h2 className="font-serif text-4xl font-semibold tracking-tight">Mon compte</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="rounded-[1.5rem] bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="font-serif text-2xl font-semibold">Mon profil</h3>
-            <p className="mt-1 mb-5 text-sm text-ink-muted">
-              E-mail : <span className="font-bold text-ink">{user.email}</span>
-            </p>
-            <NameForm name={user.name} />
+            <h3 className="font-serif text-2xl font-semibold">Mon e-mail</h3>
+            <p className="mt-3 font-bold">{user.email}</p>
+            <p className="mt-1 text-sm text-ink-muted">Il reste privé : il ne s&apos;affiche pas sur ton profil.</p>
           </div>
           <div className="rounded-[1.5rem] bg-white p-6 shadow-sm sm:p-8">
             <h3 className="mb-5 font-serif text-2xl font-semibold">Mot de passe</h3>
