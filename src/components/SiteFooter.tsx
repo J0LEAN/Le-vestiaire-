@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import Link from "next/link";
 import { products } from "@/data/products";
 import { shops } from "@/lib/shops";
@@ -10,7 +11,9 @@ export function SiteFooter() {
     <footer className="mx-3 mb-3 mt-24 rounded-[2rem] bg-ink text-cream sm:mx-5 sm:mb-5 sm:rounded-[2.5rem]">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="font-serif font-semibold text-3xl tracking-tight">Le vestiaire</p>
+          <p className="pt-2 text-4xl leading-none">
+            <Logo hangerClassName="text-halo-rose" />
+          </p>
           <p className="mt-2 max-w-xs text-cream/70">Des looks à composer, aimer et garder. Laisse ton manteau, prends ton ticket.</p>
         </div>
         <div>
