@@ -1,3 +1,4 @@
+import { photoLooks } from "@/data/photo-looks";
 import { products } from "@/data/products";
 import { categoryOf } from "@/lib/categories-of";
 import type { Article, Look } from "@/lib/types";
@@ -53,7 +54,7 @@ function look(
   };
 }
 
-export const looks: Look[] = [
+const listedLooks: Look[] = [
   // ——— Chic ———
   look(1, "invitee-champetre", "Invitée champêtre", "Une robe fleurie légère pour un mariage à la campagne, avec juste ce qu'il faut de doré.", "chic", ["mariage", "vacances"], 82, "2026-12-01",
     ["robe-fleurie-rose", "sandales-dorees", "pochette-doree", "chapeau-cloche"]),
@@ -332,3 +333,6 @@ export const looks: Look[] = [
   look(130, "chemise-rayee-rouge", "Chemise rayée rouge", "Une chemise à rayures rouges, un jean noir et des mocassins : net pour le bureau.", "minimaliste", ["travail"], 38, "2026-12-15",
     ["lh-chemise-claus", "c-jean-noir", "mocassins-noirs", "tote-bordeaux"]),
 ];
+
+// Les looks en une seule photo (src/data/photo-looks.ts), puis les autres.
+export const looks: Look[] = [...photoLooks, ...listedLooks];

@@ -148,6 +148,11 @@ export type Article = {
   colorFamily?: ColorFamily;
   material?: Material;
   composition?: string;
+  // Looks en une seule photo : position du vêtement sur la photo (0 à 1,
+  // depuis le coin en haut à gauche) et « similaire » quand la pièce vendue
+  // n'est pas exactement celle portée sur la photo.
+  spot?: [number, number];
+  similar?: boolean;
 };
 
 export type Look = {
@@ -158,7 +163,9 @@ export type Look = {
   style: Style["slug"]; // un seul style par look
   events: Event["slug"][];
   articles: Article[];
-  coverImageUrl?: string;
+  // Photo de la tenue portée. Quand elle existe, le look s'affiche avec
+  // cette seule photo et on touche les vêtements pour voir les articles.
+  photo?: { url: string; credit: string };
   likes: number; // compteur d'exemple, affiché seulement sans base de données
   buzz: number; // popularité de départ (0-100) pour classer les tendances avant les premiers "j'aime"
   createdAt: string; // date ISO

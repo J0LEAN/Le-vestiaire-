@@ -284,7 +284,13 @@ function hookPaths(shape: Shape): { body: string; strap: string; details?: strin
   };
 }
 
-export function Garment({ article, className }: { article: Article; className?: string }) {
+export function Garment({
+  article,
+  className,
+}: {
+  article: Pick<Article, "name" | "shape" | "color" | "accent" | "pattern">;
+  className?: string;
+}) {
   const rawId = useId();
   const id = `p${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
   const zone = zoneOf(article.shape);

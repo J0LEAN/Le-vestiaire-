@@ -5,12 +5,14 @@ import { Alternatives } from "@/components/Alternatives";
 import { BuyAllButton } from "@/components/BuyAllButton";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
+import { LookPhotoView } from "@/components/LookPhotoView";
 import { sortForDisplay } from "@/components/LookPhotos";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT } from "@/data/products";
 import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
 import { colorName, lookTotal, materialName } from "@/lib/filters";
-import { articleUrl, shops } from "@/lib/shops";
+import { articleUrl, productImage, shops } from "@/lib/shops";
+import type { ArticleCategory } from "@/lib/types";
 import { getEvents, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
 
 // La page attend de connaître le look avant de s'afficher (et renvoie une
@@ -32,6 +34,16 @@ export async function generateMetadata({ params }: PageProps<"/looks/[slug]">): 
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
+const categoryLabel: Record<ArticleCategory, string> = {
+  haut: "Haut",
+  bas: "Bas",
+  robe: "Robe",
+  veste: "Veste",
+  chaussures: "Chaussures",
+  sac: "Sac",
+  accessoire: "Accessoire",
+};
+
 export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const { slug } = await params;
   const [look, styles, events, allLooks] = await Promise.all([
@@ -46,6 +58,11 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
   const total = lookTotal(look);
   const smallBudget = smallBudgetTotal(look);
+  // Look en une seule photo : les pièces sont numérotées de haut en bas,
+  // comme les pastilles posées sur la photo.
+  const pieces = look.photo
+    ? [...look.articles].sort((a, b) => (a.spot?.[1] ?? 1) - (b.spot?.[1] ?? 1))
+    : sortForDisplay(look.articles);
   const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   // Looks qui partagent le style ou au moins un événement.
@@ -68,10 +85,28 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
-        {/* La tenue sur son portant */}
+        {/* La tenue : une seule photo portée, ou les photos des articles */}
         <div
           className="glass self-start rounded-[2.5rem] p-3 lg:sticky lg:top-28"
         >
+          {look.photo ? (
+            <LookPhotoView
+              photo={productImage(look.photo.url, 1000)}
+              title={look.title}
+              pieces={pieces.map((article, i) => ({
+                number: i + 1,
+                // le nom de la boutique est déjà affiché au-dessus
+                name: article.name.replace(`${shops[article.shop].name} – `, ""),
+                category: categoryLabel[article.category],
+                shopName: shops[article.shop].name,
+                price: article.price !== undefined ? euro.format(article.price) : null,
+                href: articleUrl(article),
+                image: article.imageUrl ? productImage(article.imageUrl, 240) : null,
+                spot: article.spot ?? [0.5, 0.5],
+                similar: Boolean(article.similar),
+              }))}
+            />
+          ) : (
           <div
             className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
             style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
@@ -96,6 +131,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               </a>
             ))}
           </div>
+          )}
+          {look.photo && <p className="mt-2 text-center text-xs text-ink/50">Photo : {look.photo.credit}</p>}
         </div>
 
         <div>
@@ -136,14 +173,20 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             Les pièces <em className="text-rose not-italic">du look</em>
           </h2>
           <ul className="mt-4 space-y-3">
-            {sortForDisplay(look.articles).map((article) => {
+            {pieces.map((article, i) => {
               const shop = shops[article.shop];
               return (
                 <li key={article.id} className="glass rounded-[1.5rem] p-3 transition hover:bg-white/80">
                   <div className="flex items-center gap-4">
+                    {look.photo && (
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose/10 text-[13px] font-extrabold text-rose">
+                        {i + 1}
+                      </span>
+                    )}
                     <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-snug">{article.name}</p>
+                      {article.similar && <p className="text-xs font-semibold text-ink-muted">Modèle très proche de celui de la photo</p>}
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
                         <span
                           className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"

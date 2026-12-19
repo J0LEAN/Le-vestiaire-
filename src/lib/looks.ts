@@ -10,7 +10,10 @@ import type { Event, Look, Style } from "@/lib/types";
 export async function getLooks(filter?: LookFilter): Promise<Look[]> {
   return looks
     .filter((look) => !filter || matchesFilter(look, filter))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    .sort(
+      // Les looks en une seule photo d'abord, puis les plus récents.
+      (a, b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)) || b.createdAt.localeCompare(a.createdAt),
+    );
 }
 
 export async function getLookBySlug(slug: string): Promise<Look | undefined> {

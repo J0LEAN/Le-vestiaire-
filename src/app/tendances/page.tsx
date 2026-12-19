@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
-import { LookPhotos } from "@/components/LookPhotos";
+import { LookCover } from "@/components/LookCover";
 import { getEvents, getStyles } from "@/lib/looks";
 import { getTrendingFallback, getTrendingLooks } from "@/lib/trending";
 import type { Event, Look, Style } from "@/lib/types";
@@ -49,7 +49,7 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
         className="lv-card glass group mt-10 grid items-center gap-6 overflow-hidden rounded-[2.5rem] p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr]"
         style={{ backgroundColor: styleBackdrops[first.style] }}
       >
-        <LookPhotos articles={first.articles} priority />
+        <LookCover look={first} priority />
         <div>
           <span className="inline-block rounded-full bg-rose px-4 py-1 font-serif font-semibold text-xl text-cream">
             N° 1 de la semaine

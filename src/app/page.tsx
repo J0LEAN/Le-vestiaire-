@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { LookCard, styleBackdrops } from "@/components/LookCard";
-import { LookPhotos } from "@/components/LookPhotos";
+import { LookCover } from "@/components/LookCover";
 import { ShopMarquee } from "@/components/ShopMarquee";
 import { budgetFilters, lookTotal } from "@/lib/filters";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
@@ -80,7 +80,7 @@ export default async function Home() {
           {featured && (
             <Link href={`/looks/${featured.slug}`} className="lv-card glass relative block rounded-[2.5rem] p-3">
               <div className="rounded-[2rem] bg-mist p-2">
-                <LookPhotos articles={featured.articles} priority />
+                <LookCover look={featured} priority />
               </div>
               <p className="flex items-center justify-between gap-3 px-3 pb-1 pt-3">
                 <span className="font-serif text-2xl leading-tight">{featured.title}</span>
@@ -110,7 +110,8 @@ export default async function Home() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {styles.map((style, i) => {
               const ofStyle = looks.filter((look) => look.style === style.slug);
-              const sample = ofStyle[i % ofStyle.length];
+              const withPhoto = ofStyle.filter((look) => look.photo);
+              const sample = withPhoto.length ? withPhoto[i % withPhoto.length] : ofStyle[i % ofStyle.length];
               return (
                 <Link
                   key={style.slug}
@@ -119,7 +120,7 @@ export default async function Home() {
                   style={{ backgroundColor: styleBackdrops[style.slug] }}
                 >
                   <div className="pointer-events-none">
-                    <LookPhotos articles={sample.articles} />
+                    <LookCover look={sample} width={400} />
                   </div>
                   <div className="px-3">
                     <p className="mt-1 font-serif font-semibold text-2xl">{style.name}</p>

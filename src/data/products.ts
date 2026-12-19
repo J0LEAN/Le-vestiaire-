@@ -3,11 +3,12 @@
 // Chaque fiche a été ouverte : lien, photo et composition viennent de la page produit.
 // Les prix sont ceux affichés ce jour-là et peuvent changer (soldes, ruptures).
 // Pour ajouter un article : copier une ligne, puis remplir chaque champ depuis la fiche produit.
+import { photoProducts } from "@/data/photo-products";
 import type { Product } from "@/lib/types";
 
 export const CATALOGUE_CHECKED_AT = "2026-12-15";
 
-export const products: Record<string, Product> = {
+const listedProducts: Record<string, Product> = {
   "chemise-blanche": { id: "chemise-blanche", name: "ASOS DESIGN – Chemise classique en coton blanc", shop: "asos", url: "https://www.asos.com/fr/asos-design/asos-design-chemise-classique-en-coton-blanc/prd/210390205", imageUrl: "https://images.asos-media.com/products/asos-design-chemise-classique-en-coton-blanc/210390205-1-white", price: 32.99, shape: "chemise", color: "#f4f1ea", colorFamily: "blanc", material: "coton", composition: "100% coton" },
   "chemise-ajustee": { id: "chemise-ajustee", name: "Mango – Chemise ajustée blanche", shop: "asos", url: "https://www.asos.com/fr/mango/mango-chemise-ajustee-blanche/prd/211431106", imageUrl: "https://images.asos-media.com/products/mango-chemise-ajustee-blanche/211431106-1-white", price: 25.99, shape: "chemise", color: "#f6f4ee", colorFamily: "blanc", material: "coton", composition: "96% coton, 4% élasthanne" },
   "chemise-broderie": { id: "chemise-broderie", name: "Levi's – Chemise boxy en broderie anglaise", shop: "asos", url: "https://www.asos.com/fr/levis/levis-chemise-boxy-en-broderie-anglaise-blanche/prd/209224160", imageUrl: "https://images.asos-media.com/products/levis-chemise-boxy-en-broderie-anglaise-blanche/209224160-1-ecru", price: 84.95, shape: "chemise", color: "#f7f5ef", colorFamily: "blanc", material: "coton", composition: "100% coton" },
@@ -267,3 +268,6 @@ export const products: Record<string, Product> = {
   "bs-tennis-romy": { id: "bs-tennis-romy", name: "Bensimon – Tennis Romy B79 écru", shop: "bensimon", url: "https://www.bensimon.com/p/tennis-romy-b79-authentique-femme-64938.html", imageUrl: "https://www.bensimon.com/phototheque/bensimon.com/65000/medium/01W064938A.jpg", price: 65, shape: "baskets", color: "#efe9dc", colorFamily: "blanc", material: "coton", composition: "Toile 100% coton, semelle caoutchouc" },
   "bs-pull-germain": { id: "bs-pull-germain", name: "Bensimon – Pull Germain sable", shop: "bensimon", url: "https://www.bensimon.com/p/pull-germain-63923.html", imageUrl: "https://www.bensimon.com/phototheque/bensimon.com/64000/medium/01W063923A.jpg", price: 102, shape: "pull", color: "#d3bf9c", colorFamily: "beige", material: "laine", composition: "67% laine, 33% polyamide" },
 };
+
+// Articles des looks en une seule photo (Balzac Paris, Sœur) : voir src/data/photo-products.ts.
+export const products: Record<string, Product> = { ...listedProducts, ...photoProducts };
