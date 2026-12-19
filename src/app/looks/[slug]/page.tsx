@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyAllButton } from "@/components/BuyAllButton";
+import { Alternatives } from "@/components/Alternatives";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { sortForDisplay } from "@/components/LookPhotos";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT } from "@/data/products";
+import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
 import { colorName, lookTotal, materialName } from "@/lib/filters";
 import { articleUrl, shops } from "@/lib/shops";
 import { getEvents, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
@@ -43,6 +45,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const lookStyles = styles.filter((s) => look.styles.includes(s.slug));
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
   const total = lookTotal(look);
+  const smallBudget = smallBudgetTotal(look);
   const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   // Looks qui partagent au moins un style ou un événement.
@@ -136,30 +139,28 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             {sortForDisplay(look.articles).map((article) => {
               const shop = shops[article.shop];
               return (
-                <li
-                  key={article.id}
-                  className="glass flex items-center gap-4 rounded-[1.5rem] p-3 transition hover:bg-white/80"
-                >
-                  <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-bold leading-snug">{article.name}</p>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
-                      <span
-                        className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
-                        style={{ backgroundColor: shop.color }}
-                      >
-                        {shop.name}
-                      </span>
-                      {article.price !== undefined && (
-                        <span className="font-semibold text-ink">{euro.format(article.price)}</span>
-                      )}
-                      {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
-                    </p>
-                    {article.composition && (
-                      <p className="mt-0.5 text-xs text-ink/50">
-                        {materialName(article.material)} · {article.composition}
+                <li key={article.id} className="glass rounded-[1.5rem] p-3 transition hover:bg-white/80">
+                  <div className="flex items-center gap-4">
+                    <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold leading-snug">{article.name}</p>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
+                        <span
+                          className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
+                          style={{ backgroundColor: shop.color }}
+                        >
+                          {shop.name}
+                        </span>
+                        {article.price !== undefined && (
+                          <span className="font-semibold text-ink">{euro.format(article.price)}</span>
+                        )}
+                        {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
                       </p>
-                    )}
+                      {article.composition && (
+                        <p className="mt-0.5 text-xs text-ink/50">
+                          {materialName(article.material)} · {article.composition}
+                        </p>
+                      )}
                   </div>
                   <a
                     href={articleUrl(article)}
@@ -169,6 +170,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                   >
                     Voir <span className="hidden sm:inline">sur {shop.name}</span> ↗
                   </a>
+                  </div>
+                  <Alternatives alternatives={alternativesFor(article, look)} />
                 </li>
               );
             })}
@@ -177,6 +180,20 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             <p className="mt-4 flex items-center justify-between rounded-full bg-ink px-6 py-3 font-bold text-cream">
               <span>Le look complet</span>
               <span className="font-serif font-semibold text-2xl">{euro.format(total)}</span>
+            </p>
+          )}
+          {total > 0 && smallBudget.swapped > 0 && smallBudget.total < total && (
+            <p className="mt-2 flex flex-wrap items-center justify-between gap-x-4 rounded-full border border-emerald-200 bg-emerald-50 px-6 py-2.5 text-sm font-bold text-emerald-900">
+              <span>
+                Version petit budget{" "}
+                <span className="font-normal text-emerald-800/80">
+                  ({smallBudget.swapped} pièce{smallBudget.swapped > 1 ? "s" : ""} remplacée{smallBudget.swapped > 1 ? "s" : ""} par une qui ressemble)
+                </span>
+              </span>
+              <span>
+                {euro.format(smallBudget.total)}{" "}
+                <span className="font-normal">· {euro.format(total - smallBudget.total)} de moins</span>
+              </span>
             </p>
           )}
           <div className="mt-3">

@@ -1,19 +1,11 @@
 import { products } from "@/data/products";
-import type { Article, ArticleCategory, Look, Shape } from "@/lib/types";
+import { categoryOf } from "@/lib/categories-of";
+import type { Article, Look } from "@/lib/types";
 
 // Les looks du site. Chaque look assemble de VRAIS articles du catalogue
 // (src/data/products.ts) : lien vers la page produit, photo, prix, couleur
 // et matière. Pour créer un look, on choisit 3 à 6 identifiants d'articles.
 
-const categoryOf: Record<Shape, ArticleCategory> = {
-  tshirt: "haut", chemise: "haut", pull: "haut", sweat: "haut", debardeur: "haut",
-  blazer: "veste", manteau: "veste", blouson: "veste",
-  robe: "robe", "robe-longue": "robe", combinaison: "robe",
-  jupe: "bas", pantalon: "bas", short: "bas",
-  baskets: "chaussures", bottines: "chaussures", escarpins: "chaussures", sandales: "chaussures", mocassins: "chaussures",
-  sac: "sac", tote: "sac", pochette: "sac",
-  echarpe: "accessoire", chapeau: "accessoire", casquette: "accessoire", lunettes: "accessoire", collier: "accessoire", ceinture: "accessoire",
-};
 
 function look(
   id: number,
@@ -31,6 +23,7 @@ function look(
     if (!p) throw new Error(`Article inconnu dans le look « ${title} » : ${productId}`);
     return {
       id: `${id}-${i + 1}`,
+      productId,
       name: p.name,
       category: categoryOf[p.shape],
       shape: p.shape,
