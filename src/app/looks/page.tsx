@@ -70,6 +70,12 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
     active.sort,
   );
   const { sort, ...filters } = active;
+  // On montre les looks par paquets de 24 : la page reste légère et rapide,
+  // le bouton « Voir plus » en ajoute 24 de plus.
+  const PAGE = 24;
+  const shown = Math.min(looks.length, Math.max(PAGE, Number.parseInt(firstValue(params.voir) ?? "", 10) || PAGE));
+  const baseHref = looksHref(active);
+  const moreHref = `${baseHref}${baseHref.includes("?") ? "&" : "?"}voir=${shown + PAGE}`;
   const hasFilter = Object.values(filters).some(Boolean);
 
   // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
@@ -132,11 +138,23 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
 
       {looks.length > 0 ? (
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {looks.map((look) => (
+          {looks.slice(0, shown).map((look) => (
             <LookCard key={look.id} look={look} styles={styles} events={events} />
           ))}
         </div>
-      ) : (
+      ) : null}
+      {looks.length > shown && (
+        <div className="mt-8 text-center">
+          <Link
+            href={moreHref}
+            scroll={false}
+            className="lv-btn inline-block rounded-full bg-ink px-6 py-3 font-bold text-cream hover:bg-rose"
+          >
+            Voir plus de looks ({looks.length - shown} autres)
+          </Link>
+        </div>
+      )}
+      {looks.length === 0 && (
         <div className="glass mt-4 rounded-[2rem] px-6 py-16 text-center">
           <p className="font-serif font-semibold text-2xl">Aucun look pour cette combinaison… pour l&apos;instant.</p>
           <p className="mt-2 text-ink/60">Essaie un autre style ou une autre occasion.</p>
