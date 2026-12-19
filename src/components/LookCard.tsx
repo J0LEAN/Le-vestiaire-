@@ -70,6 +70,7 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
+        {/* Pour une silhouette choisie, sa raison remplace la phrase générale. */}
         {why ? (
           <p className="rounded-2xl bg-blush/45 px-3 py-2 text-sm leading-snug">
             <span className="font-bold text-rose">Pourquoi ça te va : </span>
