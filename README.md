@@ -28,7 +28,7 @@ Site de looks : chaque look est une tenue composée d'articles, classée par sty
 | `src/components/` | Morceaux réutilisables : en-tête, pied de page, carte de look. |
 | `src/app/` | Les pages. `page.tsx` = l'accueil. |
 
-Pages : `/tendances` (classement de la semaine), `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`, `/inscription`, `/mes-tenues` (les looks enregistrés).
+Pages : `/tendances` (classement de la semaine), `/looks` (liste filtrée par `?style=` et `?evenement=`), `/looks/[slug]` (page d'un look), `/connexion`, `/inscription`, `/mot-de-passe-oublie` et `/nouveau-mot-de-passe` (lien reçu par e-mail), `/mes-tenues` (les looks enregistrés).
 
 Le cœur et le marque-page d'un look sont dans `src/components/LookActions.tsx` : il suffit d'y passer le look (`<LookActions look={look} />`). Sans compte, un clic envoie vers la connexion puis ramène sur la page.
 
@@ -58,5 +58,6 @@ Sans `DATABASE_URL`, le site s'affiche quand même, avec les compteurs d'exemple
 1. Dans le projet Vercel, onglet *Storage*, ajouter une base Postgres (Neon) et la relier au projet. Vercel remplit `DATABASE_URL` tout seul.
 2. Redéployer. Les tables sont créées toutes seules (avant chaque build, et au démarrage du site).
 3. Facultatif : `BETTER_AUTH_SECRET` (sinon une clé est tirée de `DATABASE_URL`) et `BETTER_AUTH_URL` (l'adresse du site).
+4. Mot de passe oublié : créer un compte gratuit sur resend.com, une clé API, et la mettre dans `RESEND_API_KEY`. Pour envoyer à tout le monde, vérifier le nom de domaine du site chez Resend puis mettre `EMAIL_FROM` (ex. `Le vestiaire <bonjour@levestiaire.fr>`).
 
 Puis ouvrir http://localhost:3000.
