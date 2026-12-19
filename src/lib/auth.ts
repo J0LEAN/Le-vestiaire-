@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { databaseUrl, isDatabaseConfigured, pool } from "@/lib/db";
+import { resetPasswordEmail, sendEmail, siteUrl } from "@/lib/email";
 
 // Comptes : inscription et connexion par e-mail + mot de passe (Better Auth).
 // Les mots de passe sont chiffrés, les sessions sont gardées dans la base.
@@ -35,6 +36,19 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
+    // « Mot de passe oublié » : un e-mail avec un lien vers /nouveau-mot-de-passe,
+    // valable 1 heure. Après le changement, toutes les connexions sont fermées.
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, token }) => {
+      const link = `${siteUrl()}/nouveau-mot-de-passe?token=${encodeURIComponent(token)}`;
+      try {
+        await sendEmail({ to: user.email, ...resetPasswordEmail(user.name, link) });
+      } catch (error) {
+        // On ne dit pas au visiteur si l'envoi a raté (ni si le compte existe).
+        console.error(error);
+      }
+    },
   },
   plugins: [nextCookies()],
 });
