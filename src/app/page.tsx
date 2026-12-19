@@ -49,6 +49,16 @@ export default async function Home() {
               Par style →
             </Link>
           </div>
+          <Link
+            href="/assortir"
+            className="lv-btn mt-6 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-white px-5 py-3.5 hover:border-rose"
+          >
+            <span>
+              <span className="block font-bold">Tu as déjà une pièce et tu ne sais pas avec quoi la porter ?</span>
+              <span className="block text-sm text-ink-muted">Choisis-la ou prends-la en photo : on te montre ce qui va avec.</span>
+            </span>
+            <span className="shrink-0 font-bold text-rose">Assortir →</span>
+          </Link>
           <p className="mt-7 text-sm font-bold text-ink-muted">
             {looks.length} looks · {styles.length} styles · {events.length} occasions
           </p>
