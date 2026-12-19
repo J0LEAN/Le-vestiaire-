@@ -34,7 +34,9 @@ const maxSwaps = (look: Look) => Math.max(2, look.articles.length - 1);
 const closeEvents: Record<string, string[]> = {
   mariage: ["soiree"],
   soiree: ["mariage"],
-  "week-end": ["vacances"],
+  "week-end": ["vacances", "quotidien"],
+  quotidien: ["week-end", "travail"],
+  travail: ["quotidien"],
   vacances: ["week-end"],
 };
 // La pièce principale garde sa couleur (une robe lilas reste lilas) ; les autres

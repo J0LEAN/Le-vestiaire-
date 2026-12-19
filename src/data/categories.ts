@@ -10,6 +10,7 @@ export const styles: Style[] = [
 ];
 
 export const events: Event[] = [
+  { slug: "quotidien", name: "Quotidien" },
   { slug: "mariage", name: "Mariage" },
   { slug: "soiree", name: "Soirée" },
   { slug: "travail", name: "Travail" },

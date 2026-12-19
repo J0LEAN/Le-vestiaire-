@@ -66,7 +66,7 @@ export const quizQuestions: QuizQuestion[] = [
     title: "Tu cherches une tenue pour…",
     help: "On te montrera d'abord des looks pour cette occasion.",
     options: [
-      { slug: "tous-les-jours", label: "Tous les jours" },
+      { slug: "quotidien", label: "Tous les jours" },
       { slug: "travail", label: "Le travail" },
       { slug: "soiree", label: "Une soirée" },
       { slug: "mariage", label: "Un mariage" },
@@ -173,8 +173,8 @@ function inBudget(look: Look, budget: string) {
 }
 
 function forEvent(look: Look, event: string) {
-  // « Tous les jours » : les looks du travail et du week-end vont bien.
-  if (event === "tous-les-jours") return look.events.includes("week-end") || look.events.includes("travail");
+  // Ancien lien « tous-les-jours » : c'est maintenant l'occasion Quotidien.
+  if (event === "tous-les-jours") return look.events.includes("quotidien");
   return look.events.includes(event);
 }
 
