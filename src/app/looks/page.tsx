@@ -32,6 +32,12 @@ export default function LooksPage({ searchParams }: PageProps<"/looks">) {
       <p className="mt-4 max-w-xl text-lg text-ink-muted">
         Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
       </p>
+      <p className="mt-3 text-sm text-ink-muted">
+        Un budget précis ?{" "}
+        <Link href="/budget" className="font-bold text-rose underline underline-offset-4">
+          Compose un look complet à ton prix
+        </Link>
+      </p>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement des looks…</p>}>
         <FilteredLooks searchParams={searchParams} />
       </Suspense>

@@ -3,11 +3,18 @@ import { UserMenu } from "@/components/UserMenu";
 
 const links = [
   { href: "/looks", label: "Looks" },
+  { href: "/budget", label: "Mon budget" },
   { href: "/tendances", label: "Tendances" },
   { href: "/communaute", label: "Communauté" },
   { href: "/#styles", label: "Styles" },
 ];
-const mobileLinks = [...links.slice(0, 3), { href: "/creer", label: "Créer" }];
+const mobileLinks = [
+  links[0],
+  { href: "/budget", label: "Budget" },
+  links[2],
+  links[3],
+  { href: "/creer", label: "Créer" },
+];
 
 // En-tête « pilule de verre » qui flotte au-dessus de la page.
 export function SiteHeader() {
@@ -39,9 +46,9 @@ export function SiteHeader() {
           <UserMenu />
         </div>
       </div>
-      <nav className="glass mx-auto mt-2 flex max-w-6xl justify-center gap-1 rounded-full p-1 text-sm font-bold md:hidden">
+      <nav className="glass mx-auto mt-2 flex max-w-6xl justify-center gap-0.5 rounded-full p-1 text-[13px] font-bold whitespace-nowrap min-[400px]:text-sm md:hidden">
         {mobileLinks.map((link) => (
-          <Link key={link.href} href={link.href} className="rounded-full px-3 py-1.5 hover:bg-white/75">
+          <Link key={link.href} href={link.href} className="rounded-full px-2 py-1.5 hover:bg-white/75 min-[400px]:px-2.5">
             {link.label}
           </Link>
         ))}
