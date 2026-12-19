@@ -68,6 +68,10 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
+        <p className="line-clamp-2 text-sm leading-snug text-ink-muted">
+          <span className="font-bold text-rose">Pourquoi ça marche : </span>
+          {look.why}
+        </p>
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
           <span>{look.articles.length} pièces</span>
           <span className="rounded-full bg-ink px-3 py-1 text-cream">≈ {euro.format(total)}</span>

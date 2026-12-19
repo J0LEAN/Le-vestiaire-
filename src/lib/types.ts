@@ -170,6 +170,8 @@ export type Look = {
   // Photo de la tenue portée. Quand elle existe, le look s'affiche avec
   // cette seule photo et on touche les vêtements pour voir les articles.
   photo?: { url: string; credit: string };
+  // « Pourquoi ça marche » : une phrase qui explique la tenue (src/data/why.ts).
+  why: string;
   likes: number; // compteur d'exemple, affiché seulement sans base de données
   buzz: number; // popularité de départ (0-100) pour classer les tendances avant les premiers "j'aime"
   createdAt: string; // date ISO
