@@ -129,7 +129,7 @@ async function LikedLooks({ ids }: { ids: string[] }) {
       </div>
     );
   }
-  const [looks, styles, events] = await Promise.all([getLooks(), getStyles(), getEvents()]);
+  const [looks, styles, events] = await Promise.all([getLooks(undefined, { withWithdrawn: true }), getStyles(), getEvents()]);
   const likedLooks = ids.map((id) => looks.find((l) => l.id === id)).filter((l) => l !== undefined);
   const likedCreations = (await Promise.all(ids.filter(isCreationId).map((id) => getCreation(id)))).filter(
     (c) => c !== null,

@@ -159,7 +159,14 @@ export type MatchResult = {
 
 const levelRank = { "meme-piece": 0, "couleur-proche": 1, "meme-couleur": 2 } as const;
 
-export function findMatches(allLooks: Look[], kind: PieceKind, color: ColorFamily, maxLooks = 12): MatchResult {
+// catalogue : les articles encore en vente (voir src/lib/catalogue-live.ts).
+export function findMatches(
+  allLooks: Look[],
+  kind: PieceKind,
+  color: ColorFamily,
+  maxLooks = 12,
+  catalogue: Record<string, Product> = products,
+): MatchResult {
   const group = groupOfKind(kind);
 
   // 1. Les looks qui ont une pièce comme la sienne.
@@ -186,7 +193,7 @@ export function findMatches(allLooks: Look[], kind: PieceKind, color: ColorFamil
   //    couleur s'accorde avec celle de la pièce.
   const score = new Map<string, number>();
   const productOf = new Map<string, Product>();
-  const byUrl = new Map(Object.values(products).map((p) => [p.url, p]));
+  const byUrl = new Map(Object.values(catalogue).map((p) => [p.url, p]));
   for (const m of matches) {
     const weight = m.level === "meme-piece" ? 3 : m.level === "couleur-proche" ? 2 : 1;
     for (const article of m.look.articles) {
@@ -204,7 +211,7 @@ export function findMatches(allLooks: Look[], kind: PieceKind, color: ColorFamil
   };
 
   const suggestions: Suggestion[] = groupsToSuggest[group].map((g) => {
-    const candidates = Object.values(products)
+    const candidates = Object.values(catalogue)
       .filter((p) => {
         const k = kindOf(p);
         return k && groupOfKind(k) === g;
