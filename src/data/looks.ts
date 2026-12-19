@@ -1,4 +1,5 @@
 import { photoLooks } from "@/data/photo-looks";
+import { boutiquePhotoLooks } from "@/data/photo-looks-boutiques";
 import { products } from "@/data/products";
 import { categoryOf } from "@/lib/categories-of";
 import type { Article, Look } from "@/lib/types";
@@ -335,4 +336,4 @@ const listedLooks: Look[] = [
 ];
 
 // Les looks en une seule photo (src/data/photo-looks.ts), puis les autres.
-export const looks: Look[] = [...photoLooks, ...listedLooks];
+export const looks: Look[] = [...photoLooks, ...boutiquePhotoLooks, ...listedLooks];

@@ -5,9 +5,10 @@ import type { Article, Look } from "@/lib/types";
 // Looks montrés en UNE seule photo : la tenue portée par le mannequin de la boutique.
 // Chaque pièce est un vrai article (src/data/photo-products.ts) placé sur la photo :
 // [identifiant, x, y], x et y entre 0 et 1 depuis le coin en haut à gauche.
-type Piece = [productId: string, x: number, y: number];
+// Un 4e élément « true » signale une pièce très proche de celle de la photo, pas la même.
+export type Piece = [productId: string, x: number, y: number, similar?: boolean];
 
-function photoLook(
+export function photoLook(
   id: number,
   slug: string,
   title: string,
@@ -19,7 +20,7 @@ function photoLook(
   photo: { url: string; credit: string },
   pieces: Piece[],
 ): Look {
-  const articles: Article[] = pieces.map(([productId, x, y], i) => {
+  const articles: Article[] = pieces.map(([productId, x, y, similar], i) => {
     const p = products[productId];
     if (!p) throw new Error(`Article inconnu dans le look « ${title} » : ${productId}`);
     return {
@@ -39,6 +40,7 @@ function photoLook(
       material: p.material,
       composition: p.composition,
       spot: [x, y],
+      ...(similar ? { similar: true } : {}),
     };
   });
   return { id: String(id), slug, title, description, style, events, articles, photo, buzz, likes: Math.round(buzz * 1.7), createdAt };
