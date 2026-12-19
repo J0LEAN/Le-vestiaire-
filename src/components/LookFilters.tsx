@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { budgetFilters, colorFilters, materialFilters, type LookFilter } from "@/lib/filters";
+import { silhouettes } from "@/lib/silhouettes";
 import type { Event, Style } from "@/lib/types";
 
 // Nom de chaque filtre dans l'adresse de la page (/looks?style=chic&couleur=noir…).
@@ -9,6 +10,7 @@ const paramNames: Record<keyof LookFilter, string> = {
   color: "couleur",
   material: "matiere",
   budget: "budget",
+  silhouette: "silhouette",
   sort: "tri",
 };
 
@@ -108,6 +110,23 @@ export function LookFilters({
             </Chip>
           ),
         )}
+      </Row>
+      <Row title="Silhouette">
+        {silhouettes.map((s) => (
+          <Chip
+            key={s.slug}
+            href={looksHref(active, "silhouette", s.slug)}
+            active={active.silhouette === s.slug}
+            label={`Silhouette ${s.letter}, ${s.name}`}
+          >
+            {s.letter} · {s.name} {n("silhouette", s.slug)}
+          </Chip>
+        ))}
+        <li>
+          <Link href="/silhouette" className="block px-2 py-1.5 text-sm font-bold text-rose underline underline-offset-4">
+            Laquelle suis-je ?
+          </Link>
+        </li>
       </Row>
       <details className="group/more" open>
         <summary className="cursor-pointer list-none text-sm font-bold text-rose hover:text-ink [&::-webkit-details-marker]:hidden">
