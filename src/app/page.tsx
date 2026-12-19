@@ -4,9 +4,11 @@ import { LookCard, styleBackdrops } from "@/components/LookCard";
 import { LookCover } from "@/components/LookCover";
 import { ShopMarquee } from "@/components/ShopMarquee";
 import { budgetFilters, lookTotal } from "@/lib/filters";
+import { getCurrentUser } from "@/lib/auth";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import { getTrendingFallback, getTrendingLooks } from "@/lib/trending";
 import type { Event, Look, Style } from "@/lib/types";
+import { getSavedStyle } from "@/lib/user-style";
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
@@ -49,16 +51,9 @@ export default async function Home() {
               Par style →
             </Link>
           </div>
-          <Link
-            href="/trouve-ton-style"
-            className="lv-btn mt-6 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-rose/30 bg-blush/60 px-5 py-3.5 hover:border-rose"
-          >
-            <span>
-              <span className="block font-bold">Tu ne sais pas quel style te va ?</span>
-              <span className="block text-sm text-ink-muted">5 questions simples, et on te propose des tenues faites pour toi.</span>
-            </span>
-            <span className="shrink-0 font-bold text-rose">Trouve ton style →</span>
-          </Link>
+          <Suspense fallback={<QuizCard />}>
+            <MyStyleCard />
+          </Suspense>
           <Link
             href="/assortir"
             className="lv-btn mt-3 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-white px-5 py-3.5 hover:border-rose"
@@ -232,5 +227,36 @@ function Podium({ looks, styles, events }: { looks: Look[]; styles: Style[]; eve
         <LookCard key={look.id} look={look} styles={styles} events={events} rank={i + 1} />
       ))}
     </div>
+  );
+}
+
+// Carte « Trouve ton style » de l'accueil. Pour un membre qui a gardé son
+// résultat, elle affiche son style et mène à ses tenues conseillées.
+function QuizCard({ title, text, action, href = "/trouve-ton-style" }: { title?: string; text?: string; action?: string; href?: string }) {
+  return (
+    <Link
+      href={href}
+      className="lv-btn mt-6 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-rose/30 bg-blush/60 px-5 py-3.5 hover:border-rose"
+    >
+      <span>
+        <span className="block font-bold">{title ?? "Tu ne sais pas quel style te va ?"}</span>
+        <span className="block text-sm text-ink-muted">{text ?? "Quelques questions simples, et on te propose des tenues faites pour toi."}</span>
+      </span>
+      <span className="shrink-0 font-bold text-rose">{action ?? "Trouve ton style →"}</span>
+    </Link>
+  );
+}
+
+async function MyStyleCard() {
+  const user = await getCurrentUser();
+  const saved = user ? await getSavedStyle(user.id) : null;
+  if (!saved) return <QuizCard />;
+  return (
+    <QuizCard
+      href={saved.href}
+      title={`Ton style : ${saved.title}`}
+      text="Retrouve les tenues choisies pour toi selon tes réponses."
+      action="Mes tenues →"
+    />
   );
 }

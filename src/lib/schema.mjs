@@ -67,6 +67,15 @@ const SQL = `
     updated_at timestamptz not null default now()
   );
 
+  -- Résultat du questionnaire « Trouve ton style » gardé par un membre :
+  -- son style et ses réponses (même format que l'adresse de la page).
+  create table if not exists user_style (
+    user_id text primary key references "user"(id) on delete cascade,
+    style text not null,
+    answers text not null,
+    updated_at timestamptz not null default now()
+  );
+
   -- Vérification des articles chez les boutiques (chaque nuit, /api/verifier-articles).
   -- state : ok, out_of_stock (épuisé), gone (supprimé). streak = nombre de
   -- vérifications d'affilée avec ce même résultat (on attend 2 avant d'agir).

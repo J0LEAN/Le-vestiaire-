@@ -18,7 +18,10 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
 
   // Question à plusieurs réponses : un toucher coche ou décoche, puis « Valider ».
   function toggle(slug: string) {
-    const list = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+    const exclusive = (v: string) => question.options.find((o) => o.slug === v)?.exclusive;
+    let list = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+    // « Aucune » / « J'aime tout » ne va pas avec les autres réponses.
+    if (!current.includes(slug)) list = exclusive(slug) ? [slug] : list.filter((v) => !exclusive(v));
     setAnswers({ ...answers, [question.key]: list.join(",") });
   }
 
@@ -119,7 +122,7 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-bold text-ink-muted">
             {current.length === 0
-              ? "Touche une ou plusieurs couleurs"
+              ? "Touche une ou plusieurs réponses"
               : current.length === 1
                 ? "1 choix"
                 : `${current.length} choix`}

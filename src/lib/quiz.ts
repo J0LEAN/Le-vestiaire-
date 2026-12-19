@@ -1,7 +1,7 @@
 import { budgetFilters, lookTotal } from "@/lib/filters";
-import type { ColorFamily, Look } from "@/lib/types";
+import type { ColorFamily, Look, Pattern, Shape } from "@/lib/types";
 
-// Questionnaire « Trouve ton style » : 5 questions simples, puis un style
+// Questionnaire « Trouve ton style » : des questions simples, puis un style
 // et des looks choisis pour la personne. Tout est calculé ici, sans compte
 // ni base de données : les réponses voyagent dans l'adresse de la page.
 
@@ -15,13 +15,17 @@ export type QuizOption = {
   colors?: ColorFamily[]; // couleurs à mettre en avant dans les looks proposés
   swatches?: string[]; // pastilles de couleur affichées sur le bouton
   photoStyle?: StyleSlug; // photo d'un look de ce style sur le bouton
+  exclusive?: boolean; // « Aucune », « Peu importe » : décoche les autres réponses
+  shapes?: Shape[]; // pièces (pantalon, jupe…) ou chaussures que la réponse désigne
+  patterns?: Pattern[]; // motifs que la réponse désigne
 };
 
 export type QuizQuestion = {
-  key: "tenue" | "couleurs" | "priorite" | "evenement" | "budget";
+  key: "tenue" | "couleurs" | "eviter" | "pieces" | "motifs" | "chaussures" | "priorite" | "evenement" | "budget";
   title: string;
   help: string;
   multiple?: boolean; // plusieurs réponses possibles (bouton « Valider »)
+  fallback?: string; // réponse prise quand elle manque (anciens liens de résultat)
   options: QuizOption[];
 };
 
@@ -54,6 +58,68 @@ export const quizQuestions: QuizQuestion[] = [
     ],
   },
   {
+    key: "eviter",
+    title: "Et les couleurs que tu ne portes jamais ?",
+    help: "On évitera les tenues qui en ont. Choisis-en autant que tu veux, puis valide.",
+    multiple: true,
+    fallback: "aucune",
+    options: [
+      { slug: "aucune", label: "Aucune, j'aime tout", exclusive: true },
+      { slug: "noir", label: "Noir", colors: ["noir"], swatches: ["#1f1a1c"] },
+      { slug: "blanc", label: "Blanc", colors: ["blanc"], swatches: ["#ffffff"] },
+      { slug: "gris", label: "Gris", colors: ["gris"], swatches: ["#9b9699"] },
+      { slug: "beige", label: "Beige, marron", colors: ["beige", "marron"], swatches: ["#e3d3bc", "#6b4a33"] },
+      { slug: "bleu", label: "Bleu", colors: ["bleu"], swatches: ["#4d6b94"] },
+      { slug: "rose", label: "Rose, violet", colors: ["rose", "violet"], swatches: ["#ecc4d0", "#cdbfe0"] },
+      { slug: "rouge", label: "Rouge", colors: ["rouge"], swatches: ["#c8343b"] },
+      { slug: "vert", label: "Vert", colors: ["vert"], swatches: ["#3f8a5a"] },
+      { slug: "jaune", label: "Jaune, doré", colors: ["jaune", "dore"], swatches: ["#e9c23d"] },
+    ],
+  },
+  {
+    key: "pieces",
+    title: "En bas, tu préfères porter…",
+    help: "Choisis tout ce que tu aimes, puis valide.",
+    multiple: true,
+    fallback: "tout",
+    options: [
+      { slug: "pantalon", label: "Un pantalon ou un jean", shapes: ["pantalon"], points: { casual: 1, minimaliste: 1, streetwear: 1 } },
+      { slug: "jupe", label: "Une jupe", shapes: ["jupe"], points: { chic: 1, boheme: 1 } },
+      { slug: "robe", label: "Une robe ou une combinaison", shapes: ["robe", "robe-longue", "combinaison"], points: { boheme: 2, chic: 1 } },
+      { slug: "short", label: "Un short", shapes: ["short"], points: { casual: 1, streetwear: 1 } },
+      { slug: "tout", label: "Un peu de tout", exclusive: true },
+    ],
+  },
+  {
+    key: "motifs",
+    title: "Les motifs que tu aimes",
+    help: "Choisis-en autant que tu veux, puis valide.",
+    multiple: true,
+    fallback: "tous",
+    options: [
+      { slug: "uni", label: "Uni, sans motif", patterns: ["uni"], points: { minimaliste: 2, chic: 1 } },
+      { slug: "rayures", label: "Rayures", patterns: ["rayures"], points: { casual: 2 } },
+      { slug: "fleurs", label: "Fleurs", patterns: ["fleurs"], points: { boheme: 2 } },
+      { slug: "pois", label: "Pois", patterns: ["pois"], points: { chic: 1, boheme: 1 } },
+      { slug: "carreaux", label: "Carreaux", patterns: ["carreaux"], points: { casual: 1, streetwear: 1 } },
+      { slug: "leopard", label: "Léopard", patterns: ["leopard"], points: { streetwear: 1, chic: 1 } },
+      { slug: "tous", label: "J'aime tout", exclusive: true },
+    ],
+  },
+  {
+    key: "chaussures",
+    title: "Côté chaussures, tu es plutôt…",
+    help: "Celles dans lesquelles tu te sens bien.",
+    fallback: "peu-importe",
+    options: [
+      { slug: "talons", label: "Talons", hint: "escarpins, bottines à talons", shapes: ["escarpins"], points: { chic: 2 } },
+      { slug: "plates", label: "Chaussures plates", hint: "mocassins, ballerines, sandales", shapes: ["mocassins", "sandales"], points: { minimaliste: 1, boheme: 1 } },
+      { slug: "baskets", label: "Baskets", hint: "tous les jours, partout", shapes: ["baskets"], points: { casual: 1, streetwear: 2 } },
+      { slug: "bottes", label: "Bottes et bottines", shapes: ["bottines"], points: { boheme: 1, casual: 1 } },
+      { slug: "peu-importe", label: "Ça dépend des jours", exclusive: true },
+    ],
+  },
+  {
     key: "priorite",
     title: "Quand tu t'habilles, le plus important c'est…",
     help: "Il n'y a pas de mauvaise réponse.",
@@ -68,7 +134,8 @@ export const quizQuestions: QuizQuestion[] = [
   {
     key: "evenement",
     title: "Tu cherches une tenue pour…",
-    help: "On te montrera d'abord des looks pour cette occasion.",
+    help: "Une ou plusieurs occasions, puis valide.",
+    multiple: true,
     options: [
       { slug: "quotidien", label: "Tous les jours" },
       { slug: "travail", label: "Le travail" },
@@ -98,12 +165,14 @@ export function readAnswers(params: Record<string, string | string[] | undefined
   const answers: Partial<QuizAnswers> = {};
   for (const q of quizQuestions) {
     const raw = params[q.key];
-    const value = Array.isArray(raw) ? raw[0] : raw;
+    const value = (Array.isArray(raw) ? raw[0] : raw) || q.fallback;
     if (!value) return undefined;
     // Plusieurs réponses : séparées par des virgules, ex. couleurs=neutres,douces
     const picked = (q.multiple ? value.split(",") : [value]).filter((v) => q.options.some((o) => o.slug === v));
     if (picked.length === 0) return undefined;
-    answers[q.key] = [...new Set(picked)].join(",");
+    // « Aucune », « J'aime tout »… avec d'autres réponses : on garde les autres.
+    const kept = picked.length > 1 ? picked.filter((v) => !q.options.find((o) => o.slug === v)?.exclusive) : picked;
+    answers[q.key] = [...new Set(kept)].join(",");
   }
   return answers as QuizAnswers;
 }
@@ -168,10 +237,10 @@ const ORDER: StyleSlug[] = ["casual", "chic", "minimaliste", "boheme", "streetwe
 
 export function scoreStyles(answers: QuizAnswers): { slug: StyleSlug; score: number }[] {
   const scores = Object.fromEntries(ORDER.map((s) => [s, 0])) as Record<StyleSlug, number>;
-  for (const key of ["tenue", "couleurs", "priorite"] as const) {
+  for (const key of ["tenue", "couleurs", "pieces", "motifs", "chaussures", "priorite"] as const) {
     const options = picked(answers, key);
     for (const o of options) {
-      // Avec plusieurs couleurs, la question compte autant qu'avec une seule.
+      // Avec plusieurs réponses, la question compte autant qu'avec une seule.
       for (const [style, pts] of Object.entries(o.points ?? {})) scores[style as StyleSlug] += pts / options.length;
     }
   }
@@ -187,64 +256,87 @@ function inBudget(look: Look, budget: string) {
   return total >= range.min && total < range.max;
 }
 
-function forEvent(look: Look, event: string) {
+function forEvent(look: Look, events: string[]) {
   // Ancien lien « tous-les-jours » : c'est maintenant l'occasion Quotidien.
-  if (event === "tous-les-jours") return look.events.includes("quotidien");
-  return look.events.includes(event);
+  return events.some((e) => look.events.includes(e === "tous-les-jours" ? "quotidien" : e));
 }
 
-function rank(looks: Look[], colors: ColorFamily[]) {
-  const colorScore = (look: Look) => look.articles.filter((a) => a.colorFamily && colors.includes(a.colorFamily)).length / look.articles.length;
-  return [...looks].sort(
-    (a, b) =>
-      Number(Boolean(b.photo)) - Number(Boolean(a.photo)) ||
-      colorScore(b) - colorScore(a) ||
-      b.buzz - a.buzz,
-  );
+// Ce que la personne aime ou évite, tiré de ses réponses.
+function preferences(answers: QuizAnswers) {
+  const list = (key: QuizQuestion["key"]) => picked(answers, key).filter((o) => !o.exclusive);
+  return {
+    events: answers.evenement.split(","),
+    colors: [...new Set(list("couleurs").flatMap((o) => o.colors ?? []))],
+    avoid: new Set(list("eviter").flatMap((o) => o.colors ?? [])),
+    bottoms: new Set(list("pieces").flatMap((o) => o.shapes ?? [])),
+    patterns: new Set(list("motifs").flatMap((o) => o.patterns ?? [])),
+    shoes: new Set(list("chaussures").flatMap((o) => o.shapes ?? [])),
+  };
+}
+
+const BOTTOMS: Shape[] = ["pantalon", "jupe", "short", "robe", "robe-longue", "combinaison"];
+const SHOES: Shape[] = ["baskets", "bottines", "escarpins", "sandales", "mocassins"];
+
+// Note d'un look pour la personne : plus elle est haute, plus il lui ressemble.
+function lookScore(look: Look, answers: QuizAnswers, prefs: ReturnType<typeof preferences>) {
+  const { articles } = look;
+  let score = 0;
+  if (forEvent(look, prefs.events)) score += 4;
+  if (inBudget(look, answers.budget)) score += 3;
+  // Une couleur qu'elle ne porte jamais : le look passe tout à la fin.
+  if (articles.some((a) => a.colorFamily && prefs.avoid.has(a.colorFamily))) score -= 10;
+  if (prefs.bottoms.size > 0) {
+    const bottoms = articles.filter((a) => BOTTOMS.includes(a.shape));
+    if (bottoms.some((a) => prefs.bottoms.has(a.shape))) score += 2;
+    else if (bottoms.length > 0) score -= 3;
+  }
+  if (prefs.patterns.size > 0) {
+    const pattern = (p?: Pattern) => (!p || p === "denim" || p === "cotele" ? "uni" : p);
+    const liked = articles.filter((a) => prefs.patterns.has(pattern(a.pattern))).length;
+    score += (1.5 * liked) / articles.length;
+    // Un motif qu'elle n'a pas choisi (fleurs, pois…) : le look recule.
+    if (articles.some((a) => pattern(a.pattern) !== "uni" && !prefs.patterns.has(pattern(a.pattern)))) score -= 2;
+  }
+  if (prefs.shoes.size > 0) {
+    const shoes = articles.filter((a) => SHOES.includes(a.shape));
+    if (shoes.some((a) => prefs.shoes.has(a.shape))) score += 1.5;
+    else if (shoes.length > 0) score -= 1;
+  }
+  if (prefs.colors.length > 0) {
+    score += (2 * articles.filter((a) => a.colorFamily && prefs.colors.includes(a.colorFamily)).length) / articles.length;
+  }
+  return score + (look.photo ? 1 : 0) + look.buzz / 1000;
 }
 
 export function quizResult(answers: QuizAnswers, allLooks: Look[], count = 9): QuizResult {
   const [best, next] = scoreStyles(answers);
   const second = next.score >= best.score - 1 && next.score > 0 ? next.slug : undefined;
-  const colors = [...new Set(picked(answers, "couleurs").flatMap((o) => o.colors ?? []))];
+  const prefs = preferences(answers);
 
-  // D'abord les looks qui collent à tout (style, occasion, budget), puis on
-  // complète avec les plus proches pour toujours proposer assez de tenues.
-  const pick = (style: StyleSlug, n: number) => {
-    const ofStyle = allLooks.filter((l) => l.style === style);
-    const tiers = [
-      ofStyle.filter((l) => forEvent(l, answers.evenement) && inBudget(l, answers.budget)),
-      ofStyle.filter((l) => forEvent(l, answers.evenement)),
-      ofStyle.filter((l) => inBudget(l, answers.budget)),
-      ofStyle,
-    ];
-    const seen = new Set<string>();
-    const list: Look[] = [];
-    for (const tier of tiers) {
-      for (const look of rank(tier, colors)) {
-        if (list.length >= n) break;
-        if (!seen.has(look.id)) {
-          seen.add(look.id);
-          list.push(look);
-        }
-      }
-    }
-    const relaxed: QuizResult["relaxed"] = [];
-    if (tiers[0].length < Math.min(n, 3)) {
-      if (tiers[1].length < 3) relaxed.push("evenement");
-      if (tiers[2].length < 3 || tiers[1].length >= 3) relaxed.push("budget");
-    }
-    return { looks: list, relaxed };
-  };
+  // Tous les looks du style, du plus adapté au moins adapté : il y en a
+  // toujours assez, même quand aucun ne coche toutes les cases.
+  const pick = (style: StyleSlug, n: number) =>
+    allLooks
+      .filter((l) => l.style === style)
+      .map((look) => ({ look, score: lookScore(look, answers, prefs) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, n)
+      .map((x) => x.look);
 
-  const main = pick(best.slug, count);
+  const looks = pick(best.slug, count);
+  const ofStyle = allLooks.filter((l) => l.style === best.slug);
+  const relaxed: QuizResult["relaxed"] = [];
+  if (ofStyle.filter((l) => forEvent(l, prefs.events) && inBudget(l, answers.budget)).length < 3) {
+    if (ofStyle.filter((l) => forEvent(l, prefs.events)).length < 3) relaxed.push("evenement");
+    if (ofStyle.filter((l) => inBudget(l, answers.budget)).length < 3 || !relaxed.length) relaxed.push("budget");
+  }
   return {
     style: best.slug,
     second,
-    colors,
-    looks: main.looks,
-    secondLooks: second ? pick(second, 3).looks : [],
-    relaxed: main.relaxed,
+    colors: prefs.colors,
+    looks,
+    secondLooks: second ? pick(second, 3) : [],
+    relaxed,
   };
 }
 

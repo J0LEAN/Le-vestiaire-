@@ -15,6 +15,7 @@ import { getCreation, getCreationsByUser } from "@/lib/creations";
 import { creationPhoto } from "@/lib/creation-view";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import { getProfile } from "@/lib/profiles";
+import { getSavedStyle } from "@/lib/user-style";
 
 export const metadata: Metadata = { title: "Mon compte · Le vestiaire" };
 
@@ -32,10 +33,11 @@ async function Account() {
   const user = await getCurrentUser();
   if (!user) redirect("/connexion?next=/compte");
 
-  const [liked, saved, creations] = await Promise.all([
+  const [liked, saved, creations, myStyle] = await Promise.all([
     getLikedLookIds(user.id),
     getSavedLookIds(user.id),
     getCreationsByUser(user.id),
+    getSavedStyle(user.id),
   ]);
   const profile = { id: user.id, name: user.name, createdAt: user.createdAt, ...(await getProfile(user.id)) };
 
@@ -76,6 +78,36 @@ async function Account() {
         <Link href="/creer" className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm font-bold hover:text-rose">
           ＋ Créer un look
         </Link>
+      </div>
+
+      {/* Résultat du questionnaire « Trouve ton style » */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] bg-blush/60 p-5 sm:p-6">
+        {myStyle ? (
+          <>
+            <p>
+              <span className="block text-sm font-bold uppercase tracking-[0.12em] text-rose">Mon style</span>
+              <span className="font-serif text-3xl font-semibold">{myStyle.title}</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href={myStyle.href} className="lv-btn rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-cream">
+                Voir mes tenues conseillées
+              </Link>
+              <Link href="/trouve-ton-style" className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm font-bold hover:text-rose">
+                Refaire le questionnaire
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>
+              <span className="block font-bold">Tu ne connais pas encore ton style ?</span>
+              <span className="text-sm text-ink-muted">Quelques questions, et on te propose des tenues faites pour toi.</span>
+            </p>
+            <Link href="/trouve-ton-style" className="lv-btn rounded-full bg-rose px-5 py-2.5 text-sm font-bold text-cream">
+              Trouve ton style
+            </Link>
+          </>
+        )}
       </div>
 
       <section id="aimes" className="mt-16 scroll-mt-28">
