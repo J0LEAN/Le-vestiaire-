@@ -10,7 +10,9 @@ const inputClass =
 
 // Formulaire de connexion ou d'inscription.
 export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
-  const next = useSearchParams().get("next") ?? "/";
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next") ?? "/";
+  const passwordChanged = mode === "connexion" && searchParams.get("mot-de-passe") === "change";
   const [state, action, pending] = useActionState<FormState, FormData>(
     mode === "connexion" ? signIn : signUp,
     {},
@@ -22,6 +24,11 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
+      {passwordChanged && !state.error && (
+        <p role="status" className="rounded-xl bg-white/80 px-4 py-2.5 text-sm text-ink">
+          Ton mot de passe est changé. Connecte-toi avec le nouveau.
+        </p>
+      )}
       {mode === "inscription" && (
         <label className="flex flex-col gap-1.5 text-sm">
           Prénom ou pseudo
@@ -43,6 +50,11 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
           className={inputClass}
         />
         {mode === "inscription" && <span className="text-xs text-ink/50">Au moins 8 caractères.</span>}
+        {mode === "connexion" && (
+          <Link href="/mot-de-passe-oublie" className="self-end text-xs text-ink/70 underline underline-offset-4">
+            Mot de passe oublié ?
+          </Link>
+        )}
       </label>
 
       {state.error && (

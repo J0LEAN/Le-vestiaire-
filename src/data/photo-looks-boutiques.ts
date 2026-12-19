@@ -8,7 +8,7 @@ import type { Look } from "@/lib/types";
 const motel = (url: string) => ({ url, credit: "Motel Rocks" });
 const pimkie = (url: string) => ({ url, credit: "Pimkie" });
 
-export const boutiquePhotoLooks: Look[] = [
+export const boutiquePhotoLooks: Omit<Look, "why">[] = [
   photoLook(301, "sweat-a-capuche-guyton-bleu-marine-et-jean-large-bleu-acier", "Sweat à capuche Guyton bleu marine et jean large bleu acier", "La tenue exacte de la photo Motel Rocks : sweat à capuche Guyton bleu marine, jean large bleu acier.", "streetwear", ["week-end"], 55, "2026-12-19",
     motel("https://cdn.shopify.com/s/files/1/0022/3271/3328/files/GUYTON-HOODIE-NAVY-SUNDAY-UNIFORM-12337.jpg?v=1774268120"),
     [["mr-guyton-hoodie-navy-sunday-uniform", 0.585, 0.517], ["mr-low-rise-parallel-jean-steel-blue", 0.596, 0.818]]),

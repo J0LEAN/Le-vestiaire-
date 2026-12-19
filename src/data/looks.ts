@@ -3,6 +3,7 @@ import { boutiquePhotoLooks } from "@/data/photo-looks-boutiques";
 import { products } from "@/data/products";
 import { categoryOf } from "@/lib/categories-of";
 import type { Article, Look } from "@/lib/types";
+import { whyLookWorks } from "@/lib/why";
 
 // Les looks du site. Chaque look assemble de VRAIS articles du catalogue
 // (src/data/products.ts) : lien vers la page produit, photo, prix, couleur
@@ -19,7 +20,7 @@ function look(
   buzz: number,
   createdAt: string,
   productIds: string[],
-): Look {
+): Omit<Look, "why"> {
   const articles: Article[] = productIds.map((productId, i) => {
     const p = products[productId];
     if (!p) throw new Error(`Article inconnu dans le look « ${title} » : ${productId}`);
@@ -55,7 +56,7 @@ function look(
   };
 }
 
-const listedLooks: Look[] = [
+const listedLooks: Omit<Look, "why">[] = [
   // ——— Chic ———
   look(1, "invitee-champetre", "Invitée champêtre", "Une robe fleurie légère pour un mariage à la campagne, avec juste ce qu'il faut de doré.", "chic", ["mariage", "vacances"], 82, "2026-12-01",
     ["robe-fleurie-rose", "sandales-dorees", "pochette-doree", "chapeau-cloche"]),
@@ -336,4 +337,5 @@ const listedLooks: Look[] = [
 ];
 
 // Les looks en une seule photo (src/data/photo-looks.ts), puis les autres.
-export const looks: Look[] = [...photoLooks, ...boutiquePhotoLooks, ...listedLooks];
+// Chaque look reçoit sa phrase « Pourquoi ça marche » (src/lib/why.ts).
+export const looks: Look[] = [...photoLooks, ...boutiquePhotoLooks, ...listedLooks].map((l) => ({ ...l, why: whyLookWorks(l) }));

@@ -20,6 +20,7 @@ export function SiteFooter() {
           <p className="font-hand text-xl text-halo-rose">Explorer</p>
           <ul className="mt-2 space-y-1 text-sm text-cream/80">
             <li><Link href="/looks" className="hover:text-halo-rose">Tous les looks</Link></li>
+            <li><Link href="/trouve-ton-style" className="hover:text-halo-rose">Trouve ton style</Link></li>
             <li><Link href="/tendances" className="hover:text-halo-rose">Tendances</Link></li>
             <li><Link href="/mes-tenues" className="hover:text-halo-rose">Mes tenues</Link></li>
           </ul>
