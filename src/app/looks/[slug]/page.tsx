@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Alternatives } from "@/components/Alternatives";
+import { BuyAllButton } from "@/components/BuyAllButton";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { sortForDisplay } from "@/components/LookPhotos";
@@ -195,6 +196,18 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               </span>
             </p>
           )}
+          <div className="mt-3">
+            <BuyAllButton
+              items={look.articles.map((a) => ({ url: articleUrl(a), name: a.name }))}
+              shopCount={new Set(look.articles.map((a) => a.shop)).size}
+            />
+          </div>
+          <p className="mt-3 text-sm text-ink-muted">
+            Trop cher pour toi ?{" "}
+            <Link href={`/budget?evenement=${look.events[0] ?? ""}&max=${Math.max(20, Math.floor(total / 10) * 10 - 10)}`} className="font-bold text-rose underline underline-offset-4">
+              Trouve un look complet à ton budget
+            </Link>
+          </p>
           <p className="mt-3 text-xs leading-relaxed text-ink/50">
             Prix relevés le {checkedAt} sur le site de la boutique : ils peuvent avoir changé depuis.
             Certains liens sont affiliés : si tu achètes après avoir cliqué, Le vestiaire peut toucher une
