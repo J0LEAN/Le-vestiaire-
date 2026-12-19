@@ -1,4 +1,5 @@
 import { photoLooks } from "@/data/photo-looks";
+import { boutiquePhotoLooks } from "@/data/photo-looks-boutiques";
 import { products } from "@/data/products";
 import { categoryOf } from "@/lib/categories-of";
 import type { Article, Look } from "@/lib/types";
@@ -337,4 +338,4 @@ const listedLooks: Omit<Look, "why">[] = [
 
 // Les looks en une seule photo (src/data/photo-looks.ts), puis les autres.
 // Chaque look reçoit sa phrase « Pourquoi ça marche » (src/lib/why.ts).
-export const looks: Look[] = [...photoLooks, ...listedLooks].map((l) => ({ ...l, why: whyLookWorks(l) }));
+export const looks: Look[] = [...photoLooks, ...boutiquePhotoLooks, ...listedLooks].map((l) => ({ ...l, why: whyLookWorks(l) }));

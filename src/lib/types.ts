@@ -78,6 +78,8 @@ export type ShopId =
   | "armorlux"
   | "patine"
   | "bensimon"
+  | "motelrocks"
+  | "pimkie"
   | "amazon"
   | "kiabi"
   | "zara"

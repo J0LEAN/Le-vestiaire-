@@ -3,6 +3,7 @@
 // Chaque fiche a été ouverte : lien, photo et composition viennent de la page produit.
 // Les prix sont ceux affichés ce jour-là et peuvent changer (soldes, ruptures).
 // Pour ajouter un article : copier une ligne, puis remplir chaque champ depuis la fiche produit.
+import { boutiquePhotoProducts } from "@/data/photo-products-boutiques";
 import { photoProducts } from "@/data/photo-products";
 import type { Product } from "@/lib/types";
 
@@ -270,4 +271,4 @@ const listedProducts: Record<string, Product> = {
 };
 
 // Articles des looks en une seule photo (Balzac Paris, Sœur) : voir src/data/photo-products.ts.
-export const products: Record<string, Product> = { ...listedProducts, ...photoProducts };
+export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts };
