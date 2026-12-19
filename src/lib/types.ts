@@ -134,6 +134,7 @@ export type Product = {
 
 export type Article = {
   id: string;
+  productId?: string; // identifiant dans le catalogue (src/data/products.ts), si l'article en vient
   name: string;
   category: ArticleCategory;
   shape: Shape;
