@@ -155,7 +155,7 @@ export type Look = {
   slug: string; // URL de la page du look : /looks/<slug>
   title: string;
   description: string;
-  styles: Style["slug"][];
+  style: Style["slug"]; // un seul style par look
   events: Event["slug"][];
   articles: Article[];
   coverImageUrl?: string;
