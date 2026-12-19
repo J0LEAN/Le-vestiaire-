@@ -5,6 +5,7 @@
 // Pour ajouter un article : copier une ligne, puis remplir chaque champ depuis la fiche produit.
 import { boutiquePhotoProducts } from "@/data/photo-products-boutiques";
 import { photoProducts } from "@/data/photo-products";
+import { streetwearPhotoProducts } from "@/data/photo-products-streetwear";
 import type { Product } from "@/lib/types";
 
 export const CATALOGUE_CHECKED_AT = "2026-12-15";
@@ -270,5 +271,6 @@ const listedProducts: Record<string, Product> = {
   "bs-pull-germain": { id: "bs-pull-germain", name: "Bensimon – Pull Germain sable", shop: "bensimon", url: "https://www.bensimon.com/p/pull-germain-63923.html", imageUrl: "https://www.bensimon.com/phototheque/bensimon.com/64000/medium/01W063923A.jpg", price: 102, shape: "pull", color: "#d3bf9c", colorFamily: "beige", material: "laine", composition: "67% laine, 33% polyamide" },
 };
 
-// Articles des looks en une seule photo (Balzac Paris, Sœur) : voir src/data/photo-products.ts.
-export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts };
+// Articles des looks en une seule photo : Balzac Paris (src/data/photo-products.ts), Motel Rocks et Pimkie
+// (photo-products-boutiques.ts), Sixth June (photo-products-streetwear.ts).
+export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts, ...streetwearPhotoProducts };

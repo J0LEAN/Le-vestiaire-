@@ -50,7 +50,7 @@ export function photoLook(
 const balzac = (url: string) => ({ url, credit: "Balzac Paris" });
 
 export const photoLooks: Omit<Look, "why">[] = [
-  photoLook(201, "sweat-delave-et-pantalon-marine", "Sweat délavé et pantalon marine", "La tenue exacte de la photo Balzac Paris : sweat-shirt Virgile bleu délavé, pantalon Tristan bleu marine.", "streetwear", ["week-end"], 60, "2026-12-19",
+  photoLook(201, "sweat-delave-et-pantalon-marine", "Sweat délavé et pantalon marine", "La tenue exacte de la photo Balzac Paris : sweat-shirt Virgile bleu délavé, pantalon Tristan bleu marine.", "casual", ["week-end"], 60, "2026-12-19",
     balzac("https://cdn.shopify.com/s/files/1/0407/2855/9766/files/FP258I33-BL702_FP253I99-BL006_029.jpg?v=1764059442"),
     [["pb-sweat-shirt-virgile-bleu-delave", 0.492, 0.253], ["pb-pantalon-tristan-bleu-marine", 0.473, 0.68]]),
   photoLook(203, "tout-en-satin-noir", "Tout en satin noir", "La tenue exacte de la photo Balzac Paris : top Roxa satiné noir, pantalon Gaetan satiné noir.", "minimaliste", ["travail", "week-end"], 49, "2026-12-19",
@@ -71,7 +71,7 @@ export const photoLooks: Omit<Look, "why">[] = [
   photoLook(209, "chemise-rose-et-jupe-guepard", "Chemise rose et jupe guépard", "La tenue exacte de la photo Balzac Paris : chemise Liseron rose dragé, jupe Sally imprimé guépard cappuccino.", "boheme", ["week-end", "vacances"], 74, "2026-12-18",
     balzac("https://cdn.shopify.com/s/files/1/0407/2855/9766/files/FP265N22-RO006_FP202B88-IM704_024.jpg?v=1786542334"),
     [["pb-chemise-liseron-rose-drage", 0.483, 0.313], ["pb-jupe-sally-imprime-guepard-cappuccino", 0.49, 0.666]]),
-  photoLook(210, "sweat-gris-et-short-fleuri", "Sweat gris et short fleuri", "La tenue exacte de la photo Balzac Paris : sweat-shirt James gris, short Triomphe imprimé Liberty rose et bordeaux.", "streetwear", ["week-end", "vacances", "quotidien"], 46, "2026-12-18",
+  photoLook(210, "sweat-gris-et-short-fleuri", "Sweat gris et short fleuri", "La tenue exacte de la photo Balzac Paris : sweat-shirt James gris, short Triomphe imprimé Liberty rose et bordeaux.", "casual", ["week-end", "vacances", "quotidien"], 46, "2026-12-18",
     balzac("https://cdn.shopify.com/s/files/1/0407/2855/9766/files/2026_05_20_BALZAC_E-COMM_JUL_FP262L77-GR000_FP265M55-IM04855_367.jpg?v=1781770723"),
     [["pb-sweat-shirt-james-gris", 0.516, 0.297], ["pb-short-triomphe-imprime-liberty-rose-et-b", 0.512, 0.503]]),
   photoLook(211, "chemise-ecru-et-jean-large", "Chemise écru et jean large", "La tenue exacte de la photo Balzac Paris : chemise Baignade écru, jean Tristan bleu medium.", "minimaliste", ["travail", "week-end", "quotidien"], 63, "2026-12-18",
