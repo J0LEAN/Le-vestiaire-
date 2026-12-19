@@ -79,7 +79,6 @@ export const photoColors: Record<string, ColorFamily[]> = {
   "331": ["rose", "bleu"],
   "332": ["beige", "noir"],
   "333": ["blanc", "bleu"],
-  "334": ["noir", "beige", "marron"],
   "335": ["gris"],
   "336": ["gris", "vert"],
   "337": ["noir", "gris", "dore"],

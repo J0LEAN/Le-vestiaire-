@@ -64,6 +64,7 @@ export const coupes: Record<string, Cut[]> = {
   "pb-pantalon-simeon-velours-camel": ["taille-haute", "large"],
   "pb-pantalon-tristan-bleu-marine": ["droit"],
   "pb-pantalon-tristan-cannelle": ["droit"],
+  "pb-jean-leonard-bleu-brut": ["droit", "taille-haute"],
   "pb-short-elias-bleu-fume": ["mini", "droit"],
   "pb-short-germain-noisette": ["mini"],
   "pb-short-triomphe-imprime-liberty-rose-et-b": ["mini", "droit"],
