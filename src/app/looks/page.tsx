@@ -15,6 +15,7 @@ import {
   type LookFilter,
 } from "@/lib/filters";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
+import { getSilhouette, matchSilhouette, silhouettes } from "@/lib/silhouettes";
 
 export const metadata: Metadata = {
   title: "Les looks · Le vestiaire",
@@ -62,6 +63,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
     color: pick(colorFilters, firstValue(params.couleur)),
     material: pick(materialFilters, firstValue(params.matiere)),
     budget: pick(budgetFilters, firstValue(params.budget)),
+    silhouette: pick(silhouettes, firstValue(params.silhouette)),
     sort: pick(sortOptions, firstValue(params.tri)),
   };
 
@@ -77,6 +79,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
   const baseHref = looksHref(active);
   const moreHref = `${baseHref}${baseHref.includes("?") ? "&" : "?"}voir=${shown + PAGE}`;
   const hasFilter = Object.values(filters).some(Boolean);
+  const silhouetteOf = getSilhouette(active.silhouette);
 
   // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
   const countFor = (key: keyof LookFilter, slugs: string[]) =>
@@ -89,6 +92,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
     color: countFor("color", colorFilters.map((c) => c.slug)),
     material: countFor("material", materialFilters.map((m) => m.slug)),
     budget: countFor("budget", budgetFilters.map((b) => b.slug)),
+    silhouette: countFor("silhouette", silhouettes.map((s) => s.slug)),
   };
 
   const labels = [
@@ -97,6 +101,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
     budgetFilters.find((b) => b.slug === active.budget)?.name,
     colorName(active.color),
     materialName(active.material),
+    active.silhouette && `Silhouette ${getSilhouette(active.silhouette)?.letter}`,
   ].filter(Boolean);
 
   return (
@@ -139,7 +144,13 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
       {looks.length > 0 ? (
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {looks.slice(0, shown).map((look) => (
-            <LookCard key={look.id} look={look} styles={styles} events={events} />
+            <LookCard
+              key={look.id}
+              look={look}
+              styles={styles}
+              events={events}
+              why={silhouetteOf ? matchSilhouette(look, silhouetteOf.slug).why : undefined}
+            />
           ))}
         </div>
       ) : null}

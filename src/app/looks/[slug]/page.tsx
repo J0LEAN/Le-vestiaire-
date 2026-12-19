@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Alternatives } from "@/components/Alternatives";
+import { SilhouetteFigure } from "@/components/SilhouetteFigure";
+import { silhouettesFor } from "@/lib/silhouettes";
 import { BuyAllButton } from "@/components/BuyAllButton";
 import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
@@ -53,6 +55,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
     getLooks(),
   ]);
   if (!look) notFound();
+  const suits = silhouettesFor(look);
 
   const lookStyles = styles.filter((s) => s.slug === look.style);
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
@@ -168,6 +171,34 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           <div className="mt-6">
             <LookActions look={look} variant="large" />
           </div>
+
+          {suits.length > 0 && (
+            <div className="glass mt-8 rounded-[1.75rem] p-5">
+              <h2 className="font-serif text-2xl font-semibold tracking-tight">
+                Ce look va bien aux <em className="text-rose not-italic">silhouettes</em>
+              </h2>
+              <ul className="mt-3 space-y-3">
+                {suits.map(({ silhouette, why }) => (
+                  <li key={silhouette.slug} className="flex items-start gap-3">
+                    <Link
+                      href={`/silhouette/${silhouette.slug}`}
+                      className="lv-btn flex shrink-0 items-center gap-1 rounded-full bg-blush/60 py-0.5 pl-1 pr-3 text-sm font-bold hover:text-rose"
+                    >
+                      <SilhouetteFigure shape={silhouette.shape} highlight={false} className="h-8 w-4 text-ink" />
+                      {silhouette.letter}
+                    </Link>
+                    <p className="text-sm leading-snug">
+                      <span className="font-bold">{silhouette.name} : </span>
+                      {why}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/silhouette" className="mt-3 inline-block text-sm font-bold text-rose underline underline-offset-4">
+                Quelle est ma silhouette ?
+              </Link>
+            </div>
+          )}
 
           <h2 className="mt-10 font-serif text-3xl font-semibold tracking-tight">
             Les pièces <em className="text-rose not-italic">du look</em>

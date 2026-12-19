@@ -1,3 +1,4 @@
+import { suitsSilhouette } from "@/lib/silhouettes";
 import type { ColorFamily, Look, Material } from "@/lib/types";
 
 // Libellés et pastilles des filtres « couleur », « matière » et « budget ».
@@ -57,6 +58,7 @@ export type LookFilter = {
   color?: string;
   material?: string;
   budget?: string;
+  silhouette?: string; // looks qui vont à cette silhouette (src/lib/silhouettes.ts)
   sort?: string; // ordre d'affichage (voir sortOptions), pas un filtre
 };
 
@@ -85,5 +87,6 @@ export function matchesFilter(look: Look, filter: LookFilter): boolean {
     const total = lookTotal(look);
     if (range && (total < range.min || total >= range.max)) return false;
   }
+  if (filter.silhouette && !suitsSilhouette(look, filter.silhouette)) return false;
   return true;
 }

@@ -59,6 +59,16 @@ export default async function Home() {
             </span>
             <span className="shrink-0 font-bold text-rose">Assortir →</span>
           </Link>
+          <Link
+            href="/silhouette"
+            className="lv-btn mt-3 flex max-w-xl items-center justify-between gap-4 rounded-[1.5rem] border border-ink/10 bg-white px-5 py-3.5 hover:border-rose"
+          >
+            <span>
+              <span className="block font-bold">Tu veux savoir ce qui met ta silhouette en valeur ?</span>
+              <span className="block text-sm text-ink-muted">Choisis ta silhouette : on te montre les looks qui te vont, et pourquoi.</span>
+            </span>
+            <span className="shrink-0 font-bold text-rose">Silhouette →</span>
+          </Link>
           <p className="mt-7 text-sm font-bold text-ink-muted">
             {looks.length} looks · {styles.length} styles · {events.length} occasions
           </p>
