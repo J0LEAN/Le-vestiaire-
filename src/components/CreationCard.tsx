@@ -45,7 +45,13 @@ export function CreationCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink-muted">
-              <span className="truncate">{[`par ${creation.author}`, ...tags].join(" · ")}</span>
+              <span className="truncate">
+                par{" "}
+                <Link href={`/membre/${creation.authorId}`} className="hover:text-rose">
+                  {creation.author}
+                </Link>
+                {tags.map((t) => ` · ${t}`).join("")}
+              </span>
               {creation.authorIsNew && <NewMemberBadge />}
             </p>
             <h3 className="mt-0.5 font-serif text-xl font-semibold leading-tight">
