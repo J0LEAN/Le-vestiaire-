@@ -3,11 +3,12 @@ import { UserMenu } from "@/components/UserMenu";
 
 const links = [
   { href: "/looks", label: "Looks" },
+  { href: "/assortir", label: "Assortir" },
   { href: "/tendances", label: "Tendances" },
   { href: "/communaute", label: "Communauté" },
   { href: "/#styles", label: "Styles" },
 ];
-const mobileLinks = [...links.slice(0, 3), { href: "/creer", label: "Créer" }];
+const mobileLinks = [links[0], links[1], links[3], { href: "/creer", label: "Créer" }];
 
 // En-tête « pilule de verre » qui flotte au-dessus de la page.
 export function SiteHeader() {
