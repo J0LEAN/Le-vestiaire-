@@ -1,12 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { changePassword, updateName, type AccountFormState } from "@/app/actions/account";
+import { changePassword, type AccountFormState } from "@/app/actions/account";
 
-const inputClass =
+export const inputClass =
   "w-full rounded-xl border border-ink/10 bg-white px-4 py-2.5 outline-none transition focus:border-rose";
 
-function Message({ state }: { state: AccountFormState }) {
+export function Message({ state }: { state: AccountFormState }) {
   if (state.error)
     return (
       <p role="alert" className="rounded-xl bg-rose/10 px-4 py-2.5 text-sm text-rose">
@@ -20,27 +20,6 @@ function Message({ state }: { state: AccountFormState }) {
       </p>
     );
   return null;
-}
-
-// Changer son prénom ou pseudo.
-export function NameForm({ name }: { name: string }) {
-  const [state, action, pending] = useActionState<AccountFormState, FormData>(updateName, {});
-  return (
-    <form action={action} className="flex flex-col gap-3">
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
-        Prénom ou pseudo
-        <input name="name" required maxLength={60} autoComplete="nickname" defaultValue={name} className={`${inputClass} font-normal`} />
-      </label>
-      <Message state={state} />
-      <button
-        type="submit"
-        disabled={pending}
-        className="lv-btn self-start rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream hover:bg-rose disabled:opacity-60"
-      >
-        {pending ? "Un instant…" : "Enregistrer"}
-      </button>
-    </form>
-  );
 }
 
 // Changer son mot de passe.

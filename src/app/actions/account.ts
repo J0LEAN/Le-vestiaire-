@@ -4,9 +4,11 @@ import { APIError } from "better-auth/api";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { auth, getCurrentUser } from "@/lib/auth";
 import { isDatabaseConfigured } from "@/lib/db";
 import { isEmailConfigured } from "@/lib/email";
+import { ProfileError, saveProfileText, setProfilePhoto } from "@/lib/profiles";
+import { socialNetworks } from "@/lib/social";
 import { safeNext } from "@/lib/safe-next";
 
 export type FormState = { error?: string; email?: string; name?: string };
@@ -71,18 +73,39 @@ export async function signOut() {
 
 export type AccountFormState = { error?: string; ok?: string };
 
-// Page « Mon compte » : changer son prénom ou pseudo.
-export async function updateName(_prev: AccountFormState, formData: FormData): Promise<AccountFormState> {
+// Page « Mon compte » : prénom ou pseudo, bio et liens vers ses réseaux.
+export async function updateProfile(_prev: AccountFormState, formData: FormData): Promise<AccountFormState> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Connecte-toi d'abord." };
   const name = String(formData.get("name") ?? "").trim();
   if (!name) return { error: "Écris un prénom ou un pseudo." };
-  if (name.length > 60) return { error: "60 caractères maximum." };
+  if (name.length > 60) return { error: "Ton prénom ou pseudo fait plus de 60 caractères." };
+  const links = Object.fromEntries(socialNetworks.map((n) => [n.key, String(formData.get(`link-${n.key}`) ?? "")]));
   try {
-    await auth.api.updateUser({ body: { name }, headers: await headers() });
+    await saveProfileText(user.id, String(formData.get("bio") ?? ""), links);
+    if (name !== user.name) await auth.api.updateUser({ body: { name }, headers: await headers() });
   } catch (error) {
+    if (error instanceof ProfileError) return { error: error.message };
     return { error: errorMessage(error) };
   }
   revalidatePath("/", "layout");
-  return { ok: "C'est enregistré." };
+  return { ok: "Ton profil est à jour." };
+}
+
+// Page « Mon compte » : photo de profil ou de couverture (null = l'enlever).
+export async function updateProfilePhoto(kind: "avatar" | "cover", photoId: string | null): Promise<{ error?: string }> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "Connecte-toi d'abord." };
+  if (kind !== "avatar" && kind !== "cover") return { error: "Photo inconnue." };
+  try {
+    await setProfilePhoto(user.id, kind, typeof photoId === "string" ? photoId : null);
+  } catch (error) {
+    if (error instanceof ProfileError) return { error: error.message };
+    console.error(error);
+    return { error: "La photo n'a pas pu être enregistrée." };
+  }
+  revalidatePath("/", "layout");
+  return {};
 }
 
 // Page « Mon compte » : changer son mot de passe.
