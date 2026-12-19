@@ -1,3 +1,4 @@
+import { photoColors } from "@/data/photo-colors";
 import { suitsSilhouette } from "@/lib/silhouettes";
 import type { ColorFamily, Look, Material } from "@/lib/types";
 
@@ -77,10 +78,18 @@ export function sortLooks(looks: Look[], sort?: string): Look[] {
   return list; // déjà du plus récent au plus ancien
 }
 
+// Couleurs d'un look pour le filtre : pour un look en une seule photo, celles qu'on voit
+// sur la photo (src/data/photo-colors.ts) ; sinon celles de ses articles.
+export function lookColors(look: Look): ColorFamily[] {
+  const seen = look.photo ? photoColors[look.id] : undefined;
+  if (seen) return seen;
+  return [...new Set(look.articles.map((a) => a.colorFamily).filter((c): c is ColorFamily => Boolean(c)))];
+}
+
 export function matchesFilter(look: Look, filter: LookFilter): boolean {
   if (filter.style && look.style !== filter.style) return false;
   if (filter.event && !look.events.includes(filter.event)) return false;
-  if (filter.color && !look.articles.some((a) => a.colorFamily === filter.color)) return false;
+  if (filter.color && !lookColors(look).includes(filter.color as ColorFamily)) return false;
   if (filter.material && !look.articles.some((a) => a.material === filter.material)) return false;
   if (filter.budget) {
     const range = budgetFilters.find((b) => b.slug === filter.budget);

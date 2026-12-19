@@ -1,8 +1,11 @@
+import { whyStreetwear } from "@/data/why-streetwear";
+
 // « Pourquoi ça marche » : une phrase par look, affichée sous la tenue,
 // pour apprendre à s'habiller (couleurs, proportions, matières).
 // Clé = identifiant du look (src/data/looks.ts et src/data/photo-looks.ts).
 // Un look sans phrase ici en reçoit une automatique (src/lib/why.ts).
 export const whyItWorks: Record<string, string> = {
+  ...whyStreetwear,
   // ——— Looks en une photo (Balzac Paris) ———
   "201": "Deux bleus de la même famille, un clair en haut et un foncé en bas : la tenue paraît pensée sans aucun effort.",
   "203": "Une seule couleur et une seule matière de la tête aux pieds allongent la silhouette ; le brillant du satin évite que le noir fasse terne.",

@@ -80,6 +80,7 @@ export type ShopId =
   | "bensimon"
   | "motelrocks"
   | "pimkie"
+  | "sixthjune"
   | "amazon"
   | "kiabi"
   | "zara"

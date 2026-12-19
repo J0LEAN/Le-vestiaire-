@@ -56,6 +56,17 @@ const SQL = `
     primary key (look_id, position)
   );
 
+  -- Profil d'un membre (page « Mon compte » et page publique /membre/[id]) :
+  -- bio, photo de profil, photo de couverture et liens vers ses réseaux.
+  create table if not exists user_profile (
+    user_id text primary key references "user"(id) on delete cascade,
+    bio text not null default '',
+    avatar_photo_id text references user_photo(id) on delete set null,
+    cover_photo_id text references user_photo(id) on delete set null,
+    links jsonb not null default '{}'::jsonb,
+    updated_at timestamptz not null default now()
+  );
+
   -- Vérification des articles chez les boutiques (chaque nuit, /api/verifier-articles).
   -- state : ok, out_of_stock (épuisé), gone (supprimé). streak = nombre de
   -- vérifications d'affilée avec ce même résultat (on attend 2 avant d'agir).
