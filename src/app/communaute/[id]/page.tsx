@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CreationPhotoView, PieceList } from "@/components/CreationPhotoView";
+import { NewMemberBadge } from "@/components/CreationCard";
 import { LookActions } from "@/components/LookActions";
 import { events, styles } from "@/data/categories";
 import { getCreation } from "@/lib/creations";
@@ -40,13 +41,16 @@ async function Creation({ params }: { params: PageProps<"/communaute/[id]">["par
 
   const header = (
     <div className="mb-10">
-      <span className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
-        Look de{" "}
-        <Link href={`/membre/${creation.authorId}`} className="underline-offset-4 hover:underline">
-          {creation.author}
-        </Link>{" "}
-        · {date}
-      </span>
+      <p className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
+          Look de{" "}
+          <Link href={`/membre/${creation.authorId}`} className="underline-offset-4 hover:underline">
+            {creation.author}
+          </Link>{" "}
+          · {date}
+        </span>
+        {creation.authorIsNew && <NewMemberBadge />}
+      </p>
       <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1] tracking-[-0.02em] sm:text-5xl">{creation.title}</h1>
       {creation.description && <p className="mt-4 text-lg leading-relaxed text-ink-muted">{creation.description}</p>}
       <div className="mt-5 flex flex-wrap items-center gap-2">
