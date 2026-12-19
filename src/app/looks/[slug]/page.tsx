@@ -10,12 +10,12 @@ import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { LookPhotoView } from "@/components/LookPhotoView";
 import { sortForDisplay } from "@/components/LookPhotos";
 import { ProductPhoto } from "@/components/ProductPhoto";
-import { CATALOGUE_CHECKED_AT } from "@/data/products";
+import { CATALOGUE_CHECKED_AT, products } from "@/data/products";
 import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
 import { colorName, lookTotal, materialName } from "@/lib/filters";
 import { articleUrl, productImage, shops } from "@/lib/shops";
 import type { ArticleCategory } from "@/lib/types";
-import { getEvents, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
+import { getEvents, getLiveCatalogue, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
 
 // La page attend de connaître le look avant de s'afficher (et renvoie une
 // vraie erreur 404 pour un look inconnu).
@@ -23,7 +23,7 @@ export const instant = false;
 
 // Les looks d'exemple sont connus d'avance : leurs pages sont préparées à l'avance.
 export async function generateStaticParams() {
-  const looks = await getLooks();
+  const looks = await getLooks(undefined, { withWithdrawn: true });
   return looks.map((look) => ({ slug: look.slug }));
 }
 
@@ -48,11 +48,12 @@ const categoryLabel: Record<ArticleCategory, string> = {
 
 export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const { slug } = await params;
-  const [look, styles, events, allLooks] = await Promise.all([
+  const [look, styles, events, allLooks, catalogue] = await Promise.all([
     getLookBySlug(slug),
     getStyles(),
     getEvents(),
     getLooks(),
+    getLiveCatalogue(),
   ]);
   if (!look) notFound();
   const suits = silhouettesFor(look);
@@ -60,13 +61,17 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const lookStyles = styles.filter((s) => s.slug === look.style);
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
   const total = lookTotal(look);
-  const smallBudget = smallBudgetTotal(look);
+  const smallBudget = smallBudgetTotal(look, catalogue);
   // Look en une seule photo : les pièces sont numérotées de haut en bas,
   // comme les pastilles posées sur la photo.
   const pieces = look.photo
     ? [...look.articles].sort((a, b) => (a.spot?.[1] ?? 1) - (b.spot?.[1] ?? 1))
     : sortForDisplay(look.articles);
   const checkedAt = new Date(CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  // « prix vu le 19/12 » : date de la dernière vérification réussie, sinon du relevé à la main.
+  const seenOn = (article: (typeof look.articles)[number]) =>
+    new Date(article.checkedAt ?? CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+  const onSale = look.articles.filter((a) => !a.unavailable);
 
   // Looks qui partagent le style ou au moins un événement.
   const similar = allLooks
@@ -144,6 +149,17 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           </span>
           <h1 className="mt-4 font-serif text-5xl font-semibold leading-[0.98] tracking-[-0.02em] sm:text-6xl">{look.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{look.description}</p>
+          {look.withdrawn && (
+            <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+              La pièce principale de ce look n&apos;est plus vendue par la boutique. Le look n&apos;apparaît plus dans
+              le vestiaire, mais tu peux encore voir les pièces qui restent et leurs alternatives.
+            </p>
+          )}
+
+          <div className="mt-5 rounded-[1.5rem] border border-rose/15 bg-white/70 px-5 py-4">
+            <p className="text-sm font-bold text-rose">Pourquoi ça marche</p>
+            <p className="mt-1 leading-relaxed text-ink">{look.why}</p>
+          </div>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {lookStyles.map((s) => (
@@ -217,7 +233,15 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                     <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-snug">{article.name}</p>
-                      {article.similar && <p className="text-xs font-semibold text-ink-muted">Modèle très proche de celui de la photo</p>}
+                      {article.similar && !article.replaces && <p className="text-xs font-semibold text-ink-muted">Modèle très proche de celui de la photo</p>}
+                      {article.replaces && (
+                        <p className="text-xs font-semibold text-emerald-800">
+                          Remplace « {article.replaces} », qui n&apos;est plus vendu
+                        </p>
+                      )}
+                      {article.unavailable && (
+                        <p className="text-xs font-bold text-amber-800">Plus en vente chez la boutique</p>
+                      )}
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
                         <span
                           className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
@@ -226,7 +250,10 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                           {shop.name}
                         </span>
                         {article.price !== undefined && (
-                          <span className="font-semibold text-ink">{euro.format(article.price)}</span>
+                          <span className="font-semibold text-ink">
+                            {euro.format(article.price)}{" "}
+                            <span className="text-xs font-normal text-ink/50">prix vu le {seenOn(article)}</span>
+                          </span>
                         )}
                         {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
                       </p>
@@ -242,10 +269,19 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                     rel="sponsored noopener"
                     className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream"
                   >
-                    Voir <span className="hidden sm:inline">sur {shop.name}</span> ↗
+                    {article.unavailable ? "Chercher" : "Voir"} <span className="hidden sm:inline">sur {shop.name}</span> ↗
                   </a>
                   </div>
-                  <Alternatives alternatives={alternativesFor(article, look)} />
+                  <Alternatives
+                    alternatives={alternativesFor(
+                      // Pièce plus vendue : on cherche autour de son ancien prix.
+                      article.unavailable && article.productId
+                        ? { ...article, price: products[article.productId]?.price }
+                        : article,
+                      look,
+                      catalogue,
+                    )}
+                  />
                 </li>
               );
             })}
@@ -272,8 +308,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           )}
           <div className="mt-3">
             <BuyAllButton
-              items={look.articles.map((a) => ({ url: articleUrl(a), name: a.name }))}
-              shopCount={new Set(look.articles.map((a) => a.shop)).size}
+              items={onSale.map((a) => ({ url: articleUrl(a), name: a.name }))}
+              shopCount={new Set(onSale.map((a) => a.shop)).size}
             />
           </div>
           <p className="mt-3 text-sm text-ink-muted">
@@ -283,7 +319,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             </Link>
           </p>
           <p className="mt-3 text-xs leading-relaxed text-ink/50">
-            Prix relevés le {checkedAt} sur le site de la boutique : ils peuvent avoir changé depuis.
+            Les prix et les stocks sont vérifiés chaque nuit sur le site des boutiques, quand elles le
+            permettent (sinon, prix relevés le {checkedAt}). Ils peuvent avoir changé depuis.
             Certains liens sont affiliés : si tu achètes après avoir cliqué, Le vestiaire peut toucher une
             petite commission, sans surcoût pour toi.
           </p>

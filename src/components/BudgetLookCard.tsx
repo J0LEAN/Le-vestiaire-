@@ -84,7 +84,7 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
             {left > 0 ? `Il te reste ${euro.format(left)} sur ton budget` : "Pile ton budget"}
             {isAdapted && ` · au lieu de ${euro.format(savedFrom)} pour le look d'origine`}
           </p>
-          <BuyAllButton items={articles.map((a) => ({ url: articleUrl(a), name: a.name }))} shopCount={shopCount} />
+          <BuyAllButton items={articles.filter((a) => !a.unavailable).map((a) => ({ url: articleUrl(a), name: a.name }))} shopCount={shopCount} />
         </div>
       </div>
     </article>

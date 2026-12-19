@@ -153,6 +153,10 @@ export type Article = {
   // n'est pas exactement celle portée sur la photo.
   spot?: [number, number];
   similar?: boolean;
+  // Vérification de la nuit (src/lib/catalogue-live.ts) :
+  checkedAt?: string; // date ISO du dernier passage où l'article était en vente à ce prix
+  replaces?: string; // nom de l'article d'origine, quand il n'est plus vendu et que celui-ci le remplace
+  unavailable?: boolean; // plus vendu, et rien d'assez proche pour le remplacer
 };
 
 export type Look = {
@@ -166,7 +170,12 @@ export type Look = {
   // Photo de la tenue portée. Quand elle existe, le look s'affiche avec
   // cette seule photo et on touche les vêtements pour voir les articles.
   photo?: { url: string; credit: string };
+  // « Pourquoi ça marche » : une phrase qui explique la tenue (src/data/why.ts).
+  why: string;
   likes: number; // compteur d'exemple, affiché seulement sans base de données
   buzz: number; // popularité de départ (0-100) pour classer les tendances avant les premiers "j'aime"
   createdAt: string; // date ISO
+  // Sa pièce principale n'est plus vendue : le look n'apparaît plus dans les
+  // listes (sa page reste ouverte pour celles qui l'ont enregistré).
+  withdrawn?: boolean;
 };

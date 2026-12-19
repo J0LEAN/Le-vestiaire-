@@ -18,7 +18,7 @@ function photoLook(
   createdAt: string,
   photo: { url: string; credit: string },
   pieces: Piece[],
-): Look {
+): Omit<Look, "why"> {
   const articles: Article[] = pieces.map(([productId, x, y], i) => {
     const p = products[productId];
     if (!p) throw new Error(`Article inconnu dans le look « ${title} » : ${productId}`);
@@ -47,7 +47,7 @@ function photoLook(
 // Photos du site Balzac Paris (les références des pièces sont dans le nom du fichier).
 const balzac = (url: string) => ({ url, credit: "Balzac Paris" });
 
-export const photoLooks: Look[] = [
+export const photoLooks: Omit<Look, "why">[] = [
   photoLook(201, "sweat-delave-et-pantalon-marine", "Sweat délavé et pantalon marine", "La tenue exacte de la photo Balzac Paris : sweat-shirt Virgile bleu délavé, pantalon Tristan bleu marine.", "streetwear", ["week-end"], 60, "2026-12-19",
     balzac("https://cdn.shopify.com/s/files/1/0407/2855/9766/files/FP258I33-BL702_FP253I99-BL006_029.jpg?v=1764059442"),
     [["pb-sweat-shirt-virgile-bleu-delave", 0.492, 0.253], ["pb-pantalon-tristan-bleu-marine", 0.473, 0.68]]),

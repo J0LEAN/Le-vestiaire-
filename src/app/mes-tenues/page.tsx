@@ -40,7 +40,7 @@ async function SavedLooks() {
 
   const [ids, looks, styles, events] = await Promise.all([
     getSavedLookIds(user.id),
-    getLooks(),
+    getLooks(undefined, { withWithdrawn: true }),
     getStyles(),
     getEvents(),
   ]);
