@@ -14,8 +14,19 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
   const question = quizQuestions[step];
   const total = quizQuestions.length;
 
-  function choose(slug: string) {
-    const next = { ...answers, [question.key]: slug };
+  const current = answers[question.key]?.split(",").filter(Boolean) ?? [];
+
+  // Question à plusieurs réponses : un toucher coche ou décoche, puis « Valider ».
+  function toggle(slug: string) {
+    const exclusive = (v: string) => question.options.find((o) => o.slug === v)?.exclusive;
+    let list = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+    // « Aucune » / « J'aime tout » ne va pas avec les autres réponses.
+    if (!current.includes(slug)) list = exclusive(slug) ? [slug] : list.filter((v) => !exclusive(v));
+    setAnswers({ ...answers, [question.key]: list.join(",") });
+  }
+
+  function choose(value: string) {
+    const next = { ...answers, [question.key]: value };
     setAnswers(next);
     if (step + 1 < total) {
       setStep(step + 1);
@@ -56,13 +67,13 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
         }
       >
         {question.options.map((o) => {
-          const selected = answers[question.key] === o.slug;
+          const selected = current.includes(o.slug);
           const photo = o.photoStyle ? photos[o.photoStyle] : undefined;
           return (
             <li key={o.slug}>
               <button
                 type="button"
-                onClick={() => choose(o.slug)}
+                onClick={() => (question.multiple ? toggle(o.slug) : choose(o.slug))}
                 aria-pressed={selected}
                 className={`lv-btn flex h-full w-full rounded-[1.4rem] border bg-white text-left font-bold transition hover:border-rose ${
                   selected ? "border-rose ring-2 ring-rose/30" : "border-ink/10"
@@ -87,6 +98,16 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
                     ))}
                   </span>
                 )}
+                {question.multiple && (
+                  <span
+                    aria-hidden
+                    className={`order-last ml-auto grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-sm ${
+                      selected ? "border-rose bg-rose text-cream" : "border-ink/20"
+                    }`}
+                  >
+                    {selected ? "✓" : ""}
+                  </span>
+                )}
                 <span className={withPhotos ? "px-1.5 pb-1.5 pt-2.5 text-[15px] leading-snug" : "text-[17px]"}>
                   {o.label}
                   {o.hint && <span className="mt-0.5 block text-sm font-normal text-ink-muted">{o.hint}</span>}
@@ -96,6 +117,26 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
           );
         })}
       </ul>
+
+      {question.multiple && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-bold text-ink-muted">
+            {current.length === 0
+              ? "Touche une ou plusieurs réponses"
+              : current.length === 1
+                ? "1 choix"
+                : `${current.length} choix`}
+          </p>
+          <button
+            type="button"
+            disabled={current.length === 0}
+            onClick={() => choose(current.join(","))}
+            className="lv-btn rounded-full bg-rose px-7 py-3.5 font-bold text-cream disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Valider
+          </button>
+        </div>
+      )}
     </div>
   );
 }
