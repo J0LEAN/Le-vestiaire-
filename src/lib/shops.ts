@@ -27,6 +27,7 @@ export const shops: Record<ShopId, { name: string; color: string; search: (q: st
   bensimon: { name: "Bensimon", color: "#1f2a4a", search: (q) => `https://www.bensimon.com/recherche?q=${q}` },
   motelrocks: { name: "Motel Rocks", color: "#1a1a1a", search: (q) => `https://eu.motelrocks.com/search?q=${q}` },
   pimkie: { name: "Pimkie", color: "#e5007d", search: (q) => `https://www.pimkie.fr/search?q=${q}` },
+  sixthjune: { name: "Sixth June", color: "#111111", search: (q) => `https://www.sixthjune.com/search?q=${q}` },
   amazon: { name: "Amazon", color: "#f08804", search: (q) => `https://www.amazon.fr/s?k=${q}` },
   kiabi: { name: "Kiabi", color: "#00a0df", search: (q) => `https://www.kiabi.com/search?q=${q}` },
   zara: { name: "Zara", color: "#111111", search: (q) => `https://www.zara.com/fr/fr/search?searchTerm=${q}` },
