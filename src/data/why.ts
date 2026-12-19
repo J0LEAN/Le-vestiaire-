@@ -7,7 +7,7 @@ import { whyStreetwear } from "@/data/why-streetwear";
 export const whyItWorks: Record<string, string> = {
   ...whyStreetwear,
   // ——— Looks en une photo (Balzac Paris) ———
-  "201": "Deux bleus de la même famille, un clair en haut et un foncé en bas : la tenue paraît pensée sans aucun effort.",
+  "201": "Un bleu doux en haut et un camel chaud en bas : le duo classique qui fait chic sans effort.",
   "203": "Une seule couleur et une seule matière de la tête aux pieds allongent la silhouette ; le brillant du satin évite que le noir fasse terne.",
   "204": "Haut et bas de la même couleur forment une longue ligne : c'est l'astuce la plus simple pour paraître plus grande et très habillée.",
   "205": "Le beige et le marron du pull reprennent la couleur de la jupe : quand le motif du haut contient la teinte du bas, tout s'accorde.",
@@ -25,7 +25,7 @@ export const whyItWorks: Record<string, string> = {
   "218": "Le top noir, simple et près du corps, met en valeur la jupe beige : un haut sobre pour un bas à détail.",
   "219": "Manteau et pantalon du même bleu marine : la couleur unie d'épaule à cheville affine et fait très élégant.",
   "220": "Même tissu et mêmes rayures en haut et en bas : un ensemble assorti se porte comme une robe, sans réfléchir.",
-  "221": "Le noir rend le cannelle plus chic ; une couleur chaude en bas et un haut noir simple, c'est facile à refaire.",
+  "221": "Un haut noir tout simple et un jean brut bien droit : la base qui va partout, du bureau au week-end.",
   "223": "Le short en jean, neutre, calme le top Liberty : le motif reste la star et l'ensemble garde un air simple.",
   "224": "Le gris et le blanc restent dans des tons clairs et doux ; la cape du manteau donne de l'allure sans rien ajouter.",
   "226": "Un ensemble aux mêmes rayures fait une seule longue ligne verticale : les rayures dans le sens de la hauteur allongent.",
@@ -42,7 +42,7 @@ export const whyItWorks: Record<string, string> = {
   "246": "Bleu marine et noir, deux couleurs foncées proches : un mélange discret et élégant, parfait quand on hésite.",
   "247": "Le noisette du short reprend les tons chauds du léopard : la couleur unie est tirée du motif, donc tout s'accorde.",
   "248": "Le camel du velours réchauffe les rayures bleu et rouge : un bas couleur caramel va avec presque toutes les chemises.",
-  "249": "Le rouge et le chocolat sont deux couleurs chaudes qui s'accordent ; le cuir rend le pull tout doux plus affirmé.",
+  "249": "La chemise blanche adoucit le cuir chocolat : un contraste net, chic sans être sévère.",
   "250": "Le top blanc tout simple met en valeur la jupe guépard : une pièce forte, une pièce calme.",
 
   // ——— Chic ———
