@@ -4,12 +4,13 @@ import { looks } from "@/data/looks";
 import { products } from "@/data/products";
 import { CHECKS_TAG } from "@/lib/catalogue-status";
 import { isDatabaseConfigured, pool } from "@/lib/db";
-import { checkImage } from "@/lib/verify-image";
+import { checkImage, findMovedPhoto } from "@/lib/verify-image";
 
 // Vérification de toutes les photos du site, lancée chaque nuit par Vercel
 // (voir vercel.json) : photos de looks portés et photos d'articles.
-// Une photo de look morte retire le look des listes (src/lib/looks.ts) ;
-// une photo d'article morte est remplacée par le dessin du vêtement.
+// Photo morte : on cherche d'abord sa nouvelle adresse sur la fiche boutique
+// (Shopify renomme parfois les photos) et le site l'utilise. Sinon, le look est
+// retiré des listes (src/lib/looks.ts) et l'article montre le dessin du vêtement.
 //
 // Pour vérifier à la main : ouvrir /api/verifier-photos (au plus une fois
 // toutes les 12 h sans CRON_SECRET).
@@ -50,6 +51,19 @@ export async function GET(request: Request) {
     ]),
   ].filter(Boolean);
   const queue = [...urls];
+  // Les fiches boutique où retrouver chaque photo si elle a changé d'adresse.
+  const pages = new Map<string, string[]>();
+  const addPage = (url: string, page: string | undefined) => {
+    if (!page) return;
+    const list = pages.get(url) ?? [];
+    if (!list.includes(page)) list.push(page);
+    pages.set(url, list);
+  };
+  for (const p of Object.values(products)) addPage(p.imageUrl, p.url);
+  for (const look of looks) {
+    if (!look.photo) continue;
+    for (const a of look.articles) addPage(look.photo.url, a.productId ? products[a.productId]?.url : undefined);
+  }
   const summary = { ok: 0, broken: 0, unknown: 0 };
   const broken: string[] = [];
 
@@ -67,13 +81,17 @@ export async function GET(request: Request) {
         );
         continue;
       }
-      if (result.state === "broken") broken.push(`${url} : ${result.detail}`);
+      let replacement: string | null = null;
+      if (result.state === "broken") {
+        replacement = (await findMovedPhoto(url, pages.get(url) ?? [])) ?? null;
+        broken.push(`${url} : ${result.detail}${replacement ? ` → retrouvée : ${replacement}` : ""}`);
+      }
       await pool.query(
-        `insert into image_check (url, state, streak, detail) values ($1, $2, 1, $3)
+        `insert into image_check (url, state, streak, detail, replacement) values ($1, $2, 1, $3, $4)
          on conflict (url) do update set
            streak = case when image_check.state = excluded.state then image_check.streak + 1 else 1 end,
-           state = excluded.state, checked_at = now(), detail = excluded.detail`,
-        [url, result.state, result.detail],
+           state = excluded.state, checked_at = now(), detail = excluded.detail, replacement = excluded.replacement`,
+        [url, result.state, result.detail, replacement],
       );
     }
   }
