@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type PhotoPiece = {
   number: number;
@@ -17,19 +17,45 @@ export type PhotoPiece = {
 // Photo de la tenue portée, avec une pastille numérotée sur chaque vêtement.
 // On touche (ou survole) une pastille : la fiche de l'article s'ouvre sur la
 // photo, avec son prix et le lien vers la boutique.
-export function LookPhotoView({ photo, title, pieces }: { photo: string; title: string; pieces: PhotoPiece[] }) {
+// Si la photo ne charge pas chez la boutique, on la reprend via le serveur du
+// site (proxyPhoto) ; si elle ne charge toujours pas, on montre `fallback`
+// (les photos des articles) plutôt qu'un cadre vide.
+export function LookPhotoView({
+  photo,
+  proxyPhoto,
+  fallback,
+  title,
+  pieces,
+}: {
+  photo: string;
+  proxyPhoto: string;
+  fallback: ReactNode;
+  title: string;
+  pieces: PhotoPiece[];
+}) {
   const [active, setActive] = useState<number | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // Photo déjà en échec avant que la page soit active (onError raté) : essai suivant.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setAttempt((n) => n + 1);
+  }, [attempt]);
   const piece = active !== null ? pieces[active] : null;
   const [cx, cy] = piece?.spot ?? [0.5, 0.5];
+
+  if (attempt >= 2) return <>{fallback}</>;
 
   return (
     <div>
       <div className="relative overflow-hidden rounded-[2rem] bg-mist">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={photo}
+          ref={imgRef}
+          src={attempt === 0 ? photo : proxyPhoto}
           alt={title}
           referrerPolicy="no-referrer"
+          onError={() => setAttempt((n) => n + 1)}
           className="block h-auto w-full"
           onClick={() => setActive(null)}
         />

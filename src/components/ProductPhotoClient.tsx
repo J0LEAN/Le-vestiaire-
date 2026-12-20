@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Garment } from "@/components/Garment";
+import { viaOurServer } from "@/lib/image-proxy";
 import { productImage } from "@/lib/shops";
 import type { PhotoArticle } from "@/components/ProductPhoto";
 
@@ -10,10 +11,6 @@ import type { PhotoArticle } from "@/components/ProductPhoto";
 // 2. si la boutique refuse (blocage des liens directs…), via le serveur du
 //    site (/_next/image, autorisé dans next.config.ts) ;
 // 3. si rien ne marche (photo retirée…), le dessin du vêtement.
-function viaOurServer(url: string, width: number) {
-  const w = width <= 384 ? 384 : 640; // tailles acceptées par défaut par /_next/image
-  return `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=75`;
-}
 
 export function ProductPhotoClient({
   article,

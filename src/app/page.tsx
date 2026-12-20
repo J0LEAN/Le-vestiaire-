@@ -95,7 +95,7 @@ export default async function Home() {
           {featured && (
             <Link href={`/looks/${featured.slug}`} className="lv-card glass relative block rounded-[2.5rem] p-3">
               <div className="rounded-[2rem] bg-mist p-2">
-                <LookCover look={featured} priority />
+                <LookCover look={featured} priority onError="mosaic" />
               </div>
               <p className="flex items-center justify-between gap-3 px-3 pb-1 pt-3">
                 <span className="font-serif text-2xl leading-tight">{featured.title}</span>
@@ -135,7 +135,7 @@ export default async function Home() {
                   style={{ backgroundColor: styleBackdrops[style.slug] }}
                 >
                   <div className="pointer-events-none">
-                    <LookCover look={sample} width={400} />
+                    <LookCover look={sample} width={400} onError="mosaic" />
                   </div>
                   <div className="px-3">
                     <p className="mt-1 font-serif font-semibold text-2xl">{style.name}</p>

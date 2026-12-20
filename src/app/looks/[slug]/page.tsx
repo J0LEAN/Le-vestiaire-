@@ -13,6 +13,7 @@ import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT, products } from "@/data/products";
 import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
 import { colorName, lookTotal, materialName } from "@/lib/filters";
+import { viaOurServer } from "@/lib/image-proxy";
 import { articleUrl, productImage, shops } from "@/lib/shops";
 import type { ArticleCategory } from "@/lib/types";
 import { getEvents, getLiveCatalogue, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
@@ -86,6 +87,35 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
     )
     .slice(0, 3);
 
+  // Les photos des articles : la vue du look sans photo portée, et la solution de secours
+  // si la photo portée ne charge pas.
+  const articleGrid = (
+    <div
+      className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
+      style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
+    >
+      {sortForDisplay(look.articles).map((article, i) => (
+        <a
+          key={article.id}
+          href={articleUrl(article)}
+          target="_blank"
+          rel="sponsored noopener"
+          className="group/photo relative aspect-[3/4] overflow-hidden rounded-[1.4rem]"
+        >
+          <ProductPhoto
+            article={article}
+            width={480}
+            priority={i < 3}
+            className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
+          />
+          <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur">
+            {article.name}
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
       <Link href="/looks" className="lv-btn glass inline-block rounded-full px-4 py-2 text-sm font-bold">
@@ -100,6 +130,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           {look.photo ? (
             <LookPhotoView
               photo={productImage(look.photo.url, 1000)}
+              proxyPhoto={viaOurServer(look.photo.url, 1080)}
+              fallback={articleGrid}
               title={look.title}
               pieces={pieces.map((article, i) => ({
                 number: i + 1,
@@ -115,30 +147,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               }))}
             />
           ) : (
-          <div
-            className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
-            style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
-          >
-            {sortForDisplay(look.articles).map((article, i) => (
-              <a
-                key={article.id}
-                href={articleUrl(article)}
-                target="_blank"
-                rel="sponsored noopener"
-                className="group/photo relative aspect-[3/4] overflow-hidden rounded-[1.4rem]"
-              >
-                <ProductPhoto
-                  article={article}
-                  width={480}
-                  priority={i < 3}
-                  className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
-                />
-                <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur">
-                  {article.name}
-                </span>
-              </a>
-            ))}
-          </div>
+            articleGrid
           )}
           {look.photo && <p className="mt-2 text-center text-xs text-ink/50">Photo : {look.photo.credit}</p>}
         </div>
@@ -151,8 +160,9 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{look.description}</p>
           {look.withdrawn && (
             <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
-              La pièce principale de ce look n&apos;est plus vendue par la boutique. Le look n&apos;apparaît plus dans
-              le vestiaire, mais tu peux encore voir les pièces qui restent et leurs alternatives.
+              Ce look n&apos;est plus complet chez la boutique (pièce principale plus vendue ou photo retirée). Il
+              n&apos;apparaît plus dans le vestiaire, mais tu peux encore voir les pièces qui restent et leurs
+              alternatives.
             </p>
           )}
 

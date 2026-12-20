@@ -49,7 +49,7 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
         className="lv-card glass group mt-10 grid items-center gap-6 overflow-hidden rounded-[2.5rem] p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr]"
         style={{ backgroundColor: styleBackdrops[first.style] }}
       >
-        <LookCover look={first} priority />
+        <LookCover look={first} priority onError="mosaic" />
         <div>
           <span className="inline-block rounded-full bg-rose px-4 py-1 font-serif font-semibold text-xl text-cream">
             N° 1 de la semaine
