@@ -21,6 +21,12 @@ async function UserMenuInner() {
   return (
     <div className="flex items-center gap-2 text-sm">
       <Link
+        href="/pour-toi"
+        className="hidden whitespace-nowrap rounded-full px-3 py-2 font-bold text-rose transition-colors hover:bg-white/75 2xl:inline-block"
+      >
+        Pour toi
+      </Link>
+      <Link
         href="/mes-tenues"
         className="hidden rounded-full px-3 py-2 font-bold transition-colors hover:bg-white/75 lg:inline-block"
       >

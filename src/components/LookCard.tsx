@@ -25,12 +25,14 @@ export function LookCard({
   events,
   rank,
   why,
+  reason,
 }: {
   look: Look;
   styles: Style[];
   events: Event[];
   rank?: number; // position dans les tendances
   why?: string; // « pourquoi ça marche » pour la silhouette choisie
+  reason?: string; // pourquoi on le recommande (page « Pour toi »)
 }) {
   const tags = [
     styles.find((x) => x.slug === look.style)?.name,
@@ -39,7 +41,7 @@ export function LookCard({
   const total = lookTotal(look);
 
   return (
-    <article data-look-card className="lv-card glass group relative flex flex-col rounded-[2rem] p-2.5">
+    <article data-look-card className="lv-card glass group relative flex min-w-0 flex-col rounded-[2rem] p-2.5">
       <Link
         href={`/looks/${look.slug}`}
         className="relative block overflow-hidden rounded-[1.5rem] p-2"
@@ -70,6 +72,12 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
+        {reason && (
+          <p className="flex items-start gap-1.5 rounded-2xl bg-blush/60 px-3 py-2 text-sm font-bold leading-snug text-rose">
+            <span aria-hidden="true">♥</span>
+            <span>{reason}</span>
+          </p>
+        )}
         {/* Pour une silhouette choisie, sa raison remplace la phrase générale. */}
         {why ? (
           <p className="rounded-2xl bg-blush/45 px-3 py-2 text-sm leading-snug">

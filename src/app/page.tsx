@@ -6,6 +6,9 @@ import { ShopMarquee } from "@/components/ShopMarquee";
 import { budgetFilters, lookTotal } from "@/lib/filters";
 import { getCurrentUser } from "@/lib/auth";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
+import { getTaste } from "@/lib/pour-toi";
+import { hasTaste, recommendLooks } from "@/lib/recommend";
+import { lookReasonText } from "@/components/PourToi";
 import { getTrendingFallback, getTrendingLooks } from "@/lib/trending";
 import type { Event, Look, Style } from "@/lib/types";
 import { getSavedStyle } from "@/lib/user-style";
@@ -110,6 +113,11 @@ export default async function Home() {
 
       <ShopMarquee />
 
+      {/* ——— Pour toi (membre connecté qui a déjà aimé ou enregistré des looks) ——— */}
+      <Suspense fallback={null}>
+        <ForYou styles={styles} events={events} />
+      </Suspense>
+
       {/* ——— Tendances ——— */}
       <section className="mx-auto max-w-6xl px-5 py-16">
         <SectionTitle kicker="Ça s'arrache cette semaine" title="Tenues tendance" href="/tendances" link="Tout le classement" />
@@ -212,6 +220,25 @@ function SectionTitle({
         </Link>
       )}
     </div>
+  );
+}
+
+async function ForYou({ styles, events }: { styles: Style[]; events: Event[] }) {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const allLooks = await getLooks(undefined, { withWithdrawn: true });
+  const taste = await getTaste(user.id, allLooks);
+  if (!hasTaste(taste)) return null;
+  const picks = recommendLooks(taste, allLooks, 3);
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-16">
+      <SectionTitle kicker="Choisi d'après tes goûts" title="Pour toi" href="/pour-toi" link="Tout voir pour moi" />
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {picks.map(({ look, reason }) => (
+          <LookCard key={look.id} look={look} styles={styles} events={events} reason={lookReasonText(reason, styles)} />
+        ))}
+      </div>
+    </section>
   );
 }
 
