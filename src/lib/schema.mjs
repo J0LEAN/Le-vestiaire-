@@ -101,6 +101,9 @@ const SQL = `
     checked_at timestamptz not null default now(),
     detail text not null default ''
   );
+  -- Nouvelle adresse de la même photo, retrouvée sur la fiche de la boutique
+  -- (les boutiques Shopify renomment parfois leurs photos).
+  alter table image_check add column if not exists replacement text;
 
   create table if not exists product_check_run (
     id serial primary key,

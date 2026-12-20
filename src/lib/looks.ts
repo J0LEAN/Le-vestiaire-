@@ -15,7 +15,7 @@ import type { Event, Look, Product, Style } from "@/lib/types";
 
 const getLive = cache(async (): Promise<{ catalogue: Record<string, Product>; looks: Look[] }> => {
   const [checks, broken] = await Promise.all([getProductChecks(), getBrokenImages()]);
-  const brokenImages = new Set(broken);
+  const brokenImages = new Map(broken);
   const catalogue = withoutBrokenImages(liveCatalogue(checks), brokenImages);
   return {
     catalogue,
@@ -23,20 +23,28 @@ const getLive = cache(async (): Promise<{ catalogue: Record<string, Product>; lo
   };
 });
 
-// Photo d'article morte : on montre le dessin du vêtement à la place.
-function withoutBrokenImages(catalogue: Record<string, Product>, broken: Set<string>): Record<string, Product> {
+// Photos mortes (url → nouvelle adresse retrouvée, ou null).
+type BrokenImages = Map<string, string | null>;
+
+// Photo d'article morte : sa nouvelle adresse si elle a été retrouvée, sinon le dessin du vêtement.
+function withoutBrokenImages(catalogue: Record<string, Product>, broken: BrokenImages): Record<string, Product> {
   if (broken.size === 0) return catalogue;
   return Object.fromEntries(
-    Object.entries(catalogue).map(([id, p]) => [id, broken.has(p.imageUrl) ? { ...p, imageUrl: "" } : p]),
+    Object.entries(catalogue).map(([id, p]) => [id, broken.has(p.imageUrl) ? { ...p, imageUrl: broken.get(p.imageUrl) ?? "" } : p]),
   );
 }
 
-// Photo de look morte : le look est retiré des listes (jamais de carte vide).
-function withoutBrokenPhotos(look: Look, broken: Set<string>): Look {
+// Photo de look morte : sa nouvelle adresse si elle a été retrouvée, sinon le
+// look est retiré des listes (jamais de carte vide).
+function withoutBrokenPhotos(look: Look, broken: BrokenImages): Look {
   if (broken.size === 0) return look;
-  const articles = look.articles.map((a) => (a.imageUrl && broken.has(a.imageUrl) ? { ...a, imageUrl: undefined } : a));
-  const photoBroken = look.photo !== undefined && broken.has(look.photo.url);
-  return { ...look, articles, withdrawn: look.withdrawn || photoBroken || undefined };
+  const articles = look.articles.map((a) =>
+    a.imageUrl && broken.has(a.imageUrl) ? { ...a, imageUrl: broken.get(a.imageUrl) ?? undefined } : a,
+  );
+  if (!look.photo || !broken.has(look.photo.url)) return { ...look, articles };
+  const moved = broken.get(look.photo.url);
+  if (moved) return { ...look, articles, photo: { ...look.photo, url: moved } };
+  return { ...look, articles, withdrawn: true };
 }
 
 // Les articles encore en vente, à leur prix vérifié (pour les alternatives et suggestions).

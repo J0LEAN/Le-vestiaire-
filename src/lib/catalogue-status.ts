@@ -38,15 +38,18 @@ export async function getProductChecks(): Promise<ProductChecks> {
   }
 }
 
-// Photos mortes relevées par la vérification de la nuit (src/app/api/verifier-photos).
-export async function getBrokenImages(): Promise<string[]> {
+// Photos mortes relevées par la vérification de la nuit (src/app/api/verifier-photos),
+// avec leur nouvelle adresse quand elle a été retrouvée (sinon null).
+export async function getBrokenImages(): Promise<[url: string, replacement: string | null][]> {
   "use cache";
   cacheLife("hours");
   cacheTag(CHECKS_TAG);
   if (!isDatabaseConfigured) return [];
   try {
-    const { rows } = await pool.query<{ url: string }>("select url from image_check where state = 'broken'");
-    return rows.map((r) => r.url);
+    const { rows } = await pool.query<{ url: string; replacement: string | null }>(
+      "select url, replacement from image_check where state = 'broken'",
+    );
+    return rows.map((r) => [r.url, r.replacement]);
   } catch (error) {
     console.error("Lecture des vérifications de photos impossible :", error);
     return [];
