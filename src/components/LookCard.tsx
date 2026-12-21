@@ -30,13 +30,11 @@ export function LookCard({
   styles,
   events,
   rank,
-  why,
 }: {
   look: Look;
   styles: Style[];
   events: Event[];
   rank?: number; // position dans les tendances
-  why?: string; // « pourquoi ça marche » pour la silhouette choisie
 }) {
   const tags = [
     styles.find((x) => x.slug === look.style)?.name,
@@ -76,18 +74,6 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
-        {/* Pour une silhouette choisie, sa raison remplace la phrase générale. */}
-        {why ? (
-          <p className="rounded-2xl bg-blush/45 px-3 py-2 text-sm leading-snug">
-            <span className="font-bold text-rose">Pourquoi ça te va : </span>
-            {why}
-          </p>
-        ) : (
-          <p className="line-clamp-2 text-sm leading-snug text-ink-muted">
-            <span className="font-bold text-rose">Pourquoi ça marche : </span>
-            {look.why}
-          </p>
-        )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
           <span>
             {look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}

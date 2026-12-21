@@ -237,11 +237,6 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
             </p>
           )}
 
-          <div className="mt-5 rounded-[1.5rem] border border-rose/15 bg-white/70 px-5 py-4">
-            <p className="text-sm font-bold text-rose">Pourquoi ça marche</p>
-            <p className="mt-1 leading-relaxed text-ink">{look.why}</p>
-          </div>
-
           <ul className="mt-5 flex flex-wrap gap-2">
             {lookStyles.map((s) => (
               <li key={s.slug}>
