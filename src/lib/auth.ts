@@ -50,6 +50,18 @@ export const auth = betterAuth({
       }
     },
   },
+  user: {
+    deleteUser: {
+      enabled: true,
+      // La base efface d'elle-même tout ce qui est rattaché au compte (« on delete cascade »),
+      // sauf les « j'aime » des autres sur ses looks, qui ne pointeraient plus vers rien.
+      beforeDelete: async (user) => {
+        for (const table of ["look_like", "saved_look"]) {
+          await pool.query(`delete from ${table} where look_id in (select id from user_look where user_id = $1)`, [user.id]);
+        }
+      },
+    },
+  },
   plugins: [nextCookies()],
 });
 
