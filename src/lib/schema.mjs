@@ -117,6 +117,16 @@ const SQL = `
   -- (les boutiques Shopify renomment parfois leurs photos).
   alter table image_check add column if not exists replacement text;
 
+  -- « L'avis des copines » : deux looks à départager, et le nombre de voix.
+  create table if not exists look_vote (
+    id text primary key,
+    look_a text not null,
+    look_b text not null,
+    votes_a integer not null default 0,
+    votes_b integer not null default 0,
+    created_at timestamptz not null default now()
+  );
+
   -- Statistiques anonymes : des totaux par jour, sans rien sur les personnes
   -- (voir src/lib/stats.ts).
   create table if not exists site_stat (
