@@ -15,7 +15,7 @@ import {
   type LookFilter,
 } from "@/lib/filters";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
-import { getSilhouette, matchSilhouette, silhouettes } from "@/lib/silhouettes";
+import { getSilhouette, silhouettes } from "@/lib/silhouettes";
 
 export const metadata: Metadata = {
   title: "Les looks · Le vestiaire",
@@ -79,7 +79,6 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
   const baseHref = looksHref(active);
   const moreHref = `${baseHref}${baseHref.includes("?") ? "&" : "?"}voir=${shown + PAGE}`;
   const hasFilter = Object.values(filters).some(Boolean);
-  const silhouetteOf = getSilhouette(active.silhouette);
 
   // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
   const countFor = (key: keyof LookFilter, slugs: string[]) =>
@@ -149,7 +148,6 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
               look={look}
               styles={styles}
               events={events}
-              why={silhouetteOf ? matchSilhouette(look, silhouetteOf.slug).why : undefined}
             />
           ))}
         </div>
