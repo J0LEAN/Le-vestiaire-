@@ -1,4 +1,5 @@
 import { photoColors } from "@/data/photo-colors";
+import { outfitArticles } from "@/lib/outfit";
 import { suitsSilhouette } from "@/lib/silhouettes";
 import type { ColorFamily, Look, Material } from "@/lib/types";
 
@@ -33,7 +34,7 @@ export const materialFilters: { slug: Material; name: string }[] = [
   { slug: "synthetique", name: "Polyester & synthétique" },
 ];
 
-// Budget = prix total du look (toutes les pièces).
+// Budget = prix total de la tenue complète (pièces de la photo et pièces proposées).
 export const budgetFilters: { slug: string; name: string; min: number; max: number }[] = [
   { slug: "moins-100", name: "Moins de 100 €", min: 0, max: 100 },
   { slug: "100-150", name: "100 à 150 €", min: 100, max: 150 },
@@ -42,7 +43,7 @@ export const budgetFilters: { slug: string; name: string; min: number; max: numb
 ];
 
 export function lookTotal(look: Look): number {
-  return Math.round(look.articles.reduce((sum, a) => sum + (a.price ?? 0), 0) * 100) / 100;
+  return Math.round(outfitArticles(look).reduce((sum, a) => sum + (a.price ?? 0), 0) * 100) / 100;
 }
 
 export function colorName(slug?: string) {
