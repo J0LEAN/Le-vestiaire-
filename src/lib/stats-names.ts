@@ -11,7 +11,7 @@ export type StatName = (typeof statNames)[number];
 export const visitKinds = ["nouvelle", "revenue-7j", "revenue-plus-tard"];
 export const sections = [
   "accueil", "looks", "look", "budget", "assortir", "tendances", "trouve-ton-style", "silhouette",
-  "communaute", "creer", "mes-tenues", "compte", "connexion", "inscription",
+  "communaute", "creer", "garde-robe", "mes-tenues", "compte", "connexion", "inscription",
 ];
 
 // "/looks/top-noir" → "look". Aucune adresse précise n'est gardée.

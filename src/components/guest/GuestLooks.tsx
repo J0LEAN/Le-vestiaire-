@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { guestCardsAction } from "@/app/actions/guest";
 import { useGuestPicks } from "@/lib/guest";
 
@@ -20,7 +20,10 @@ export function GuestLooks() {
     guestCardsAction(wanted)
       .then((found) => {
         // Un look introuvable est noté vide, pour ne pas le redemander sans fin.
-        if (current) setCards((before) => ({ ...before, ...Object.fromEntries(wanted.map((id) => [id, null])), ...found }));
+        // En transition : la page reste affichée pendant que les cartes arrivent.
+        startTransition(() => {
+          if (current) setCards((before) => ({ ...before, ...Object.fromEntries(wanted.map((id) => [id, null])), ...found }));
+        });
       })
       .catch(() => current && setFailed(true));
     return () => {
@@ -65,7 +68,7 @@ export function GuestLooks() {
       {failed && <p className="mt-6">Tes tenues n&apos;ont pas pu être chargées. Recharge la page pour réessayer.</p>}
       {missing && !failed && <p className="mt-6 text-ink/50">Chargement…</p>}
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {saved.map((id) => (cards[id] ? <div key={id}>{cards[id]}</div> : null))}
+        {saved.map((id) => (cards[id] ? <div key={id} className="min-w-0">{cards[id]}</div> : null))}
       </div>
     </>
   );

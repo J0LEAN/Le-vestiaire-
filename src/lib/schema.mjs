@@ -76,6 +76,18 @@ const SQL = `
     updated_at timestamptz not null default now()
   );
 
+  -- « Ma garde-robe » : les vêtements qu'un membre possède déjà.
+  -- photo : petite image réduite (data:image/…), ou rien.
+  create table if not exists wardrobe_item (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    kind text not null,
+    color text not null,
+    photo text,
+    created_at timestamptz not null default now()
+  );
+  create index if not exists wardrobe_item_user_id on wardrobe_item (user_id);
+
   -- Vérification des articles chez les boutiques (chaque nuit, /api/verifier-articles).
   -- state : ok, out_of_stock (épuisé), gone (supprimé). streak = nombre de
   -- vérifications d'affilée avec ce même résultat (on attend 2 avant d'agir).

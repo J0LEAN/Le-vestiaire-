@@ -72,6 +72,11 @@ export default async function Home() {
             <MyStyleCard />
           </Suspense>
           <ToolCard
+            href="/garde-robe"
+            title="Des tenues avec mes vêtements"
+            text="Ajoute ce que tu as déjà : on te propose quoi mettre, sans rien acheter."
+          />
+          <ToolCard
             href="/assortir"
             title="Quoi porter avec une pièce que j'ai déjà"
             text="Choisis-la ou prends-la en photo : on te montre ce qui va avec."

@@ -1,15 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Garment } from "@/components/Garment";
 import { colorFilters } from "@/lib/filters";
 import { pieceKinds, type PieceKind } from "@/lib/match";
+import { savePiece, type NewPiece } from "@/components/wardrobe/save-piece";
 import type { PhotoGuess } from "@/lib/piece-photo";
 import type { Article, ColorFamily, Shape } from "@/lib/types";
 
 const colorLabel = (c: ColorFamily) => colorFilters.find((f) => f.slug === c)!.name.toLowerCase();
-const label = (g: PhotoGuess) =>
+const label = (g: Pick<PhotoGuess, "kind" | "color">) =>
   `${pieceKinds.find((k) => k.slug === g.kind)?.name.toLowerCase() ?? "pièce"}, couleur ${colorLabel(g.color)}`;
 
 type Phase =
@@ -30,13 +32,26 @@ function drawing(shape: string, color: string): Article {
 }
 
 // Choix de la pièce qu'on a déjà : son type et sa couleur, à la main ou par photo.
-export function PiecePicker({ initialKind, initialColor }: { initialKind: PieceKind | null; initialColor: ColorFamily | null }) {
+// Avec onAdd (page « Ma garde-robe »), la pièce est ajoutée au lieu de mener aux résultats.
+export function PiecePicker({
+  initialKind,
+  initialColor,
+  signedIn,
+  onAdd,
+}: {
+  initialKind: PieceKind | null;
+  initialColor: ColorFamily | null;
+  signedIn: boolean;
+  onAdd?: (piece: NewPiece) => Promise<boolean>;
+}) {
   const router = useRouter();
   const [kind, setKind] = useState<PieceKind | null>(initialKind);
   const [color, setColor] = useState<ColorFamily | null>(initialColor);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [preview, setPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState<{ ok: boolean; piece: string }>();
   const busy = phase.kind === "download" || phase.kind === "analyse";
 
   async function onFile(file: File | undefined) {
@@ -71,6 +86,28 @@ export function PiecePicker({ initialKind, initialColor }: { initialKind: PieceK
     router.push(`/assortir?piece=${kind}&couleur=${color}#resultats`);
   }
 
+  async function keep() {
+    if (!kind || !color) return;
+    // La photo ne va qu'avec la pièce repérée dessus, même si la couleur a été corrigée.
+    const guesses = phase.kind === "done" ? phase.guesses : [];
+    const photo = (guesses.find((g) => g.kind === kind) ?? (guesses.length === 1 ? guesses[0] : undefined))?.photo ?? null;
+    setSaving(true);
+    setNotice(undefined);
+    const piece = { kind, color, photo };
+    const ok = await (onAdd ? onAdd(piece) : savePiece(piece, signedIn).then(Boolean)).catch(() => false);
+    setSaving(false);
+    setNotice({ ok, piece: label(piece) });
+    if (ok && onAdd) {
+      // Prêt pour la pièce suivante. S'il y en a d'autres sur la photo, on les garde sous la main.
+      setKind(null);
+      setColor(null);
+      if (guesses.length <= 1) {
+        setPhase({ kind: "idle" });
+        setPreview(null);
+      }
+    }
+  }
+
   return (
     <div className="glass rounded-[2rem] p-5 sm:p-7">
       {/* ——— Par photo ——— */}
@@ -86,7 +123,9 @@ export function PiecePicker({ initialKind, initialColor }: { initialKind: PieceK
         <div className="min-w-0 flex-1">
           <p className="font-bold">Le plus simple : prends ta pièce en photo</p>
           <p className="mt-1 text-sm text-ink-muted">
-            Portée ou posée à plat. On devine le type et la couleur. La photo reste sur ton appareil, elle n&apos;est envoyée nulle part.
+            Portée ou posée à plat. On devine le type et la couleur. {signedIn
+              ? "La photo n'est envoyée que si tu gardes la pièce dans ta garde-robe : seule une petite image va dans ton compte."
+              : "La photo reste sur ton appareil, elle n'est envoyée nulle part."}
           </p>
           {phase.kind === "download" && (
             <div className="mt-3">
@@ -192,20 +231,48 @@ export function PiecePicker({ initialKind, initialColor }: { initialKind: PieceK
       </fieldset>
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
+        {!onAdd && (
+          <button
+            type="button"
+            onClick={submit}
+            disabled={!kind || !color || busy}
+            className="lv-btn rounded-full bg-rose px-7 py-3.5 font-bold text-cream disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            Voir ce qui va avec
+          </button>
+        )}
         <button
           type="button"
-          onClick={submit}
-          disabled={!kind || !color || busy}
-          className="lv-btn rounded-full bg-rose px-7 py-3.5 font-bold text-cream disabled:cursor-not-allowed disabled:opacity-45"
+          onClick={keep}
+          disabled={!kind || !color || busy || saving}
+          className={`lv-btn rounded-full px-6 py-3.5 font-bold disabled:cursor-not-allowed disabled:opacity-45 ${
+            onAdd ? "bg-rose text-cream" : "border border-ink/10 bg-white"
+          }`}
         >
-          Voir ce qui va avec
+          {saving ? "Un instant…" : "＋ Ajouter à ma garde-robe"}
         </button>
         {(!kind || !color) && (
           <p className="text-sm text-ink-muted">
-            {!kind && !color ? "Choisis le type et la couleur de ta pièce." : !kind ? "Choisis le type de ta pièce." : "Choisis sa couleur."}
+            {!kind && !color && notice?.ok ? "Tu peux en ajouter une autre." : !kind && !color ? "Choisis le type et la couleur de ta pièce." : !kind ? "Choisis le type de ta pièce." : "Choisis sa couleur."}
           </p>
         )}
       </div>
+      {notice && (
+        <p role="status" className={`mt-4 text-sm font-bold ${notice.ok ? "text-ink" : "text-rose"}`}>
+          {notice.ok ? (
+            <>
+              <span className="inline-block first-letter:uppercase">{notice.piece}</span> : c&apos;est dans ta garde-robe.{" "}
+              {!onAdd && (
+                <Link href="/garde-robe" className="text-rose underline underline-offset-4">
+                  La voir
+                </Link>
+              )}
+            </>
+          ) : (
+            "Cette pièce n'a pas pu être gardée : ta garde-robe est peut-être pleine (100 pièces). Réessaie."
+          )}
+        </p>
+      )}
     </div>
   );
 }

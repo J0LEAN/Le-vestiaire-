@@ -5,6 +5,7 @@ import { LookCard } from "@/components/LookCard";
 import { PiecePicker } from "@/components/match/PiecePicker";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT } from "@/data/products";
+import { getCurrentUser } from "@/lib/auth";
 import { colorFilters, colorName } from "@/lib/filters";
 import { getEvents, getLiveCatalogue, getLooks, getStyles } from "@/lib/looks";
 import { colorTips, findMatches, goesWith, groupNames, pieceKinds, type LookMatch, type PieceKind } from "@/lib/match";
@@ -62,7 +63,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/assortir">[
   return (
     <>
       <div className="mt-8">
-        <PiecePicker initialKind={kind} initialColor={color} />
+        <PiecePicker initialKind={kind} initialColor={color} signedIn={(await getCurrentUser()) !== null} />
       </div>
       {kind && color && <Matches kind={kind} color={color} />}
     </>
@@ -160,7 +161,7 @@ async function Matches({ kind, color }: { kind: PieceKind; color: ColorFamily })
             </p>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {looks.map((m) => (
-                <div key={m.look.id} className="flex flex-col gap-2">
+                <div key={m.look.id} className="flex min-w-0 flex-col gap-2">
                   <LookCard look={m.look} styles={styles} events={events} />
                   <p className="px-3 text-sm text-ink-muted">
                     <span className="mr-1.5 rounded-full bg-blush px-2 py-0.5 text-xs font-bold text-ink">{levelLabel[m.level]}</span>

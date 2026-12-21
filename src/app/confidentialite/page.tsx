@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
 
       <Section title="Sans compte">
         <p>
-          Tes « j&apos;aime » et tes tenues enregistrées restent dans ton navigateur. Si tu crées un compte ou si tu te
+          Tes « j&apos;aime », tes tenues enregistrées et ta garde-robe (photos comprises) restent dans ton navigateur. Si tu crées un compte ou si tu te
           connectes, ils sont ajoutés à ton compte.
         </p>
       </Section>
@@ -22,7 +22,7 @@ export default function ConfidentialitePage() {
       <Section title="Avec un compte">
         <p>
           Le site garde ton prénom ou pseudo, ton e-mail, ton mot de passe sous forme chiffrée, tes « j&apos;aime »,
-          tes tenues, ton style si tu l&apos;enregistres, et ce que tu ajoutes à ton profil ou publies. Un cookie sert à
+          tes tenues, ta garde-robe avec une petite image des vêtements pris en photo, ton style si tu l&apos;enregistres, et ce que tu ajoutes à ton profil ou publies. Un cookie sert à
           garder ta connexion ouverte, rien d&apos;autre.
         </p>
       </Section>
