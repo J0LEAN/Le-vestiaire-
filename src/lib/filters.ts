@@ -71,9 +71,10 @@ export const sortOptions = [
   { slug: "prix-decroissant", name: "Prix décroissant" },
 ];
 
-export function sortLooks(looks: Look[], sort?: string): Look[] {
+// likes : nombre de « j'aime » reçus par look (pour « Les plus aimés »).
+export function sortLooks(looks: Look[], sort?: string, likes: Record<string, number> = {}): Look[] {
   const list = [...looks];
-  if (sort === "populaires") return list.sort((a, b) => b.buzz - a.buzz);
+  if (sort === "populaires") return list.sort((a, b) => (likes[b.id] ?? 0) - (likes[a.id] ?? 0));
   if (sort === "prix-croissant") return list.sort((a, b) => lookTotal(a) - lookTotal(b));
   if (sort === "prix-decroissant") return list.sort((a, b) => lookTotal(b) - lookTotal(a));
   return list; // déjà du plus récent au plus ancien

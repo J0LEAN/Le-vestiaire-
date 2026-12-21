@@ -3,7 +3,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { toggleLikeAction, toggleSaveAction } from "@/app/actions/looks";
+import { showGuestNotice } from "@/components/guest/GuestNotice";
 import { BookmarkIcon, HeartIcon } from "@/components/icons";
+import { toggleGuestPick, useGuestPicks } from "@/lib/guest";
+import { trackOncePerDay } from "@/lib/track";
 
 // Le site garde les pages déjà visitées en mémoire. Pour qu'un "j'aime" ou
 // une tenue enregistrée apparaisse partout tout de suite, on retient ici
@@ -31,8 +34,8 @@ function useOverride(key: string): Override | undefined {
   return overrides.get(key);
 }
 
-// Sans compte, un clic envoie vers la page de connexion,
-// puis on revient sur la page d'origine.
+// Sans compte, les choix sont gardés dans le navigateur (src/lib/guest.ts).
+// Cette page de connexion ne sert que si la session a expiré entre-temps.
 function useGoToSignIn() {
   const router = useRouter();
   const pathname = usePathname();
@@ -75,13 +78,20 @@ export function LikeButton({
   const [pops, setPops] = useState(0); // relance l'animation à chaque "j'aime"
   const key = `${userId}:${lookId}`;
   const override = useOverride(key);
-  const liked = override?.liked ?? initialLiked;
-  const count = override?.count ?? initialCount;
+  const guestLiked = useGuestPicks().liked.includes(lookId);
+  const liked = userId ? (override?.liked ?? initialLiked) : guestLiked;
+  const count = userId ? (override?.count ?? initialCount) : initialCount + (guestLiked ? 1 : 0);
   const [pending, startTransition] = useTransition();
   const goToSignIn = useGoToSignIn();
 
   function onClick() {
-    if (!userId) return goToSignIn();
+    if (!userId) {
+      if (toggleGuestPick("liked", lookId)) {
+        setPops((n) => n + 1);
+        showGuestNotice();
+      }
+      return;
+    }
     const before = { liked, count };
     // On affiche le changement tout de suite, puis on le confirme.
     setOverride(key, { liked: !liked, count: count + (liked ? -1 : 1) });
@@ -137,12 +147,18 @@ export function SaveButton({
   variant?: ButtonVariant;
 }) {
   const key = `${userId}:${lookId}`;
-  const saved = useOverride(key)?.saved ?? initialSaved;
+  const override = useOverride(key);
+  const guestSaved = useGuestPicks().saved.includes(lookId);
+  const saved = userId ? (override?.saved ?? initialSaved) : guestSaved;
   const [pending, startTransition] = useTransition();
   const goToSignIn = useGoToSignIn();
 
   function onClick() {
-    if (!userId) return goToSignIn();
+    if (!saved) trackOncePerDay("enregistrement");
+    if (!userId) {
+      if (toggleGuestPick("saved", lookId)) showGuestNotice();
+      return;
+    }
     const before = saved;
     setOverride(key, { saved: !saved });
     startTransition(async () => {

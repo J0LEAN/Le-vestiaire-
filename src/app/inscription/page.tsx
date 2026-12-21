@@ -8,7 +8,7 @@ export default function InscriptionPage() {
     <AuthPage
       mode="inscription"
       title="Créer un compte"
-      intro="C'est gratuit : aime tes looks préférés et garde tes tenues de côté."
+      intro="C'est gratuit : tu retrouves tes looks aimés et tes tenues sur tous tes appareils."
     />
   );
 }
