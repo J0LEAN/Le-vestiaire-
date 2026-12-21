@@ -25,6 +25,7 @@ export function SiteFooter() {
             <li><Link href="/assortir" className="hover:text-halo-rose">Assortir une pièce</Link></li>
             <li><Link href="/tendances" className="hover:text-halo-rose">Tendances</Link></li>
             <li><Link href="/mes-tenues" className="hover:text-halo-rose">Mes tenues</Link></li>
+            <li><Link href="/vote/nouveau" className="hover:text-halo-rose">L&apos;avis des copines</Link></li>
             <li><Link href="/communaute" className="hover:text-halo-rose">Communauté</Link></li>
             <li><Link href="/creer" className="hover:text-halo-rose">Créer un look</Link></li>
           </ul>

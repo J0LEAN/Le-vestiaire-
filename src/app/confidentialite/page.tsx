@@ -42,6 +42,13 @@ export default function ConfidentialitePage() {
         </div>
       </Section>
 
+      <Section title="L'avis des copines">
+        <p>
+          Un vote contient les deux looks choisis et le nombre de voix, rien sur les personnes qui votent. Il est effacé
+          au bout de 30 jours. Ton navigateur retient que tu as déjà voté.
+        </p>
+      </Section>
+
       <Section title="Boutiques">
         <p>
           Les photos des articles viennent des sites des boutiques. Quand tu ouvres un article, tu passes sur le site de

@@ -9,6 +9,7 @@ import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { LookPhotoView } from "@/components/LookPhotoView";
 import { sortForDisplay } from "@/components/LookPhotos";
+import { ShareButton } from "@/components/ShareButton";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT, products } from "@/data/products";
 import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
@@ -33,7 +34,12 @@ export async function generateMetadata({ params }: PageProps<"/looks/[slug]">): 
   const { slug } = await params;
   const look = await getLookBySlug(slug);
   if (!look) return { title: "Look introuvable · Le vestiaire" };
-  return { title: `${look.title} · Le vestiaire`, description: look.description };
+  const title = `${look.title} · Le vestiaire`;
+  return {
+    title,
+    description: look.description,
+    openGraph: { title, description: look.description, images: [{ url: `/api/apercu/look/${look.slug}`, width: 1200, height: 630 }] },
+  };
 }
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -262,6 +268,23 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
           <div className="mt-6">
             <LookActions look={look} variant="large" />
+            <div className="mt-3 flex flex-wrap gap-3">
+              <ShareButton
+                path={`/looks/${look.slug}`}
+                text={look.title}
+                label="Partager"
+                className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 font-bold hover:border-ink/30"
+              />
+              {look.photo && !look.withdrawn && (
+                <Link
+                  href={`/vote/nouveau?avec=${look.slug}`}
+                  rel="nofollow"
+                  className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 font-bold hover:border-ink/30"
+                >
+                  L&apos;avis des copines
+                </Link>
+              )}
+            </div>
           </div>
 
           {suits.length > 0 && (
