@@ -1,6 +1,7 @@
 import { CoverPhoto } from "@/components/CoverPhoto";
 import { LookPhotos } from "@/components/LookPhotos";
 import { viaOurServer } from "@/lib/image-proxy";
+import { outfitArticles } from "@/lib/outfit";
 import { productImage } from "@/lib/shops";
 import type { Look } from "@/lib/types";
 
@@ -38,7 +39,7 @@ export function LookCover({
         className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
       />
       <span className="absolute bottom-2.5 left-2.5 rounded-full bg-ink/70 px-3 py-1 text-xs font-bold text-white backdrop-blur">
-        {look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}
+        {outfitArticles(look).length} pièces
       </span>
     </div>
   );

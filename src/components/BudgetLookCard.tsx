@@ -14,6 +14,8 @@ const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR"
 export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number }) {
   const { look, total, original, replaced, removed } = item;
   const articles = sortForDisplay(look.articles);
+  // La photo portée reste vraie tant que ses propres pièces n'ont pas été changées.
+  const photoKept = original.articles.every((a) => a.proposed || look.articles.includes(a));
   const isAdapted = replaced.size > 0 || removed.length > 0;
   const savedFrom = original.articles.reduce((sum, a) => sum + (a.price ?? 0), 0);
   const shopCount = new Set(articles.map((a) => a.shop)).size;
@@ -27,8 +29,7 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
         style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
         aria-label={`Voir le look d'origine : ${original.title}`}
       >
-        {/* La photo portée ne vaut que si aucune pièce n'a été changée. */}
-        {isAdapted ? <LookPhotos articles={articles} /> : <LookCover look={original} />}
+        {!photoKept ? <LookPhotos articles={articles} /> : <LookCover look={original} />}
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 px-2.5 pb-2 pt-3.5">
@@ -61,6 +62,7 @@ export function BudgetLookCard({ item, max }: { item: BudgetLook; max: number })
                   <span className="block truncate text-sm font-bold leading-snug">{article.name}</span>
                   <span className="block text-xs text-ink-muted">
                     {shops[article.shop].name}
+                    {article.proposed && " · pour compléter"}
                     {replaced.has(article.id) && <span className="font-bold text-rose"> · moins chère</span>}
                   </span>
                 </span>

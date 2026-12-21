@@ -8,7 +8,7 @@ export default function ConnexionPage() {
     <AuthPage
       mode="connexion"
       title="Bon retour"
-      intro="Connecte-toi pour aimer des looks et retrouver tes tenues enregistrées."
+      intro="Connecte-toi pour retrouver tes tenues enregistrées."
     />
   );
 }

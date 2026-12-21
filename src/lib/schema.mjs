@@ -105,6 +105,16 @@ const SQL = `
   -- (les boutiques Shopify renomment parfois leurs photos).
   alter table image_check add column if not exists replacement text;
 
+  -- Statistiques anonymes : des totaux par jour, sans rien sur les personnes
+  -- (voir src/lib/stats.ts).
+  create table if not exists site_stat (
+    day date not null,
+    name text not null,
+    detail text not null default '',
+    n integer not null default 0,
+    primary key (day, name, detail)
+  );
+
   create table if not exists product_check_run (
     id serial primary key,
     started_at timestamptz not null default now(),
