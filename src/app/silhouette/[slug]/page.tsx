@@ -136,7 +136,7 @@ async function SuitingLooks({
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shownMatches.slice(0, shown).map((m) => (
-          <LookCard key={m.look.id} look={m.look} styles={styles} events={events} why={m.why} />
+          <LookCard key={m.look.id} look={m.look} styles={styles} events={events} />
         ))}
       </div>
       {shownMatches.length > shown && (
