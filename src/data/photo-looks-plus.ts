@@ -1206,7 +1206,7 @@ export const plusPhotoLooks: Omit<Look, "why">[] = [
     shot("https://cdn.shopify.com/s/files/1/0921/3460/5146/files/280564_749I07_portrait_HD_3.jpg", "Pimkie"),
     [["pk-blouson-forme-chemise-en-fausse-fourrure-motif-guepard-280564749i07", 0.602, 0.346]]),
   photoLook(900, "debardeur-bretelles-fines-bleu", "Débardeur bretelles fines bleu", "Débardeur bretelles fines bleu de la boutique Pimkie, porté par le mannequin sur la photo.", "casual", ["quotidien", "week-end"], 70, "2026-12-21",
-    shot("https://cdn.shopify.com/s/files/1/0921/3460/5146/files/410338_D57A07_portrait_HD_2.jpg", "Pimkie"),
+    shot("https://cdn.shopify.com/s/files/1/0921/3460/5146/files/410338_D57A07_portrait_HD_2_928363fb-2d74-46c2-92b9-fd60ba349387.jpg", "Pimkie"),
     [["pk-debardeur-bretelles-fines-410338d57a07", 0.506, 0.334]]),
   photoLook(901, "sweat-zippe-avec-capuche-blanc", "Sweat zippé avec capuche blanc", "Sweat zippé avec capuche blanc de la boutique Pimkie, porté par le mannequin sur la photo.", "streetwear", ["quotidien", "week-end"], 75, "2026-12-21",
     shot("https://cdn.shopify.com/s/files/1/0921/3460/5146/files/410381_946A09_portrait_HD_2.jpg", "Pimkie"),
