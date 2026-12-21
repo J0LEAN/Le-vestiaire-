@@ -89,7 +89,10 @@ export function LookCard({
           </p>
         )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
-          <span>{look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}</span>
+          <span>
+            {look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}
+            {look.completions && <span className="font-medium text-ink-muted"> + {look.completions.length} pour compléter</span>}
+          </span>
           <span className="rounded-full bg-ink px-3 py-1 text-cream">≈ {euro.format(total)}</span>
         </p>
       </div>

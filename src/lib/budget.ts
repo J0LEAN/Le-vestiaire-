@@ -1,4 +1,5 @@
 import { lookTotal } from "@/lib/filters";
+import { outfitArticles } from "@/lib/outfit";
 import type { Article, ColorFamily, Look } from "@/lib/types";
 
 // « Un look complet pour mon budget » : on cherche, pour une occasion et un
@@ -89,7 +90,7 @@ function adapt(look: Look, pool: Article[], max: number): BudgetLook | undefined
     const pick = fitting[0] ?? [...group].sort((a, b) => (a.price ?? 0) - (b.price ?? 0))[0];
 
     const id = `${look.id}-b${replaced.size + 1}`;
-    articles[i] = { ...pick, id };
+    articles[i] = { ...pick, id, proposed: current.proposed };
     replaced.add(id);
   }
 
@@ -111,9 +112,11 @@ function adapt(look: Look, pool: Article[], max: number): BudgetLook | undefined
 }
 
 export function findBudgetLooks(
-  looks: Look[],
+  allLooks: Look[],
   search: BudgetSearch,
 ): { ready: BudgetLook[]; adapted: BudgetLook[] } {
+  // On cherche avec la tenue entière : pièces de la photo et pièces proposées.
+  const looks = allLooks.map((look): Look => ({ ...look, articles: outfitArticles(look), completions: undefined }));
   const candidates = looks.filter((look) => matches(look, search));
 
   // Prêts : le total rentre déjà. Les plus proches du budget en premier

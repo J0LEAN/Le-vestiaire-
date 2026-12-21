@@ -1,4 +1,5 @@
 import { budgetFilters, lookTotal } from "@/lib/filters";
+import { outfitArticles } from "@/lib/outfit";
 import type { ColorFamily, Look, Pattern, Shape } from "@/lib/types";
 
 // Questionnaire « Trouve ton style » : des questions simples, puis un style
@@ -351,7 +352,7 @@ function lookScore(look: Look, answers: QuizAnswers, prefs: ReturnType<typeof pr
     if (articles.some((a) => pattern(a.pattern) !== "uni" && !prefs.patterns.has(pattern(a.pattern)))) score -= 2;
   }
   if (prefs.shoes.size > 0) {
-    const shoes = articles.filter((a) => SHOES.includes(a.shape));
+    const shoes = outfitArticles(look).filter((a) => SHOES.includes(a.shape));
     if (shoes.some((a) => prefs.shoes.has(a.shape))) score += 1.5;
     else if (shoes.length > 0) score -= 1;
   }

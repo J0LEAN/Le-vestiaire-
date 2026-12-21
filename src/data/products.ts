@@ -3,6 +3,7 @@
 // Chaque fiche a été ouverte : lien, photo et composition viennent de la page produit.
 // Les prix sont ceux affichés ce jour-là et peuvent changer (soldes, ruptures).
 // Pour ajouter un article : copier une ligne, puis remplir chaque champ depuis la fiche produit.
+import { accessoryProducts } from "@/data/accessoires";
 import { boutiquePhotoProducts } from "@/data/photo-products-boutiques";
 import { photoProducts } from "@/data/photo-products";
 import { streetwearPhotoProducts } from "@/data/photo-products-streetwear";
@@ -273,5 +274,6 @@ const listedProducts: Record<string, Product> = {
 };
 
 // Articles des looks en une seule photo : Balzac Paris (src/data/photo-products.ts), Motel Rocks et Pimkie
-// (photo-products-boutiques.ts), Sixth June (photo-products-streetwear.ts).
-export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts, ...streetwearPhotoProducts, ...plusPhotoProducts };
+// (photo-products-boutiques.ts), Sixth June (photo-products-streetwear.ts). Chaussures et sacs qui complètent
+// les tenues : accessoires.ts.
+export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts, ...streetwearPhotoProducts, ...plusPhotoProducts, ...accessoryProducts };

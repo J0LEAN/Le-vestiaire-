@@ -1,8 +1,10 @@
 import { cache } from "react";
+import { ACCESSORIES_CHECKED_AT, accessoryProducts } from "@/data/accessoires";
 import { events, styles } from "@/data/categories";
 import { looks } from "@/data/looks";
-import { liveCatalogue, liveLook } from "@/lib/catalogue-live";
+import { liveCatalogue, liveLook, type ProductChecks } from "@/lib/catalogue-live";
 import { getBrokenImages, getProductChecks } from "@/lib/catalogue-status";
+import { completeLook, completionPools, type Pools } from "@/lib/completer";
 import { matchesFilter, type LookFilter } from "@/lib/filters";
 import type { Event, Look, Product, Style } from "@/lib/types";
 
@@ -17,11 +19,32 @@ const getLive = cache(async (): Promise<{ catalogue: Record<string, Product>; lo
   const [checks, broken] = await Promise.all([getProductChecks(), getBrokenImages()]);
   const brokenImages = new Map(broken);
   const catalogue = withoutBrokenImages(liveCatalogue(checks), brokenImages);
+  const complete = completer(catalogue, checks);
   return {
     catalogue,
-    looks: looks.map((look) => withoutBrokenPhotos(liveLook(look, checks, catalogue), brokenImages)),
+    looks: looks.map((look) => complete(withoutBrokenPhotos(liveLook(look, checks, catalogue), brokenImages))),
   };
 });
+
+// Compléter les 900 looks prend environ 0,2 s : on garde le résultat en mémoire
+// tant que le catalogue (pièces en vente, prix, photos) ne change pas.
+let completed: { catalogue: string; byLook: Map<string, Look["completions"]> } | undefined;
+
+function completer(catalogue: Record<string, Product>, checks: ProductChecks): (look: Look) => Look {
+  const signature = Object.values(catalogue).map((p) => `${p.id}:${p.price}:${p.imageUrl}`).join("|");
+  if (completed?.catalogue !== signature) completed = { catalogue: signature, byLook: new Map() };
+  const { byLook } = completed;
+  let pools: Pools | undefined;
+  return (look) => {
+    if (!byLook.has(look.id)) byLook.set(look.id, completeLook(look, (pools ??= completionPools(catalogue))).completions);
+    const completions = byLook.get(look.id);
+    if (!completions) return look;
+    // « prix vu le… » : la dernière vérification réussie, sinon le relevé des accessoires.
+    const seen = (id = "") =>
+      (checks[id]?.state === "ok" ? checks[id].seenAt : null) ?? (id in accessoryProducts ? ACCESSORIES_CHECKED_AT : undefined);
+    return { ...look, completions: completions.map((a) => ({ ...a, checkedAt: seen(a.productId) })) };
+  };
+}
 
 // Photos mortes (url → nouvelle adresse retrouvée, ou null).
 type BrokenImages = Map<string, string | null>;
@@ -60,8 +83,8 @@ export async function getLooks(filter?: LookFilter, options?: { withWithdrawn?: 
     .filter((look) => options?.withWithdrawn || !look.withdrawn)
     .filter((look) => !filter || matchesFilter(look, filter))
     .sort(
-      // Les looks en une seule photo d'abord, puis les plus récents.
-      (a, b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)) || b.createdAt.localeCompare(a.createdAt),
+      // Les looks avec plusieurs pièces de la photo en vente d'abord, puis les plus récents.
+      (a, b) => Number(b.articles.length > 1) - Number(a.articles.length > 1) || b.createdAt.localeCompare(a.createdAt),
     );
 }
 
