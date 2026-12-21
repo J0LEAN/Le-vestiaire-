@@ -6,6 +6,7 @@
 import { boutiquePhotoProducts } from "@/data/photo-products-boutiques";
 import { photoProducts } from "@/data/photo-products";
 import { streetwearPhotoProducts } from "@/data/photo-products-streetwear";
+import { plusPhotoProducts } from "@/data/photo-products-plus";
 import type { Product } from "@/lib/types";
 
 export const CATALOGUE_CHECKED_AT = "2026-12-15";
@@ -273,4 +274,4 @@ const listedProducts: Record<string, Product> = {
 
 // Articles des looks en une seule photo : Balzac Paris (src/data/photo-products.ts), Motel Rocks et Pimkie
 // (photo-products-boutiques.ts), Sixth June (photo-products-streetwear.ts).
-export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts, ...streetwearPhotoProducts };
+export const products: Record<string, Product> = { ...listedProducts, ...photoProducts, ...boutiquePhotoProducts, ...streetwearPhotoProducts, ...plusPhotoProducts };

@@ -130,7 +130,7 @@ export default async function Home() {
       <section id="styles" className="mx-3 scroll-mt-28 rounded-[2.5rem] bg-sand py-16 sm:mx-5">
         <div className="mx-auto max-w-6xl px-5">
           <SectionTitle kicker="Choisis ton portant" title="Par style" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {styles.map((style, i) => {
               const ofStyle = looks.filter((look) => look.style === style.slug);
               const withPhoto = ofStyle.filter((look) => look.photo);

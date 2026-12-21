@@ -28,6 +28,8 @@ export const shops: Record<ShopId, { name: string; color: string; search: (q: st
   motelrocks: { name: "Motel Rocks", color: "#1a1a1a", search: (q) => `https://eu.motelrocks.com/search?q=${q}` },
   pimkie: { name: "Pimkie", color: "#e5007d", search: (q) => `https://www.pimkie.fr/search?q=${q}` },
   sixthjune: { name: "Sixth June", color: "#111111", search: (q) => `https://www.sixthjune.com/search?q=${q}` },
+  killstar: { name: "Killstar", color: "#141014", search: (q) => `https://eu.killstar.com/search?q=${q}` },
+  hellbunny: { name: "Hell Bunny", color: "#b3202a", search: (q) => `https://www.hellbunny.com/search?q=${q}` },
   amazon: { name: "Amazon", color: "#f08804", search: (q) => `https://www.amazon.fr/s?k=${q}` },
   kiabi: { name: "Kiabi", color: "#00a0df", search: (q) => `https://www.kiabi.com/search?q=${q}` },
   zara: { name: "Zara", color: "#111111", search: (q) => `https://www.zara.com/fr/fr/search?searchTerm=${q}` },

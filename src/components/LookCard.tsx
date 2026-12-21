@@ -11,6 +11,12 @@ export const styleBackdrops: Record<string, string> = {
   boheme: "#fcf3ef",
   streetwear: "#f6f2fa",
   minimaliste: "#faf6f7",
+  parisienne: "#f8f3f1",
+  romantique: "#fdf1f4",
+  glamour: "#f9f1f6",
+  rock: "#f4f1f4",
+  retro: "#fcf4ee",
+  y2k: "#f7f1fb",
 };
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -24,14 +30,12 @@ export function LookCard({
   styles,
   events,
   rank,
-  why,
   reason,
 }: {
   look: Look;
   styles: Style[];
   events: Event[];
   rank?: number; // position dans les tendances
-  why?: string; // « pourquoi ça marche » pour la silhouette choisie
   reason?: string; // pourquoi on le recommande (page « Pour toi »)
 }) {
   const tags = [
@@ -78,20 +82,8 @@ export function LookCard({
             <span>{reason}</span>
           </p>
         )}
-        {/* Pour une silhouette choisie, sa raison remplace la phrase générale. */}
-        {why ? (
-          <p className="rounded-2xl bg-blush/45 px-3 py-2 text-sm leading-snug">
-            <span className="font-bold text-rose">Pourquoi ça te va : </span>
-            {why}
-          </p>
-        ) : (
-          <p className="line-clamp-2 text-sm leading-snug text-ink-muted">
-            <span className="font-bold text-rose">Pourquoi ça marche : </span>
-            {look.why}
-          </p>
-        )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
-          <span>{look.articles.length} pièces</span>
+          <span>{look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}</span>
           <span className="rounded-full bg-ink px-3 py-1 text-cream">≈ {euro.format(total)}</span>
         </p>
       </div>

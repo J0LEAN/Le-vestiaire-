@@ -1,3 +1,4 @@
+import { whyPlus } from "@/data/why-plus";
 import { whyStreetwear } from "@/data/why-streetwear";
 
 // « Pourquoi ça marche » : une phrase par look, affichée sous la tenue,
@@ -6,6 +7,7 @@ import { whyStreetwear } from "@/data/why-streetwear";
 // Un look sans phrase ici en reçoit une automatique (src/lib/why.ts).
 export const whyItWorks: Record<string, string> = {
   ...whyStreetwear,
+  ...whyPlus,
   // ——— Looks en une photo (Balzac Paris) ———
   "201": "Un bleu doux en haut et un camel chaud en bas : le duo classique qui fait chic sans effort.",
   "203": "Une seule couleur et une seule matière de la tête aux pieds allongent la silhouette ; le brillant du satin évite que le noir fasse terne.",
