@@ -73,6 +73,21 @@ export async function toggleSave(userId: string, lookId: string) {
   return { saved: removed.rowCount === 0 };
 }
 
+// Ajoute d'un coup des "j'aime" et des tenues (gardés avant d'avoir un compte).
+// Les listes vont du plus récent au plus ancien : l'ordre est conservé.
+export async function addPicks(userId: string, picks: { liked: string[]; saved: string[] }) {
+  for (const [table, ids] of [["look_like", picks.liked], ["saved_look", picks.saved]] as const) {
+    if (ids.length === 0) continue;
+    await pool.query(
+      `insert into ${table} (user_id, look_id, created_at)
+       select $1, id, now() - n * interval '1 millisecond'
+         from unnest($2::text[]) with ordinality as t(id, n)
+       on conflict do nothing`,
+      [userId, ids],
+    );
+  }
+}
+
 // Les tenues enregistrées d'une personne, la plus récente d'abord.
 export async function getSavedLookIds(userId: string): Promise<string[]> {
   const { rows } = await pool.query<{ look_id: string }>(
