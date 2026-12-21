@@ -7,6 +7,9 @@ import { teamProfiles } from "@/data/equipe";
 import { getTeamPicks, getTeamProfile } from "@/lib/equipe";
 import { getEvents, getStyles } from "@/lib/looks";
 
+// Les boutons « j'aime » dépendent de la personne : la page attend la réponse complète.
+export const instant = false;
+
 export function generateStaticParams() {
   return teamProfiles.map((p) => ({ slug: p.slug }));
 }

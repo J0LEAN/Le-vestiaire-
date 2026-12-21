@@ -41,6 +41,10 @@ export function SiteFooter() {
         via ces liens (liens affiliés), sans surcoût pour toi.{" "}
         <Link href="/confidentialite" className="underline underline-offset-4 hover:text-halo-rose">
           Confidentialité
+        </Link>{" "}
+        ·{" "}
+        <Link href="/mentions-legales" className="underline underline-offset-4 hover:text-halo-rose">
+          Mentions légales
         </Link>
       </p>
     </footer>
