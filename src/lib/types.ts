@@ -81,6 +81,8 @@ export type ShopId =
   | "motelrocks"
   | "pimkie"
   | "sixthjune"
+  | "killstar"
+  | "hellbunny"
   | "amazon"
   | "kiabi"
   | "zara"

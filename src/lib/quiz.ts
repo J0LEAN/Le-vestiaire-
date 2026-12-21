@@ -5,7 +5,18 @@ import type { ColorFamily, Look, Pattern, Shape } from "@/lib/types";
 // et des looks choisis pour la personne. Tout est calculé ici, sans compte
 // ni base de données : les réponses voyagent dans l'adresse de la page.
 
-export type StyleSlug = "chic" | "casual" | "boheme" | "streetwear" | "minimaliste";
+export type StyleSlug =
+  | "chic"
+  | "casual"
+  | "boheme"
+  | "streetwear"
+  | "minimaliste"
+  | "parisienne"
+  | "romantique"
+  | "glamour"
+  | "rock"
+  | "retro"
+  | "y2k";
 
 export type QuizOption = {
   slug: string;
@@ -40,6 +51,12 @@ export const quizQuestions: QuizQuestion[] = [
       { slug: "blazer", label: "Soignée et élégante", hint: "blazer, joli haut, petits talons", points: { chic: 3 }, photoStyle: "chic" },
       { slug: "simple", label: "Épurée, sans chichis", hint: "peu de couleurs, belles coupes", points: { minimaliste: 3 }, photoStyle: "minimaliste" },
       { slug: "sweat", label: "Décontractée et urbaine", hint: "sweat large, cargo, baskets", points: { streetwear: 3 }, photoStyle: "streetwear" },
+      { slug: "mariniere", label: "Parisienne naturelle", hint: "marinière, jean droit, ballerines", points: { parisienne: 3 }, photoStyle: "parisienne" },
+      { slug: "volants", label: "Douce et féminine", hint: "volants, dentelle, petites fleurs", points: { romantique: 3 }, photoStyle: "romantique" },
+      { slug: "paillettes", label: "Faite pour briller", hint: "paillettes, satin, robe du soir", points: { glamour: 3 }, photoStyle: "glamour" },
+      { slug: "cuir", label: "Rock et affirmée", hint: "noir, cuir, grosses bottes", points: { rock: 3 }, photoStyle: "rock" },
+      { slug: "pin-up", label: "Inspirée d'une autre époque", hint: "pin-up, jupe corolle, imprimés rétro", points: { retro: 3 }, photoStyle: "retro" },
+      { slug: "annees-2000", label: "Fun, années 2000", hint: "taille basse, mini-jupe, dos-nu", points: { y2k: 3 }, photoStyle: "y2k" },
     ],
   },
   {
@@ -48,13 +65,13 @@ export const quizQuestions: QuizQuestion[] = [
     help: "Choisis-en autant que tu veux, puis valide.",
     multiple: true,
     options: [
-      { slug: "neutres", label: "Noir, blanc, gris", points: { minimaliste: 2, chic: 1 }, colors: ["noir", "blanc", "gris"], swatches: ["#1f1a1c", "#ffffff", "#9b9699"] },
-      { slug: "naturels", label: "Beige, camel, marron", points: { boheme: 2, minimaliste: 1 }, colors: ["beige", "marron"], swatches: ["#e3d3bc", "#b98a5e", "#6b4a33"] },
-      { slug: "jean", label: "Bleu, bleu jean", points: { casual: 2 }, colors: ["bleu"], swatches: ["#2f4468", "#4d6b94", "#9db3d1"] },
-      { slug: "douces", label: "Rose, lilas, tons poudrés", points: { chic: 1, boheme: 1 }, colors: ["rose", "violet"], swatches: ["#ecc4d0", "#d9a3b5", "#cdbfe0"] },
-      { slug: "rouges", label: "Rouge, bordeaux", points: { chic: 1, streetwear: 1 }, colors: ["rouge"], swatches: ["#c8343b", "#8c2333", "#5e1a26"] },
+      { slug: "neutres", label: "Noir, blanc, gris", points: { minimaliste: 2, chic: 1, rock: 1 }, colors: ["noir", "blanc", "gris"], swatches: ["#1f1a1c", "#ffffff", "#9b9699"] },
+      { slug: "naturels", label: "Beige, camel, marron", points: { boheme: 2, minimaliste: 1, parisienne: 1 }, colors: ["beige", "marron"], swatches: ["#e3d3bc", "#b98a5e", "#6b4a33"] },
+      { slug: "jean", label: "Bleu, bleu jean", points: { casual: 2, parisienne: 1 }, colors: ["bleu"], swatches: ["#2f4468", "#4d6b94", "#9db3d1"] },
+      { slug: "douces", label: "Rose, lilas, tons poudrés", points: { chic: 1, boheme: 1, romantique: 2, y2k: 1 }, colors: ["rose", "violet"], swatches: ["#ecc4d0", "#d9a3b5", "#cdbfe0"] },
+      { slug: "rouges", label: "Rouge, bordeaux", points: { chic: 1, streetwear: 1, retro: 1, glamour: 1 }, colors: ["rouge"], swatches: ["#c8343b", "#8c2333", "#5e1a26"] },
       { slug: "verts", label: "Vert, kaki", points: { boheme: 1, casual: 1 }, colors: ["vert"], swatches: ["#a9c3a0", "#3f8a5a", "#6b6b3a"] },
-      { slug: "vives", label: "Jaune, couleurs pop", points: { streetwear: 2, casual: 1 }, colors: ["jaune", "dore"], swatches: ["#f3dc7a", "#e9c23d", "#e8873a"] },
+      { slug: "vives", label: "Jaune, couleurs pop", points: { streetwear: 2, casual: 1, y2k: 1, retro: 1 }, colors: ["jaune", "dore"], swatches: ["#f3dc7a", "#e9c23d", "#e8873a"] },
     ],
   },
   {
@@ -83,10 +100,10 @@ export const quizQuestions: QuizQuestion[] = [
     multiple: true,
     fallback: "tout",
     options: [
-      { slug: "pantalon", label: "Un pantalon ou un jean", shapes: ["pantalon"], points: { casual: 1, minimaliste: 1, streetwear: 1 } },
-      { slug: "jupe", label: "Une jupe", shapes: ["jupe"], points: { chic: 1, boheme: 1 } },
-      { slug: "robe", label: "Une robe ou une combinaison", shapes: ["robe", "robe-longue", "combinaison"], points: { boheme: 2, chic: 1 } },
-      { slug: "short", label: "Un short", shapes: ["short"], points: { casual: 1, streetwear: 1 } },
+      { slug: "pantalon", label: "Un pantalon ou un jean", shapes: ["pantalon"], points: { casual: 1, minimaliste: 1, streetwear: 1, rock: 1 } },
+      { slug: "jupe", label: "Une jupe", shapes: ["jupe"], points: { chic: 1, boheme: 1, retro: 1, y2k: 1 } },
+      { slug: "robe", label: "Une robe ou une combinaison", shapes: ["robe", "robe-longue", "combinaison"], points: { boheme: 2, chic: 1, romantique: 1, glamour: 1, retro: 1 } },
+      { slug: "short", label: "Un short", shapes: ["short"], points: { casual: 1, streetwear: 1, y2k: 1 } },
       { slug: "tout", label: "Un peu de tout", exclusive: true },
     ],
   },
@@ -98,11 +115,11 @@ export const quizQuestions: QuizQuestion[] = [
     fallback: "tous",
     options: [
       { slug: "uni", label: "Uni, sans motif", patterns: ["uni"], points: { minimaliste: 2, chic: 1 } },
-      { slug: "rayures", label: "Rayures", patterns: ["rayures"], points: { casual: 2 } },
-      { slug: "fleurs", label: "Fleurs", patterns: ["fleurs"], points: { boheme: 2 } },
-      { slug: "pois", label: "Pois", patterns: ["pois"], points: { chic: 1, boheme: 1 } },
+      { slug: "rayures", label: "Rayures", patterns: ["rayures"], points: { casual: 1, parisienne: 2 } },
+      { slug: "fleurs", label: "Fleurs", patterns: ["fleurs"], points: { boheme: 2, romantique: 2 } },
+      { slug: "pois", label: "Pois", patterns: ["pois"], points: { chic: 1, boheme: 1, retro: 2 } },
       { slug: "carreaux", label: "Carreaux", patterns: ["carreaux"], points: { casual: 1, streetwear: 1 } },
-      { slug: "leopard", label: "Léopard", patterns: ["leopard"], points: { streetwear: 1, chic: 1 } },
+      { slug: "leopard", label: "Léopard", patterns: ["leopard"], points: { streetwear: 1, chic: 1, rock: 1, y2k: 1 } },
       { slug: "tous", label: "J'aime tout", exclusive: true },
     ],
   },
@@ -112,10 +129,10 @@ export const quizQuestions: QuizQuestion[] = [
     help: "Celles dans lesquelles tu te sens bien.",
     fallback: "peu-importe",
     options: [
-      { slug: "talons", label: "Talons", hint: "escarpins, bottines à talons", shapes: ["escarpins"], points: { chic: 2 } },
-      { slug: "plates", label: "Chaussures plates", hint: "mocassins, ballerines, sandales", shapes: ["mocassins", "sandales"], points: { minimaliste: 1, boheme: 1 } },
-      { slug: "baskets", label: "Baskets", hint: "tous les jours, partout", shapes: ["baskets"], points: { casual: 1, streetwear: 2 } },
-      { slug: "bottes", label: "Bottes et bottines", shapes: ["bottines"], points: { boheme: 1, casual: 1 } },
+      { slug: "talons", label: "Talons", hint: "escarpins, bottines à talons", shapes: ["escarpins"], points: { chic: 2, glamour: 2, retro: 1 } },
+      { slug: "plates", label: "Chaussures plates", hint: "mocassins, ballerines, sandales", shapes: ["mocassins", "sandales"], points: { minimaliste: 1, boheme: 1, parisienne: 2 } },
+      { slug: "baskets", label: "Baskets", hint: "tous les jours, partout", shapes: ["baskets"], points: { casual: 1, streetwear: 2, y2k: 1 } },
+      { slug: "bottes", label: "Bottes et bottines", shapes: ["bottines"], points: { boheme: 1, casual: 1, rock: 2 } },
       { slug: "peu-importe", label: "Ça dépend des jours", exclusive: true },
     ],
   },
@@ -125,10 +142,10 @@ export const quizQuestions: QuizQuestion[] = [
     help: "Il n'y a pas de mauvaise réponse.",
     options: [
       { slug: "confort", label: "Être à l'aise toute la journée", points: { casual: 2, streetwear: 1 } },
-      { slug: "allure", label: "Être élégante", points: { chic: 2 } },
+      { slug: "allure", label: "Être élégante", points: { chic: 2, parisienne: 1, glamour: 1 } },
       { slug: "simplicite", label: "Ne pas avoir à réfléchir", points: { minimaliste: 2, casual: 1 } },
-      { slug: "original", label: "Avoir un look qui sort du lot", points: { boheme: 1, streetwear: 2 } },
-      { slug: "feminite", label: "Me sentir féminine", points: { boheme: 2, chic: 1 } },
+      { slug: "original", label: "Avoir un look qui sort du lot", points: { boheme: 1, streetwear: 2, rock: 1, retro: 1, y2k: 1 } },
+      { slug: "feminite", label: "Me sentir féminine", points: { boheme: 2, chic: 1, romantique: 2, glamour: 1 } },
     ],
   },
   {
@@ -222,6 +239,42 @@ export const styleProfiles: Record<StyleSlug, { title: string; text: string; pie
     pieces: ["Un pull fin en maille", "Un pantalon large ou droit", "Un manteau long sans motif", "Des mocassins ou des baskets épurées"],
     tip: "Garde 2 ou 3 couleurs pour toute ta garde-robe : tout se marie, et tu t'habilles en deux minutes.",
   },
+  parisienne: {
+    title: "Parisienne",
+    text: "Tu aimes les basiques bien choisis, portés avec un petit détail qui fait la différence.",
+    pieces: ["Une marinière ou une chemise rayée", "Un jean droit brut", "Un trench ou un blazer", "Des ballerines ou des mocassins"],
+    tip: "Une seule touche de rouge (rouge à lèvres, sac, chaussures) sur une tenue bleu, blanc, beige : c'est tout l'esprit parisien.",
+  },
+  romantique: {
+    title: "Romantique",
+    text: "Tu aimes la douceur : les volants, la dentelle, les petites fleurs et les couleurs tendres.",
+    pieces: ["Une blouse à volants ou à col brodé", "Une robe ou une jupe à petites fleurs", "Un cardigan court", "Des ballerines ou des sandales fines"],
+    tip: "Un seul détail romantique fort par tenue (col, volant ou dentelle) : le reste plus simple, et ça reste moderne.",
+  },
+  glamour: {
+    title: "Glamour",
+    text: "Tu aimes briller : les belles matières, les paillettes et les tenues qu'on remarque en entrant.",
+    pieces: ["Une robe en satin ou à paillettes", "Un top brillant", "Un pantalon fluide habillé", "Des talons fins ou des sandales du soir"],
+    tip: "Une seule pièce qui brille par tenue : un top à paillettes avec un pantalon noir tout simple fait plus d'effet que tout en brillant.",
+  },
+  rock: {
+    title: "Rock",
+    text: "Tu aimes le noir, le cuir et les tenues qui ont de l'attitude.",
+    pieces: ["Une veste ou une jupe en similicuir", "Un t-shirt ou un top noir", "Un jean noir ou une robe sombre", "Des bottines ou des boots"],
+    tip: "Mélange une pièce douce (dentelle, robe fluide) avec une pièce dure (cuir, bottes) : c'est ce contraste qui fait le rock.",
+  },
+  retro: {
+    title: "Rétro",
+    text: "Tu aimes les tenues inspirées d'une autre époque : années 50, 70, pin-up et imprimés d'hier.",
+    pieces: ["Une jupe corolle ou une robe cintrée", "Un petit cardigan ou un top à col", "Un imprimé vintage (pois, cerises, fleurs)", "Des chaussures à bride ou des petits talons"],
+    tip: "Marque la taille : une jupe ample avec un haut rentré dedans, c'est la silhouette rétro qui flatte tout le monde.",
+  },
+  y2k: {
+    title: "Y2K",
+    text: "Tu aimes le style années 2000 : fun, coloré, un peu sexy et jamais sérieux.",
+    pieces: ["Un top dos-nu ou un petit haut ajusté", "Une mini-jupe ou un jean taille basse", "Des couleurs vives ou un imprimé fort", "Des baskets ou des bottes"],
+    tip: "Un haut court et ajusté avec un bas ample (ou l'inverse) : on montre un peu de peau à la taille, c'est la signature Y2K.",
+  },
 };
 
 export type QuizResult = {
@@ -233,7 +286,7 @@ export type QuizResult = {
   relaxed: ("evenement" | "budget")[]; // critères qu'on a dû assouplir faute de looks
 };
 
-const ORDER: StyleSlug[] = ["casual", "chic", "minimaliste", "boheme", "streetwear"];
+const ORDER: StyleSlug[] = ["casual", "chic", "minimaliste", "boheme", "streetwear", "parisienne", "romantique", "glamour", "rock", "retro", "y2k"];
 
 export function scoreStyles(answers: QuizAnswers): { slug: StyleSlug; score: number }[] {
   const scores = Object.fromEntries(ORDER.map((s) => [s, 0])) as Record<StyleSlug, number>;

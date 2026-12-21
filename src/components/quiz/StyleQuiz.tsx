@@ -62,7 +62,7 @@ export function StyleQuiz({ photos }: { photos: Record<string, string> }) {
         key={question.key}
         className={
           withPhotos
-            ? "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+            ? "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
             : "mt-6 grid gap-3 sm:grid-cols-2"
         }
       >
