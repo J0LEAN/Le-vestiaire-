@@ -17,8 +17,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/silhouette/[slug]">): Promise<Metadata> {
   const s = getSilhouette((await params).slug);
   return s
-    ? { title: `Silhouette ${s.letter} : les looks qui te vont · Le vestiaire`, description: s.goal }
-    : { title: "Silhouette · Le vestiaire" };
+    ? { title: `Silhouette ${s.letter} : les looks qui te vont · Petit cintre`, description: s.goal }
+    : { title: "Silhouette · Petit cintre" };
 }
 
 export default async function SilhouetteLooksPage({ params, searchParams }: PageProps<"/silhouette/[slug]">) {

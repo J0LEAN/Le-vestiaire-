@@ -38,7 +38,7 @@ export function BuyAllButton({ items, shopCount }: { items: Item[]; shopCount: n
       {blocked > 0 && (
         <p role="status" className="mt-2 text-xs leading-relaxed text-ink-muted">
           Ton navigateur a bloqué {blocked} {blocked > 1 ? "onglets" : "onglet"}. Autorise les fenêtres pop-up pour
-          Le vestiaire, ou ouvre les pièces une par une dans la liste.
+          Petit cintre, ou ouvre les pièces une par une dans la liste.
         </p>
       )}
     </div>

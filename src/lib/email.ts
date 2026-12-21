@@ -3,11 +3,11 @@ import "server-only";
 // Envoi des e-mails du site (pour l'instant : « mot de passe oublié »).
 // Service utilisé : Resend (gratuit jusqu'à 3 000 e-mails par mois).
 // - RESEND_API_KEY : la clé donnée par Resend (commence par « re_ »).
-// - EMAIL_FROM : l'expéditeur, par exemple « Le vestiaire <bonjour@levestiaire.fr> ».
+// - EMAIL_FROM : l'expéditeur, par exemple « Petit cintre <bonjour@petitcintre.fr> ».
 //   Tant qu'aucun nom de domaine n'est vérifié chez Resend, on utilise l'adresse
 //   d'essai de Resend, qui n'envoie qu'à l'adresse du compte Resend.
 const apiKey = process.env.RESEND_API_KEY;
-const from = process.env.EMAIL_FROM || "Le vestiaire <onboarding@resend.dev>";
+const from = process.env.EMAIL_FROM || "Petit cintre <onboarding@resend.dev>";
 
 export const isEmailConfigured = Boolean(apiKey);
 
@@ -46,18 +46,18 @@ export function resetPasswordEmail(name: string, link: string): Omit<Email, "to"
   const hello = name ? `Bonjour ${name},` : "Bonjour,";
   const text = `${hello}
 
-Tu as demandé à changer ton mot de passe sur Le vestiaire.
+Tu as demandé à changer ton mot de passe sur Petit cintre.
 Pour en choisir un nouveau, ouvre ce lien (il marche pendant 1 heure) :
 ${link}
 
 Si ce n'est pas toi, ignore cet e-mail : ton mot de passe ne change pas.
 
-Le vestiaire`;
+Petit cintre`;
 
   const html = `<!doctype html>
 <html lang="fr"><body style="margin:0;background:#fdf9fa;font-family:Georgia,serif;color:#2b1a24">
   <div style="max-width:480px;margin:0 auto;padding:40px 24px">
-    <p style="font-size:28px;margin:0 0 24px">Le vestiaire</p>
+    <p style="font-size:28px;margin:0 0 24px">Petit cintre</p>
     <p style="font-size:16px;line-height:1.5">${escapeHtml(hello)}</p>
     <p style="font-size:16px;line-height:1.5">Tu as demandé à changer ton mot de passe. Clique sur le bouton pour en choisir un nouveau. Le lien marche pendant 1 heure.</p>
     <p style="margin:32px 0">
@@ -67,5 +67,5 @@ Le vestiaire`;
   </div>
 </body></html>`;
 
-  return { subject: "Ton nouveau mot de passe · Le vestiaire", html, text };
+  return { subject: "Ton nouveau mot de passe · Petit cintre", html, text };
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AuthPage } from "@/components/AuthPage";
 
-export const metadata: Metadata = { title: "Créer un compte · Le vestiaire" };
+export const metadata: Metadata = { title: "Créer un compte · Petit cintre" };
 
 export default function InscriptionPage() {
   return (

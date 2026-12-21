@@ -7,8 +7,8 @@ import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import type { Event, Style } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Un look complet pour ton budget · Le vestiaire",
-  description: "Choisis ton occasion et ton budget : Le vestiaire te propose des tenues complètes, avec le total et tous les liens pour acheter.",
+  title: "Un look complet pour ton budget · Petit cintre",
+  description: "Choisis ton occasion et ton budget : Petit cintre te propose des tenues complètes, avec le total et tous les liens pour acheter.",
 };
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -216,7 +216,7 @@ async function Results({
       {adapted.length > 0 && (
         <>
           <h3 className="mt-10 text-sm font-bold uppercase tracking-[0.12em] text-ink-muted">
-            Des looks du vestiaire, en version petit prix
+            Des looks du site, en version petit prix
           </h3>
           <p className="mt-1 max-w-2xl text-sm text-ink-muted">
             Le look d&apos;origine dépasse ton budget : on a remplacé ses pièces les plus chères par des pièces du même
@@ -234,7 +234,7 @@ async function Results({
         <p className="mt-8 text-xs leading-relaxed text-ink/50">
           Prix relevés sur le site des boutiques : ils peuvent avoir changé depuis. Le bouton « Tout acheter » ouvre
           chaque article dans un nouvel onglet ; si ton navigateur en bloque, clique sur les pièces une par une.
-          Certains liens sont affiliés : si tu achètes après avoir cliqué, Le vestiaire peut toucher une petite
+          Certains liens sont affiliés : si tu achètes après avoir cliqué, Petit cintre peut toucher une petite
           commission, sans surcoût pour toi.
         </p>
       )}

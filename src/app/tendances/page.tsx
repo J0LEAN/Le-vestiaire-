@@ -9,7 +9,7 @@ import { getSelection, getTrending, type Trending } from "@/lib/trending";
 import type { Event, Style } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Tenues du moment · Le vestiaire",
+  title: "Tenues du moment · Petit cintre",
   description: "Les looks du moment : les plus aimés de la semaine, ou notre sélection.",
 };
 

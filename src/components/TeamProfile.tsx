@@ -21,7 +21,7 @@ export function TeamAvatar({ profile, size = 56 }: { profile: TeamProfile; size?
 export function TeamBadge() {
   return (
     <span className="inline-flex items-center rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-cream">
-      Équipe Le vestiaire
+      Équipe Petit cintre
     </span>
   );
 }
@@ -35,8 +35,8 @@ export function TeamProfileChip({ profile, count }: { profile: TeamProfile; coun
     >
       <TeamAvatar profile={profile} size={48} />
       <span className="min-w-0">
-        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-ink-muted">Le vestiaire</span>
-        <span className="block truncate font-serif text-lg font-semibold leading-tight">{profile.name.replace(/^Le vestiaire /, "")}</span>
+        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-ink-muted">Petit cintre</span>
+        <span className="block truncate font-serif text-lg font-semibold leading-tight">{profile.name.replace(/^Petit cintre /, "")}</span>
         <span className="mt-0.5 block text-xs font-bold text-ink-muted">
           Équipe · {count} look{count > 1 ? "s" : ""}
         </span>

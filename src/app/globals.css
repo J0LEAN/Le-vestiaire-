@@ -120,7 +120,7 @@ body {
   animation: burst 0.6s ease-out forwards;
 }
 
-/* Le ticket de vestiaire */
+/* Le ticket */
 .ticket {
   --notch: 7px;
   mask:

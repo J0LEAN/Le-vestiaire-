@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth";
 import { canSeeStats, getStats } from "@/lib/stats";
 
-export const metadata: Metadata = { title: "Statistiques · Le vestiaire", robots: { index: false } };
+export const metadata: Metadata = { title: "Statistiques · Petit cintre", robots: { index: false } };
 
 // Page réservée aux comptes listés dans STATS_EMAILS.
 export default function StatistiquesPage() {

@@ -26,7 +26,7 @@ export default async function Home() {
       <section className="mx-auto grid max-w-6xl gap-x-10 px-5 pb-12 pt-6 sm:pt-10 lg:grid-cols-[1.2fr_1fr] lg:grid-rows-[auto_1fr] lg:pt-16">
         <div>
           <p className="lv-up hidden text-sm font-semibold uppercase tracking-[0.14em] text-rose sm:block">
-            Le vestiaire des tenues complètes
+            Des tenues complètes, à copier
           </p>
           <h1 className="lv-up s1 font-serif text-[clamp(2.1rem,9.5vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.03em] sm:mt-6 lg:text-[clamp(2.8rem,7vw,5.2rem)]">
             Tu ne sais pas quoi porter ? <em className="text-rose not-italic">Copie la tenue.</em>

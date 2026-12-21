@@ -13,7 +13,7 @@ import { articleUrl, shops } from "@/lib/shops";
 import type { Article, ColorFamily, Product } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "J'ai cette pièce, je mets quoi avec ? · Le vestiaire",
+  title: "J'ai cette pièce, je mets quoi avec ? · Petit cintre",
   description: "Choisis ou prends en photo un vêtement que tu as déjà : on te montre les looks et les articles qui vont avec.",
 };
 
@@ -145,7 +145,7 @@ async function Matches({ kind, color }: { kind: PieceKind; color: ColorFamily })
         </div>
         <p className="mt-4 text-xs leading-relaxed text-ink/50">
           Prix vérifiés chaque nuit quand la boutique le permet (sinon relevés le {checkedAt}) : ils peuvent avoir changé. Certains liens sont affiliés : si tu achètes après avoir
-          cliqué, Le vestiaire peut toucher une petite commission, sans surcoût pour toi.
+          cliqué, Petit cintre peut toucher une petite commission, sans surcoût pour toi.
         </p>
       </section>
 

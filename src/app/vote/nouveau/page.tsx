@@ -8,7 +8,7 @@ import { getLooks } from "@/lib/looks";
 import type { Look } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "L'avis des copines · Le vestiaire",
+  title: "L'avis des copines · Petit cintre",
   description: "Tu hésites entre deux tenues ? Envoie un lien à tes copines, elles votent sans compte.",
 };
 

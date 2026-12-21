@@ -4,8 +4,8 @@ import { TextSection } from "@/components/TextSection";
 import { editeur, hebergeur } from "@/data/editeur";
 
 export const metadata: Metadata = {
-  title: "Mentions légales · Le vestiaire",
-  description: "Qui fait Le vestiaire, qui l'héberge, et comment marchent les liens vers les boutiques.",
+  title: "Mentions légales · Petit cintre",
+  description: "Qui fait Petit cintre, qui l'héberge, et comment marchent les liens vers les boutiques.",
 };
 
 const linkClass = "font-bold text-rose underline underline-offset-4";
@@ -19,7 +19,7 @@ export default function MentionsLegalesPage() {
       <TextSection title="Qui fait le site">
         {identite ? (
           <p>
-            Le vestiaire est édité par {identite.nom}, qui en dirige la publication.
+            Petit cintre est édité par {identite.nom}, qui en dirige la publication.
             <br />
             {identite.adresse}
             <br />
@@ -33,7 +33,7 @@ export default function MentionsLegalesPage() {
           </p>
         ) : (
           <p>
-            Le vestiaire est un site personnel, édité à titre non professionnel par une seule personne. Comme la loi le
+            Petit cintre est un site personnel, édité à titre non professionnel par une seule personne. Comme la loi le
             permet (article 1-1 de la loi du 21 juin 2004), son identité n&apos;est pas affichée ici : l&apos;hébergeur
             la connaît.
           </p>
@@ -62,7 +62,7 @@ export default function MentionsLegalesPage() {
 
       <TextSection title="Prix et liens vers les boutiques">
         <p>
-          Le vestiaire ne vend rien. Chaque article mène au site de sa boutique : c&apos;est elle qui vend, livre et
+          Petit cintre ne vend rien. Chaque article mène au site de sa boutique : c&apos;est elle qui vend, livre et
           rembourse. Les prix sont ceux relevés à la date indiquée ; celui affiché par la boutique est le bon.
         </p>
         <p>
@@ -73,7 +73,7 @@ export default function MentionsLegalesPage() {
 
       <TextSection title="Photos et marques">
         <p>
-          Les photos des articles, les noms et les logos appartiennent aux boutiques et aux marques. Le vestiaire
+          Les photos des articles, les noms et les logos appartiennent aux boutiques et aux marques. Petit cintre
           n&apos;a pas de lien officiel avec elles.
         </p>
       </TextSection>

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
 // Permet d'« ajouter à l'écran d'accueil » le site sur téléphone,
-// avec l'icône « v » au cintre.
+// avec l'icône « p » au cintre.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Le vestiaire",
-    short_name: "Le vestiaire",
+    name: "Petit cintre",
+    short_name: "Petit cintre",
     description: "Des looks composés d'articles, classés par style et par événement.",
     start_url: "/",
     display: "standalone",

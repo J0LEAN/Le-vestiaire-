@@ -8,7 +8,7 @@ import { looksWith, type WardrobePiece } from "@/lib/wardrobe";
 import { getWardrobe } from "@/lib/wardrobe-store";
 
 export const metadata: Metadata = {
-  title: "Ma garde-robe · Le vestiaire",
+  title: "Ma garde-robe · Petit cintre",
   description: "Ajoute les vêtements que tu as déjà : on te propose des tenues avec, sans rien acheter ou presque.",
 };
 

@@ -11,7 +11,7 @@ import { isCreationId } from "@/lib/creation-types";
 import { getCreation, getCreationsByUser } from "@/lib/creations";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
 
-export const metadata: Metadata = { title: "Mes tenues · Le vestiaire" };
+export const metadata: Metadata = { title: "Mes tenues · Petit cintre" };
 
 export default function MesTenuesPage() {
   return (

@@ -12,7 +12,7 @@ import { productImage } from "@/lib/shops";
 import type { Event, Look, Style } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Trouve ton style · Le vestiaire",
+  title: "Trouve ton style · Petit cintre",
   description: "5 questions simples pour découvrir ton style et recevoir des tenues complètes faites pour toi.",
 };
 

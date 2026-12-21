@@ -12,7 +12,7 @@ import { creationPhoto, creationTotal, euro, hotspotItems } from "@/lib/creation
 export async function generateMetadata({ params }: PageProps<"/communaute/[id]">): Promise<Metadata> {
   const { id } = await params;
   const creation = await getCreation(id);
-  return { title: `${creation?.title ?? "Look introuvable"} · Le vestiaire` };
+  return { title: `${creation?.title ?? "Look introuvable"} · Petit cintre` };
 }
 
 export default function CreationPage({ params }: PageProps<"/communaute/[id]">) {
@@ -83,7 +83,7 @@ async function Creation({ params }: { params: PageProps<"/communaute/[id]">["par
           {creation.author}
         </Link>
         . Certains liens peuvent être affiliés : si tu achètes après avoir
-        cliqué, Le vestiaire peut toucher une petite commission, sans surcoût pour toi.
+        cliqué, Petit cintre peut toucher une petite commission, sans surcoût pour toi.
       </p>
     </>
   );

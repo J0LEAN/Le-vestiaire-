@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ForgotPasswordForm } from "@/components/PasswordResetForms";
 
-export const metadata: Metadata = { title: "Mot de passe oublié · Le vestiaire" };
+export const metadata: Metadata = { title: "Mot de passe oublié · Petit cintre" };
 
 export default function MotDePasseOubliePage() {
   return (

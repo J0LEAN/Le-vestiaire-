@@ -1,4 +1,4 @@
-# Le vestiaire
+# Petit cintre
 
 Site de looks : chaque look est une tenue composée d'articles, classée par style et par événement, avec des « j'aime », des comptes et un bouton pour enregistrer la tenue.
 
@@ -58,6 +58,6 @@ Sans `DATABASE_URL`, le site s'affiche quand même, avec les compteurs d'exemple
 1. Dans le projet Vercel, onglet *Storage*, ajouter une base Postgres (Neon) et la relier au projet. Vercel remplit `DATABASE_URL` tout seul.
 2. Redéployer. Les tables sont créées toutes seules (avant chaque build, et au démarrage du site).
 3. Facultatif : `BETTER_AUTH_SECRET` (sinon une clé est tirée de `DATABASE_URL`) et `BETTER_AUTH_URL` (l'adresse du site).
-4. Mot de passe oublié : créer un compte gratuit sur resend.com, une clé API, et la mettre dans `RESEND_API_KEY`. Pour envoyer à tout le monde, vérifier le nom de domaine du site chez Resend puis mettre `EMAIL_FROM` (ex. `Le vestiaire <bonjour@levestiaire.fr>`).
+4. Mot de passe oublié : créer un compte gratuit sur resend.com, une clé API, et la mettre dans `RESEND_API_KEY`. Pour envoyer à tout le monde, vérifier le nom de domaine du site chez Resend puis mettre `EMAIL_FROM` (ex. `Petit cintre <bonjour@petitcintre.fr>`).
 
 Puis ouvrir http://localhost:3000.

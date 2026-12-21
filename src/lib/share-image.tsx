@@ -32,7 +32,7 @@ async function photoData(url: string, width: number, height: number): Promise<st
 }
 
 function Wordmark() {
-  return <div style={{ display: "flex", fontFamily: "Titre", fontSize: 40, letterSpacing: "-0.035em", color: INK }}>le vestiaire</div>;
+  return <div style={{ display: "flex", fontFamily: "Titre", fontSize: 40, letterSpacing: "-0.035em", color: INK }}>petit cintre</div>;
 }
 
 export async function shareImage({

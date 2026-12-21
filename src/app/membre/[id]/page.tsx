@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/membre/[id]">): P
   const { id } = await params;
   const profile = await getPublicProfile(id);
   return {
-    title: `${profile?.name ?? "Membre introuvable"} · Le vestiaire`,
+    title: `${profile?.name ?? "Membre introuvable"} · Petit cintre`,
     description: profile?.bio || undefined,
   };
 }

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/equipe/[slug]">):
   const { slug } = await params;
   const profile = getTeamProfile(slug);
   return {
-    title: `${profile?.name ?? "Compte introuvable"} · Le vestiaire`,
+    title: `${profile?.name ?? "Compte introuvable"} · Petit cintre`,
     description: profile?.bio,
   };
 }
