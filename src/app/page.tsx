@@ -68,6 +68,11 @@ export default async function Home() {
 
         <div className="mt-6 lg:mt-10">
           <h2 className="font-serif text-2xl font-semibold tracking-tight">Tu cherches quoi aujourd&apos;hui ?</h2>
+          <ToolCard
+            href="/tenue-du-jour"
+            title="Quoi mettre ce matin"
+            text="Une tenue par jour, selon le temps qu'il fait et tes vêtements."
+          />
           <Suspense fallback={<ToolCard {...styleCard} />}>
             <MyStyleCard />
           </Suspense>
