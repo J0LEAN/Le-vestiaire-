@@ -43,7 +43,7 @@ export function LookCard({
   const total = lookTotal(look);
 
   return (
-    <article data-look-card className="lv-card glass group relative flex flex-col rounded-[2rem] p-2.5">
+    <article data-look-card className="lv-card glass group relative flex min-w-0 flex-col rounded-[2rem] p-2.5">
       <Link
         href={`/looks/${look.slug}`}
         className="relative block overflow-hidden rounded-[1.5rem] p-2"
