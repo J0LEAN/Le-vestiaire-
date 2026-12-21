@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { DayOutfit } from "@/components/wardrobe/DayOutfit";
 import { LookCard } from "@/components/LookCard";
@@ -39,6 +40,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/tenue-du-jour
     getStyles(),
     getEvents(),
   ]);
+  await connection(); // la date est celle de la visite, jamais celle de la préparation du site
   const day = parisDay(new Date());
   const weather = weathers.find((w) => w.slug === params.temps) ?? weathers.find((w) => w.slug === day.weather)!;
   const idea = Math.min(MAX_IDEAS, Math.max(0, Number.parseInt(String(params.idee ?? ""), 10) || 0));
