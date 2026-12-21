@@ -11,6 +11,12 @@ export const styleBackdrops: Record<string, string> = {
   boheme: "#fcf3ef",
   streetwear: "#f6f2fa",
   minimaliste: "#faf6f7",
+  parisienne: "#f8f3f1",
+  romantique: "#fdf1f4",
+  glamour: "#f9f1f6",
+  rock: "#f4f1f4",
+  retro: "#fcf4ee",
+  y2k: "#f7f1fb",
 };
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -83,7 +89,7 @@ export function LookCard({
           </p>
         )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
-          <span>{look.articles.length} pièces</span>
+          <span>{look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}</span>
           <span className="rounded-full bg-ink px-3 py-1 text-cream">≈ {euro.format(total)}</span>
         </p>
       </div>
