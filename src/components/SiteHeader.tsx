@@ -4,15 +4,15 @@ import { UserMenu } from "@/components/UserMenu";
 
 const links = [
   { href: "/looks", label: "Looks" },
+  { href: "/tenue-du-jour", label: "Tenue du jour" },
   { href: "/trouve-ton-style", label: "Mon style" },
   { href: "/budget", label: "Mon budget" },
   { href: "/garde-robe", label: "Ma garde-robe" },
-  { href: "/tendances", label: "Tendances" },
   { href: "/mes-tenues", label: "Mes tenues" },
 ];
 const mobileLinks = [
   links[0],
-  { href: "/trouve-ton-style", label: "Style" },
+  { href: "/tenue-du-jour", label: "Du jour" },
   { href: "/budget", label: "Budget" },
   { href: "/garde-robe", label: "Garde-robe" },
   links[5],
