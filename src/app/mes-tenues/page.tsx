@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CreationCard } from "@/components/CreationCard";
 import { DeleteCreationButton } from "@/components/create/DeleteCreationButton";
+import { GuestLooks } from "@/components/guest/GuestLooks";
 import { LookCard } from "@/components/LookCard";
 import { getSavedLookIds } from "@/lib/activity";
 import { getCurrentUser } from "@/lib/auth";
@@ -20,14 +20,13 @@ export default function MesTenuesPage() {
         Mon <em className="text-rose not-italic">portant</em>
       </h1>
       <p className="mt-3 text-lg text-ink-muted">Les looks que tu as enregistrés.</p>
+      <Link href="/vote/nouveau" className="mt-3 inline-block font-bold text-rose underline underline-offset-4">
+        Tu hésites entre deux ? Demande l&apos;avis de tes copines
+      </Link>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement…</p>}>
         <SavedLooks />
       </Suspense>
-      <h2 id="creations" className="mt-16 scroll-mt-28 font-serif text-4xl font-semibold tracking-tight">
-        Mes <span className="text-rose">créations</span>
-      </h2>
-      <p className="mt-2 text-ink-muted">Les looks que tu as publiés.</p>
-      <Suspense fallback={<p className="mt-6 text-ink/50">Chargement…</p>}>
+      <Suspense>
         <MyCreations />
       </Suspense>
     </div>
@@ -36,7 +35,7 @@ export default function MesTenuesPage() {
 
 async function SavedLooks() {
   const user = await getCurrentUser();
-  if (!user) redirect("/connexion?next=/mes-tenues");
+  if (!user) return <GuestLooks />;
 
   const [ids, looks, styles, events] = await Promise.all([
     getSavedLookIds(user.id),
@@ -84,6 +83,18 @@ async function MyCreations() {
   const user = await getCurrentUser();
   if (!user) return null;
   const creations = await getCreationsByUser(user.id);
+  return (
+    <section id="creations" className="mt-16 scroll-mt-28">
+      <h2 className="font-serif text-4xl font-semibold tracking-tight">
+        Mes <span className="text-rose">créations</span>
+      </h2>
+      <p className="mt-2 text-ink-muted">Les looks que tu as publiés.</p>
+      <CreationList creations={creations} />
+    </section>
+  );
+}
+
+function CreationList({ creations }: { creations: Awaited<ReturnType<typeof getCreationsByUser>> }) {
   if (creations.length === 0) {
     return (
       <div className="glass mt-6 rounded-[2rem] p-8 text-center">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LookCard } from "@/components/LookCard";
+import { FilterPanel } from "@/components/FilterPanel";
 import { LookFilters, looksHref } from "@/components/LookFilters";
 import {
   budgetFilters,
@@ -14,8 +15,9 @@ import {
   sortOptions,
   type LookFilter,
 } from "@/lib/filters";
+import { getLikeStats } from "@/lib/activity";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
-import { getSilhouette, matchSilhouette, silhouettes } from "@/lib/silhouettes";
+import { getSilhouette, silhouettes } from "@/lib/silhouettes";
 
 export const metadata: Metadata = {
   title: "Les looks · Le vestiaire",
@@ -26,14 +28,14 @@ export const metadata: Metadata = {
 // l'adresse (?style=…&evenement=…) et arrivent juste après.
 export default function LooksPage({ searchParams }: PageProps<"/looks">) {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="font-serif text-5xl font-semibold tracking-tight sm:text-7xl">
+    <div className="mx-auto max-w-6xl px-5 py-6 sm:py-12">
+      <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-7xl">
         Tous les <em className="text-rose not-italic">looks</em>
       </h1>
-      <p className="mt-4 max-w-xl text-lg text-ink-muted">
+      <p className="mt-4 hidden max-w-xl text-lg text-ink-muted sm:block">
         Style, occasion, budget, couleur, matière : combine les filtres pour trouver la tenue qu&apos;il te faut. Chaque pièce mène à un vrai article en boutique.
       </p>
-      <p className="mt-3 text-sm text-ink-muted">
+      <p className="mt-3 hidden text-sm text-ink-muted sm:block">
         Un budget précis ?{" "}
         <Link href="/budget" className="font-bold text-rose underline underline-offset-4">
           Compose un look complet à ton prix
@@ -70,6 +72,7 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
   const looks = sortLooks(
     allLooks.filter((look) => matchesFilter(look, active)),
     active.sort,
+    active.sort === "populaires" ? (await getLikeStats()).total : undefined,
   );
   const { sort, ...filters } = active;
   // On montre les looks par paquets de 24 : la page reste légère et rapide,
@@ -79,7 +82,6 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
   const baseHref = looksHref(active);
   const moreHref = `${baseHref}${baseHref.includes("?") ? "&" : "?"}voir=${shown + PAGE}`;
   const hasFilter = Object.values(filters).some(Boolean);
-  const silhouetteOf = getSilhouette(active.silhouette);
 
   // Combien de looks on obtiendrait en ajoutant chaque choix aux filtres actuels.
   const countFor = (key: keyof LookFilter, slugs: string[]) =>
@@ -106,11 +108,11 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
 
   return (
     <>
-      <div className="glass mt-8 rounded-[2rem] p-5 sm:p-6">
+      <FilterPanel activeCount={labels.length} resultCount={looks.length}>
         <LookFilters styles={styles} events={events} active={active} counts={counts} />
-      </div>
+      </FilterPanel>
 
-      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <div className="mt-4 flex flex-wrap items-baseline sm:mt-8 justify-between gap-x-4 gap-y-2">
         <p className="text-sm font-bold text-ink-muted">
           {looks.length} {looks.length > 1 ? "looks" : "look"}
           {labels.map((label) => (
@@ -149,7 +151,6 @@ async function FilteredLooks({ searchParams }: { searchParams: PageProps<"/looks
               look={look}
               styles={styles}
               events={events}
-              why={silhouetteOf ? matchSilhouette(look, silhouetteOf.slug).why : undefined}
             />
           ))}
         </div>

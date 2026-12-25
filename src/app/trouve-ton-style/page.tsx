@@ -4,7 +4,10 @@ import { Suspense } from "react";
 import { LookCard } from "@/components/LookCard";
 import { StyleQuiz } from "@/components/quiz/StyleQuiz";
 import { getEvents, getLooks, getStyles } from "@/lib/looks";
-import { answerLabel, quizResult, readAnswers, styleProfiles, type QuizAnswers, type StyleSlug } from "@/lib/quiz";
+import { SaveStyleButton } from "@/components/quiz/SaveStyleButton";
+import { getCurrentUser } from "@/lib/auth";
+import { answerLabel, answersQuery, quizQuestions, quizResult, readAnswers, styleProfiles, type QuizAnswers, type StyleSlug } from "@/lib/quiz";
+import { getSavedStyle } from "@/lib/user-style";
 import { productImage } from "@/lib/shops";
 import type { Event, Look, Style } from "@/lib/types";
 
@@ -39,10 +42,10 @@ async function Content({ searchParams }: { searchParams: PageProps<"/trouve-ton-
     <>
       <p className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">Trouve ton style</p>
       <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-6xl">
-        Tu ne sais pas ce qui te va ? <em className="text-rose not-italic">Réponds à 5 questions.</em>
+        Tu ne sais pas ce qui te va ? <em className="text-rose not-italic">Réponds à {quizQuestions.length} questions.</em>
       </h1>
       <p className="mt-4 max-w-2xl text-ink-muted sm:text-lg">
-        Une minute, pas de compte à créer. À la fin, on te dit quel style te ressemble et on te montre des tenues
+        Deux minutes, pas besoin de compte. À la fin, on te dit quel style te ressemble et on te montre des tenues
         complètes à ton budget, prêtes à copier.
       </p>
       <StyleQuiz photos={photos} />
@@ -50,11 +53,31 @@ async function Content({ searchParams }: { searchParams: PageProps<"/trouve-ton-
   );
 }
 
+const summary = [
+  ["Tenue", "tenue"],
+  ["Couleurs aimées", "couleurs"],
+  ["Couleurs évitées", "eviter"],
+  ["En bas", "pieces"],
+  ["Motifs", "motifs"],
+  ["Chaussures", "chaussures"],
+  ["Le plus important", "priorite"],
+  ["Occasion", "evenement"],
+  ["Budget", "budget"],
+] as const;
+
+// Bouton « Garder mon résultat » : le style s'affiche ensuite dans « Mon compte » et sur l'accueil.
+async function SaveStyle({ answers, style }: { answers: QuizAnswers; style: StyleSlug }) {
+  const user = await getCurrentUser();
+  const query = answersQuery(answers);
+  const saved = user ? await getSavedStyle(user.id) : null;
+  return <SaveStyleButton query={query} signedIn={Boolean(user)} alreadySaved={saved?.query === query} style={styleProfiles[style].title} />;
+}
+
 function Result({ answers, looks, styles, events }: { answers: QuizAnswers; looks: Look[]; styles: Style[]; events: Event[] }) {
   const result = quizResult(answers, looks);
   const profile = styleProfiles[result.style];
   const second = result.second ? styleProfiles[result.second] : undefined;
-  const event = events.find((e) => e.slug === answers.evenement);
+  const event = events.find((e) => e.slug === answers.evenement.split(",")[0]);
   const lookHref = (style: StyleSlug) => {
     const q = new URLSearchParams({ style });
     if (event) q.set("evenement", event.slug);
@@ -91,13 +114,27 @@ function Result({ answers, looks, styles, events }: { answers: QuizAnswers; look
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-ink-muted">
-        Tes réponses : {answerLabel("tenue", answers.tenue).toLowerCase()} · {answerLabel("couleurs", answers.couleurs).toLowerCase()} ·{" "}
-        {answerLabel("evenement", answers.evenement).toLowerCase()} · {answerLabel("budget", answers.budget).toLowerCase()}.{" "}
-        <Link href="/trouve-ton-style" className="font-bold text-rose underline-offset-4 hover:underline">
-          Recommencer
-        </Link>
-      </p>
+      <div className="mt-6 rounded-[1.75rem] border border-ink/10 bg-white/60 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-bold">Tes réponses</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <Suspense fallback={null}>
+              <SaveStyle answers={answers} style={result.style} />
+            </Suspense>
+            <Link href="/trouve-ton-style" className="text-sm font-bold text-rose underline-offset-4 hover:underline">
+              Recommencer
+            </Link>
+          </div>
+        </div>
+        <dl className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+          {summary.map(([label, key]) => (
+            <div key={key} className="flex gap-2">
+              <dt className="shrink-0 text-ink-muted">{label} :</dt>
+              <dd className="font-bold">{answerLabel(key, answers[key])}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       <section className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-3">

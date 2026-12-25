@@ -9,12 +9,15 @@ import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { LookPhotoView } from "@/components/LookPhotoView";
 import { sortForDisplay } from "@/components/LookPhotos";
+import { ShareButton } from "@/components/ShareButton";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { CATALOGUE_CHECKED_AT, products } from "@/data/products";
 import { alternativesFor, smallBudgetTotal } from "@/lib/alternatives";
 import { colorName, lookTotal, materialName } from "@/lib/filters";
+import { outfitArticles } from "@/lib/outfit";
+import { viaOurServer } from "@/lib/image-proxy";
 import { articleUrl, productImage, shops } from "@/lib/shops";
-import type { ArticleCategory } from "@/lib/types";
+import type { Article, ArticleCategory } from "@/lib/types";
 import { getEvents, getLiveCatalogue, getLookBySlug, getLooks, getStyles } from "@/lib/looks";
 
 // La page attend de connaître le look avant de s'afficher (et renvoie une
@@ -31,7 +34,12 @@ export async function generateMetadata({ params }: PageProps<"/looks/[slug]">): 
   const { slug } = await params;
   const look = await getLookBySlug(slug);
   if (!look) return { title: "Look introuvable · Le vestiaire" };
-  return { title: `${look.title} · Le vestiaire`, description: look.description };
+  const title = `${look.title} · Le vestiaire`;
+  return {
+    title,
+    description: look.description,
+    openGraph: { title, description: look.description, images: [{ url: `/api/apercu/look/${look.slug}`, width: 1200, height: 630 }] },
+  };
 }
 
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -61,7 +69,10 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   const lookStyles = styles.filter((s) => s.slug === look.style);
   const lookEvents = events.filter((e) => look.events.includes(e.slug));
   const total = lookTotal(look);
-  const smallBudget = smallBudgetTotal(look, catalogue);
+  const outfit = outfitArticles(look);
+  const completions = look.completions ?? [];
+  const photoTotal = Math.round(look.articles.reduce((sum, a) => sum + (a.price ?? 0), 0) * 100) / 100;
+  const smallBudget = smallBudgetTotal({ ...look, articles: outfit }, catalogue);
   // Look en une seule photo : les pièces sont numérotées de haut en bas,
   // comme les pastilles posées sur la photo.
   const pieces = look.photo
@@ -71,7 +82,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   // « prix vu le 19/12 » : date de la dernière vérification réussie, sinon du relevé à la main.
   const seenOn = (article: (typeof look.articles)[number]) =>
     new Date(article.checkedAt ?? CATALOGUE_CHECKED_AT).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
-  const onSale = look.articles.filter((a) => !a.unavailable);
+  const onSale = outfit.filter((a) => !a.unavailable);
 
   // Looks qui partagent le style ou au moins un événement.
   const similar = allLooks
@@ -85,6 +96,102 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
         Number(b.style === look.style) - Number(a.style === look.style),
     )
     .slice(0, 3);
+
+  // Une pièce dans la liste : photo, prix, lien vers la boutique et alternatives.
+  const pieceRow = (article: Article, number?: number) => {
+    const shop = shops[article.shop];
+    return (
+      <li key={article.id} className="glass rounded-[1.5rem] p-3 transition hover:bg-white/80">
+        <div className="flex items-center gap-4">
+          {number !== undefined && (
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose/10 text-[13px] font-extrabold text-rose">
+              {number}
+            </span>
+          )}
+          <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold leading-snug">{article.name}</p>
+            {article.similar && !article.replaces && <p className="text-xs font-semibold text-ink-muted">Modèle très proche de celui de la photo</p>}
+            {article.replaces && (
+              <p className="text-xs font-semibold text-emerald-800">
+                Remplace « {article.replaces} », qui n&apos;est plus vendu
+              </p>
+            )}
+            {article.unavailable && (
+              <p className="text-xs font-bold text-amber-800">Plus en vente chez la boutique</p>
+            )}
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
+              <span
+                className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
+                style={{ backgroundColor: shop.color }}
+              >
+                {shop.name}
+              </span>
+              {article.price !== undefined && (
+                <span className="font-semibold text-ink">
+                  {euro.format(article.price)}{" "}
+                  <span className="text-xs font-normal text-ink/50">prix vu le {seenOn(article)}</span>
+                </span>
+              )}
+              {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
+            </p>
+            {article.composition && (
+              <p className="mt-0.5 text-xs text-ink/50">
+                {materialName(article.material)} · {article.composition}
+              </p>
+            )}
+        </div>
+        <a
+          href={articleUrl(article)}
+          target="_blank"
+          rel="sponsored noopener"
+          className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream"
+        >
+          {article.unavailable ? "Chercher" : "Voir"} <span className="hidden sm:inline">sur {shop.name}</span> ↗
+        </a>
+        </div>
+        <Alternatives
+          alternatives={alternativesFor(
+            // Pièce plus vendue : on cherche autour de son ancien prix.
+            article.unavailable && article.productId
+              ? { ...article, price: products[article.productId]?.price }
+              : article,
+            { ...look, articles: outfit },
+            catalogue,
+          )}
+        />
+      </li>
+    );
+  };
+
+  // Les photos des articles : la vue du look sans photo portée, et la solution de secours
+  // si la photo portée ne charge pas.
+  const articleGrid = (
+    <div
+      className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
+      style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
+    >
+      {sortForDisplay(look.articles).map((article, i) => (
+        <a
+          key={article.id}
+          href={articleUrl(article)}
+          target="_blank"
+          rel="sponsored noopener"
+          className="group/photo relative aspect-[3/4] overflow-hidden rounded-[1.4rem]"
+        >
+          <ProductPhoto
+            article={article}
+            width={480}
+            priority={i < 3}
+            className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
+          />
+          <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur">
+            {article.name}
+          </span>
+        </a>
+      ))}
+    </div>
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
@@ -100,6 +207,8 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           {look.photo ? (
             <LookPhotoView
               photo={productImage(look.photo.url, 1000)}
+              proxyPhoto={viaOurServer(look.photo.url, 1080)}
+              fallback={articleGrid}
               title={look.title}
               pieces={pieces.map((article, i) => ({
                 number: i + 1,
@@ -115,30 +224,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
               }))}
             />
           ) : (
-          <div
-            className="grid grid-cols-2 gap-2 rounded-[2rem] p-2"
-            style={{ backgroundColor: styleBackdrops[look.style] ?? "#fbf4f7" }}
-          >
-            {sortForDisplay(look.articles).map((article, i) => (
-              <a
-                key={article.id}
-                href={articleUrl(article)}
-                target="_blank"
-                rel="sponsored noopener"
-                className="group/photo relative aspect-[3/4] overflow-hidden rounded-[1.4rem]"
-              >
-                <ProductPhoto
-                  article={article}
-                  width={480}
-                  priority={i < 3}
-                  className="h-full w-full transition duration-500 group-hover/photo:scale-[1.03]"
-                />
-                <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/85 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur">
-                  {article.name}
-                </span>
-              </a>
-            ))}
-          </div>
+            articleGrid
           )}
           {look.photo && <p className="mt-2 text-center text-xs text-ink/50">Photo : {look.photo.credit}</p>}
         </div>
@@ -151,15 +237,11 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{look.description}</p>
           {look.withdrawn && (
             <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
-              La pièce principale de ce look n&apos;est plus vendue par la boutique. Le look n&apos;apparaît plus dans
-              le vestiaire, mais tu peux encore voir les pièces qui restent et leurs alternatives.
+              Ce look n&apos;est plus complet chez la boutique (pièce principale plus vendue ou photo retirée). Il
+              n&apos;apparaît plus dans le vestiaire, mais tu peux encore voir les pièces qui restent et leurs
+              alternatives.
             </p>
           )}
-
-          <div className="mt-5 rounded-[1.5rem] border border-rose/15 bg-white/70 px-5 py-4">
-            <p className="text-sm font-bold text-rose">Pourquoi ça marche</p>
-            <p className="mt-1 leading-relaxed text-ink">{look.why}</p>
-          </div>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {lookStyles.map((s) => (
@@ -186,6 +268,23 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
 
           <div className="mt-6">
             <LookActions look={look} variant="large" />
+            <div className="mt-3 flex flex-wrap gap-3">
+              <ShareButton
+                path={`/looks/${look.slug}`}
+                text={look.title}
+                label="Partager"
+                className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 font-bold hover:border-ink/30"
+              />
+              {look.photo && !look.withdrawn && (
+                <Link
+                  href={`/vote/nouveau?avec=${look.slug}`}
+                  rel="nofollow"
+                  className="lv-btn rounded-full border border-ink/10 bg-white px-5 py-2.5 font-bold hover:border-ink/30"
+                >
+                  L&apos;avis des copines
+                </Link>
+              )}
+            </div>
           </div>
 
           {suits.length > 0 && (
@@ -217,79 +316,30 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           )}
 
           <h2 className="mt-10 font-serif text-3xl font-semibold tracking-tight">
-            Les pièces <em className="text-rose not-italic">du look</em>
+            Les pièces <em className="text-rose not-italic">{look.photo ? "de la photo" : "du look"}</em>
           </h2>
           <ul className="mt-4 space-y-3">
-            {pieces.map((article, i) => {
-              const shop = shops[article.shop];
-              return (
-                <li key={article.id} className="glass rounded-[1.5rem] p-3 transition hover:bg-white/80">
-                  <div className="flex items-center gap-4">
-                    {look.photo && (
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-rose/10 text-[13px] font-extrabold text-rose">
-                        {i + 1}
-                      </span>
-                    )}
-                    <ProductPhoto article={article} width={160} className="h-20 w-16 shrink-0 rounded-xl" />
-                    <div className="min-w-0 flex-1">
-                      <p className="font-bold leading-snug">{article.name}</p>
-                      {article.similar && !article.replaces && <p className="text-xs font-semibold text-ink-muted">Modèle très proche de celui de la photo</p>}
-                      {article.replaces && (
-                        <p className="text-xs font-semibold text-emerald-800">
-                          Remplace « {article.replaces} », qui n&apos;est plus vendu
-                        </p>
-                      )}
-                      {article.unavailable && (
-                        <p className="text-xs font-bold text-amber-800">Plus en vente chez la boutique</p>
-                      )}
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink/60">
-                        <span
-                          className="rounded px-1.5 py-px text-[11px] font-bold uppercase tracking-wide text-white"
-                          style={{ backgroundColor: shop.color }}
-                        >
-                          {shop.name}
-                        </span>
-                        {article.price !== undefined && (
-                          <span className="font-semibold text-ink">
-                            {euro.format(article.price)}{" "}
-                            <span className="text-xs font-normal text-ink/50">prix vu le {seenOn(article)}</span>
-                          </span>
-                        )}
-                        {article.colorFamily && <span>· {colorName(article.colorFamily)}</span>}
-                      </p>
-                      {article.composition && (
-                        <p className="mt-0.5 text-xs text-ink/50">
-                          {materialName(article.material)} · {article.composition}
-                        </p>
-                      )}
-                  </div>
-                  <a
-                    href={articleUrl(article)}
-                    target="_blank"
-                    rel="sponsored noopener"
-                    className="lv-btn shrink-0 rounded-full bg-rose px-4 py-2 text-sm font-bold text-cream"
-                  >
-                    {article.unavailable ? "Chercher" : "Voir"} <span className="hidden sm:inline">sur {shop.name}</span> ↗
-                  </a>
-                  </div>
-                  <Alternatives
-                    alternatives={alternativesFor(
-                      // Pièce plus vendue : on cherche autour de son ancien prix.
-                      article.unavailable && article.productId
-                        ? { ...article, price: products[article.productId]?.price }
-                        : article,
-                      look,
-                      catalogue,
-                    )}
-                  />
-                </li>
-              );
-            })}
+            {pieces.map((article, i) => pieceRow(article, look.photo ? i + 1 : undefined))}
           </ul>
+          {completions.length > 0 && (
+            <>
+              <h2 className="mt-10 font-serif text-3xl font-semibold tracking-tight">
+                Pour compléter <em className="text-rose not-italic">la tenue</em>
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                Proposées par Le vestiaire pour aller avec ce look. Ce ne sont pas les pièces portées sur la photo.
+              </p>
+              <ul className="mt-4 space-y-3">{completions.map((article) => pieceRow(article))}</ul>
+              <p className="mt-4 flex items-center justify-between px-6 text-sm font-semibold text-ink-muted">
+                <span>{look.articles.length > 1 ? "Pièces de la photo seules" : "Pièce de la photo seule"}</span>
+                <span>{euro.format(photoTotal)}</span>
+              </p>
+            </>
+          )}
           {total > 0 && (
-            <p className="mt-4 flex items-center justify-between rounded-full bg-ink px-6 py-3 font-bold text-cream">
-              <span>Le look complet</span>
-              <span className="font-serif font-semibold text-2xl">{euro.format(total)}</span>
+            <p className="mt-4 flex items-center justify-between gap-3 rounded-full bg-ink px-6 py-3 font-bold text-cream">
+              <span className="leading-tight">La tenue complète <span className="whitespace-nowrap font-medium opacity-80">· {outfit.length} pièces</span></span>
+              <span className="whitespace-nowrap font-serif font-semibold text-2xl">{euro.format(total)}</span>
             </p>
           )}
           {total > 0 && smallBudget.swapped > 0 && smallBudget.total < total && (

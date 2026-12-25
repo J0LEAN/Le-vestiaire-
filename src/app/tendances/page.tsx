@@ -5,29 +5,25 @@ import { LookActions } from "@/components/LookActions";
 import { LookCard, styleBackdrops, ticketNumber } from "@/components/LookCard";
 import { LookCover } from "@/components/LookCover";
 import { getEvents, getStyles } from "@/lib/looks";
-import { getTrendingFallback, getTrendingLooks } from "@/lib/trending";
-import type { Event, Look, Style } from "@/lib/types";
+import { getSelection, getTrending, type Trending } from "@/lib/trending";
+import type { Event, Style } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Tenues tendance · Le vestiaire",
-  description: "Le classement des looks les plus aimés de la semaine.",
+  title: "Tenues du moment · Le vestiaire",
+  description: "Les looks du moment : les plus aimés de la semaine, ou notre sélection.",
 };
 
 export default async function TendancesPage() {
-  const [styles, events, fallback] = await Promise.all([getStyles(), getEvents(), getTrendingFallback(10)]);
+  const [styles, events, fallback] = await Promise.all([getStyles(), getEvents(), getSelection(10)]);
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
       <p className="text-sm font-semibold uppercase tracking-[0.14em] text-rose">
-        Le classement de la semaine
+        En ce moment
       </p>
       <h1 className="mt-4 font-serif text-5xl font-semibold tracking-tight sm:text-7xl">
-        Tenues <em className="text-rose not-italic">tendance</em>
+        Tenues <em className="text-rose not-italic">du moment</em>
       </h1>
-      <p className="mt-4 max-w-xl text-lg text-ink-muted">
-        Les looks qui reçoivent le plus de « j&apos;aime » en ce moment. Ton cœur compte : aime un look pour le faire
-        monter.
-      </p>
-      <Suspense fallback={<Ranking looks={fallback} styles={styles} events={events} />}>
+      <Suspense fallback={<Ranking ranked={false} looks={fallback} styles={styles} events={events} />}>
         <LiveRanking styles={styles} events={events} />
       </Suspense>
     </div>
@@ -35,24 +31,30 @@ export default async function TendancesPage() {
 }
 
 async function LiveRanking({ styles, events }: { styles: Style[]; events: Event[] }) {
-  const looks = await getTrendingLooks(10);
-  return <Ranking looks={looks} styles={styles} events={events} />;
+  const trending = await getTrending(10);
+  return <Ranking {...trending} styles={styles} events={events} />;
 }
 
-function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: number })[]; styles: Style[]; events: Event[] }) {
+function Ranking({ ranked, looks, styles, events }: Trending & { styles: Style[]; events: Event[] }) {
   const [first, ...rest] = looks;
   if (!first) return null;
   return (
     <>
-      {/* Le n° 1, en grand */}
+      <p className="mt-4 max-w-xl text-lg text-ink-muted">
+        {ranked
+          ? "Les looks qui ont reçu le plus de « j’aime » ces 7 derniers jours. Ton cœur compte : aime un look pour le faire monter."
+          : "Notre sélection du moment. Dès qu’il y aura assez de « j’aime » dans la semaine, ce sont eux qui feront le classement."}
+      </p>
+
+      {/* Le premier, en grand */}
       <section
         className="lv-card glass group mt-10 grid items-center gap-6 overflow-hidden rounded-[2.5rem] p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr]"
         style={{ backgroundColor: styleBackdrops[first.style] }}
       >
-        <LookCover look={first} priority />
+        <LookCover look={first} priority onError="mosaic" />
         <div>
           <span className="inline-block rounded-full bg-rose px-4 py-1 font-serif font-semibold text-xl text-cream">
-            N° 1 de la semaine
+            {ranked ? "N° 1 de la semaine" : "Notre coup de cœur"}
           </span>
           <p className="mt-4 text-sm font-bold text-ink-muted">Tenue {ticketNumber(first)}</p>
           <h2 className="mt-1 font-serif text-5xl font-semibold leading-none tracking-tight">{first.title}</h2>
@@ -74,7 +76,7 @@ function Ranking({ looks, styles, events }: { looks: (Look & { weekLikes?: numbe
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {rest.map((look, i) => (
-          <LookCard key={look.id} look={look} styles={styles} events={events} rank={i + 2} />
+          <LookCard key={look.id} look={look} styles={styles} events={events} rank={ranked ? i + 2 : undefined} />
         ))}
       </div>
     </>

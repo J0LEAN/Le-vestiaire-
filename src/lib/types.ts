@@ -81,6 +81,8 @@ export type ShopId =
   | "motelrocks"
   | "pimkie"
   | "sixthjune"
+  | "killstar"
+  | "hellbunny"
   | "amazon"
   | "kiabi"
   | "zara"
@@ -160,6 +162,7 @@ export type Article = {
   checkedAt?: string; // date ISO du dernier passage où l'article était en vente à ce prix
   replaces?: string; // nom de l'article d'origine, quand il n'est plus vendu et que celui-ci le remplace
   unavailable?: boolean; // plus vendu, et rien d'assez proche pour le remplacer
+  proposed?: boolean; // proposé par Le vestiaire pour compléter la tenue : PAS sur la photo
 };
 
 export type Look = {
@@ -170,6 +173,8 @@ export type Look = {
   style: Style["slug"]; // un seul style par look
   events: Event["slug"][];
   articles: Article[];
+  // Pièces proposées par Le vestiaire pour compléter la tenue (src/lib/completer.ts).
+  completions?: Article[];
   // Photo de la tenue portée. Quand elle existe, le look s'affiche avec
   // cette seule photo et on touche les vêtements pour voir les articles.
   photo?: { url: string; credit: string };

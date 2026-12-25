@@ -12,6 +12,7 @@ const inputClass =
 export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "/";
+  const accountDeleted = mode === "connexion" && searchParams.get("compte") === "supprime";
   const passwordChanged = mode === "connexion" && searchParams.get("mot-de-passe") === "change";
   const [state, action, pending] = useActionState<FormState, FormData>(
     mode === "connexion" ? signIn : signUp,
@@ -27,6 +28,11 @@ export function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
       {passwordChanged && !state.error && (
         <p role="status" className="rounded-xl bg-white/80 px-4 py-2.5 text-sm text-ink">
           Ton mot de passe est changé. Connecte-toi avec le nouveau.
+        </p>
+      )}
+      {accountDeleted && !state.error && (
+        <p role="status" className="rounded-xl bg-white/80 px-4 py-2.5 text-sm text-ink">
+          Ton compte et tout ce qu&apos;il contenait sont effacés.
         </p>
       )}
       {mode === "inscription" && (

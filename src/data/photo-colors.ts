@@ -1,3 +1,4 @@
+import { photoColorsPlus } from "@/data/photo-colors-plus";
 import type { ColorFamily } from "@/lib/types";
 
 // Couleurs qu'on VOIT sur la photo de chaque look « une seule photo », relevées à l'œil
@@ -7,6 +8,7 @@ import type { ColorFamily } from "@/lib/types";
 // On ne note que les vêtements vendus avec le look (pas le sac ou la veste d'à côté).
 // Pour un nouveau look en photo : ajouter une ligne ici (sinon on retombe sur les couleurs des articles).
 export const photoColors: Record<string, ColorFamily[]> = {
+  ...photoColorsPlus,
   // Balzac Paris
   "201": ["bleu", "beige"],
   "203": ["noir"],
@@ -79,7 +81,6 @@ export const photoColors: Record<string, ColorFamily[]> = {
   "331": ["rose", "bleu"],
   "332": ["beige", "noir"],
   "333": ["blanc", "bleu"],
-  "334": ["noir", "beige", "marron"],
   "335": ["gris"],
   "336": ["gris", "vert"],
   "337": ["noir", "gris", "dore"],

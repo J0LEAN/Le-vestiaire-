@@ -3,23 +3,29 @@ import { getLikeStats } from "@/lib/activity";
 import { getLooks } from "@/lib/looks";
 import type { Look } from "@/lib/types";
 
-// Les tenues tendance : les "j'aime" de la semaine comptent le plus, puis
-// les "j'aime" de toujours, puis la popularité de départ (buzz) qui sert
-// à classer les looks tant qu'il y a peu de votes.
-export async function getTrendingLooks(limit = 10): Promise<(Look & { weekLikes: number })[]> {
+// Il faut au moins ce nombre de looks aimés dans la semaine pour parler de classement.
+const MIN_RANKED = 3;
+
+export type Trending = {
+  ranked: boolean; // vrai classement par « j'aime », ou simple sélection ?
+  looks: (Look & { weekLikes?: number })[];
+};
+
+// Les tenues tendance : uniquement les looks aimés cette semaine, du plus aimé au
+// moins aimé. Tant qu'il y en a trop peu, on montre notre sélection (buzz) et les
+// pages le disent : jamais de classement inventé.
+export async function getTrending(limit = 10): Promise<Trending> {
   const [looks, stats] = await Promise.all([getLooks(), getLikeStats()]);
-  return looks
-    .map((look) => {
-      const weekLikes = stats.week[look.id] ?? 0;
-      const score = look.buzz + 8 * weekLikes + 2 * (stats.total[look.id] ?? 0);
-      return { ...look, weekLikes, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
+  const liked = looks
+    .map((look) => ({ ...look, weekLikes: stats.week[look.id] ?? 0 }))
+    .filter((look) => look.weekLikes > 0)
+    .sort((a, b) => b.weekLikes - a.weekLikes || (stats.total[b.id] ?? 0) - (stats.total[a.id] ?? 0));
+  if (liked.length >= MIN_RANKED) return { ranked: true, looks: liked.slice(0, limit) };
+  return { ranked: false, looks: await getSelection(limit) };
 }
 
-// Sans base de données (ou en attendant qu'elle réponde) : la popularité de départ.
-export async function getTrendingFallback(limit = 10): Promise<Look[]> {
+// Notre sélection : les looks mis en avant par Le vestiaire.
+export async function getSelection(limit = 10): Promise<Look[]> {
   const looks = await getLooks();
   return [...looks].sort((a, b) => b.buzz - a.buzz).slice(0, limit);
 }

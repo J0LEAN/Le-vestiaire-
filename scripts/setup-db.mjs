@@ -15,7 +15,7 @@ if (!databaseUrl) {
   process.exit(1);
 }
 
-const pool = new pg.Pool({ connectionString: databaseUrl });
+const pool = new pg.Pool({ connectionString: databaseUrl, connectionTimeoutMillis: 15_000, query_timeout: 60_000 });
 try {
   await setupDatabase(pool);
   console.log("Base de données prête.");

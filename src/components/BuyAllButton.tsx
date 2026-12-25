@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackShopClick } from "@/lib/track";
 
 type Item = { url: string; name: string };
 
@@ -15,8 +16,10 @@ export function BuyAllButton({ items, shopCount }: { items: Item[]; shopCount: n
     let missed = 0;
     for (const item of items) {
       const tab = window.open(item.url, "_blank");
-      if (tab) tab.opener = null;
-      else missed++;
+      if (tab) {
+        tab.opener = null;
+        trackShopClick(item.url);
+      } else missed++;
     }
     setBlocked(missed);
   }
