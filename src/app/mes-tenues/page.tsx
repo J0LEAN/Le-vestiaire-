@@ -20,6 +20,9 @@ export default function MesTenuesPage() {
         Mon <em className="text-rose not-italic">portant</em>
       </h1>
       <p className="mt-3 text-lg text-ink-muted">Les looks que tu as enregistrés.</p>
+      <Link href="/vote/nouveau" className="mt-3 inline-block font-bold text-rose underline underline-offset-4">
+        Tu hésites entre deux ? Demande l&apos;avis de tes copines
+      </Link>
       <Suspense fallback={<p className="mt-10 text-ink/50">Chargement…</p>}>
         <SavedLooks />
       </Suspense>

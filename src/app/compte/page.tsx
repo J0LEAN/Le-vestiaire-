@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions/account";
 import { PasswordForm } from "@/components/AccountForms";
+import { DeleteAccountForm } from "@/components/DeleteAccountForm";
 import { ProfileForm, ProfilePhotoPicker } from "@/components/ProfileForm";
 import { Avatar, ProfileHeader } from "@/components/ProfileHeader";
 import { CreationCard } from "@/components/CreationCard";
@@ -178,6 +179,9 @@ async function Account() {
             Me déconnecter
           </button>
         </form>
+        <div className="mt-4">
+          <DeleteAccountForm />
+        </div>
       </section>
     </>
   );

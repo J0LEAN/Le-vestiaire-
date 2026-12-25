@@ -142,6 +142,16 @@ export function goesWith(color: ColorFamily): ColorFamily[] {
   return harmony[color];
 }
 
+// Deux couleurs différentes qui vont bien ensemble ?
+export function colorsMatch(a: ColorFamily, b: ColorFamily): boolean {
+  return harmony[a].includes(b) || harmony[b].includes(a);
+}
+
+// Assez proches pour que l'une remplace l'autre dans une tenue ?
+export function similarColor(a: ColorFamily, b: ColorFamily): boolean {
+  return a === b || nearby[a].includes(b);
+}
+
 // ——— Recherche ———
 
 export type LookMatch = {

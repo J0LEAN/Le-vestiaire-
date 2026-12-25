@@ -76,6 +76,18 @@ const SQL = `
     updated_at timestamptz not null default now()
   );
 
+  -- « Ma garde-robe » : les vêtements qu'un membre possède déjà.
+  -- photo : petite image réduite (data:image/…), ou rien.
+  create table if not exists wardrobe_item (
+    id text primary key,
+    user_id text not null references "user"(id) on delete cascade,
+    kind text not null,
+    color text not null,
+    photo text,
+    created_at timestamptz not null default now()
+  );
+  create index if not exists wardrobe_item_user_id on wardrobe_item (user_id);
+
   -- Vérification des articles chez les boutiques (chaque nuit, /api/verifier-articles).
   -- state : ok, out_of_stock (épuisé), gone (supprimé). streak = nombre de
   -- vérifications d'affilée avec ce même résultat (on attend 2 avant d'agir).
@@ -104,6 +116,16 @@ const SQL = `
   -- Nouvelle adresse de la même photo, retrouvée sur la fiche de la boutique
   -- (les boutiques Shopify renomment parfois leurs photos).
   alter table image_check add column if not exists replacement text;
+
+  -- « L'avis des copines » : deux looks à départager, et le nombre de voix.
+  create table if not exists look_vote (
+    id text primary key,
+    look_a text not null,
+    look_b text not null,
+    votes_a integer not null default 0,
+    votes_b integer not null default 0,
+    created_at timestamptz not null default now()
+  );
 
   -- Statistiques anonymes : des totaux par jour, sans rien sur les personnes
   -- (voir src/lib/stats.ts).

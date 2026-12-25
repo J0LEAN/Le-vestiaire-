@@ -1,6 +1,7 @@
 import type { ItemCategory, Outline } from "@/lib/creation-types";
 import type { PieceKind } from "@/lib/match";
 import type { ColorFamily } from "@/lib/types";
+import { MAX_PHOTO_LENGTH } from "@/lib/wardrobe";
 
 // « J'ai cette pièce » : à partir d'une photo, on devine le type de pièce
 // (avec la détection déjà utilisée sur /creer) et sa couleur principale.
@@ -122,7 +123,31 @@ function dominantColor(img: HTMLImageElement, outline: Outline | null, isTrouser
   return best;
 }
 
-export type PhotoGuess = { kind: PieceKind | null; color: ColorFamily };
+// Petite image de la pièce seule (pour « Ma garde-robe »), découpée autour de son contour.
+function cropPhoto(img: HTMLImageElement, outline: Outline | null): string | null {
+  const points = outline?.flat(2) ?? [];
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  const margin = 0.03;
+  const [x0, x1] = points.length ? [Math.max(0, Math.min(...xs) - margin), Math.min(1, Math.max(...xs) + margin)] : [0, 1];
+  const [y0, y1] = points.length ? [Math.max(0, Math.min(...ys) - margin), Math.min(1, Math.max(...ys) + margin)] : [0, 1];
+  const [sw, sh] = [(x1 - x0) * img.naturalWidth, (y1 - y0) * img.naturalHeight];
+  const scale = Math.min(1, 280 / Math.max(sw, sh));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(sw * scale));
+  canvas.height = Math.max(1, Math.round(sh * scale));
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#fff"; // le JPEG n'a pas de transparence
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, x0 * img.naturalWidth, y0 * img.naturalHeight, sw, sh, 0, 0, canvas.width, canvas.height);
+  for (const quality of [0.75, 0.5]) {
+    const url = canvas.toDataURL("image/jpeg", quality);
+    if (url.length <= MAX_PHOTO_LENGTH) return url;
+  }
+  return null;
+}
+
+export type PhotoGuess = { kind: PieceKind | null; color: ColorFamily; photo: string | null };
 
 // Renvoie les pièces repérées, de la plus grande à la plus petite (souvent un
 // haut ET un bas sur une photo portée : la visiteuse choisit la sienne).
@@ -149,9 +174,9 @@ export async function guessPiecesFromPhoto(
       let kind = categoryToKind[item.category]!;
       const color = dominantColor(img, item.outline, kind === "pantalon");
       if (kind === "pantalon" && color === "bleu") kind = "jean";
-      if (!guesses.some((g) => g.kind === kind)) guesses.push({ kind, color });
+      if (!guesses.some((g) => g.kind === kind)) guesses.push({ kind, color, photo: cropPhoto(img, item.outline) });
     }
-    return guesses.length ? guesses.slice(0, 4) : [{ kind: null, color: dominantColor(img, null) }];
+    return guesses.length ? guesses.slice(0, 4) : [{ kind: null, color: dominantColor(img, null), photo: cropPhoto(img, null) }];
   } finally {
     URL.revokeObjectURL(url);
   }

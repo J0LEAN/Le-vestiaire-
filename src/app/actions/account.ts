@@ -125,6 +125,21 @@ export async function changePassword(_prev: AccountFormState, formData: FormData
   return { ok: "Mot de passe changé." };
 }
 
+// Page « Mon compte » : effacer son compte et tout ce qu'il contient.
+export async function deleteAccount(_prev: AccountFormState, formData: FormData): Promise<AccountFormState> {
+  const password = String(formData.get("password") ?? "");
+  if (!password) return { error: "Écris ton mot de passe pour confirmer." };
+  try {
+    await auth.api.deleteUser({ body: { password }, headers: await headers() });
+  } catch (error) {
+    if (error instanceof APIError && (error.body as { code?: string } | undefined)?.code === "INVALID_PASSWORD")
+      return { error: "Ce mot de passe n'est pas le bon." };
+    return { error: errorMessage(error) };
+  }
+  revalidatePath("/", "layout");
+  redirect("/connexion?compte=supprime");
+}
+
 export type ResetFormState = { error?: string; sent?: boolean; email?: string };
 
 // « Mot de passe oublié » : envoie un lien par e-mail. On répond la même chose
