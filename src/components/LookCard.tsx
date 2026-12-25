@@ -30,11 +30,13 @@ export function LookCard({
   styles,
   events,
   rank,
+  reason,
 }: {
   look: Look;
   styles: Style[];
   events: Event[];
   rank?: number; // position dans les tendances
+  reason?: string; // pourquoi on le recommande (page « Pour toi »)
 }) {
   const tags = [
     styles.find((x) => x.slug === look.style)?.name,
@@ -74,6 +76,12 @@ export function LookCard({
             <LookActions look={look} />
           </div>
         </div>
+        {reason && (
+          <p className="flex items-start gap-1.5 rounded-2xl bg-blush/60 px-3 py-2 text-sm font-bold leading-snug text-rose">
+            <span aria-hidden="true">♥</span>
+            <span>{reason}</span>
+          </p>
+        )}
         <p className="mt-auto flex items-center justify-between pt-1 text-sm font-bold">
           <span>
             {look.articles.length} {look.articles.length > 1 ? "pièces" : "pièce"}
