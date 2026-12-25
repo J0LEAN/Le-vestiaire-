@@ -8,7 +8,7 @@ import { getCreations, getFirstCreations } from "@/lib/creations";
 import { getTeamProfiles } from "@/lib/equipe";
 import { getEvents, getStyles } from "@/lib/looks";
 
-export const metadata: Metadata = { title: "Les looks de la communauté · Le vestiaire" };
+export const metadata: Metadata = { title: "Les looks de la communauté · Petit cintre" };
 
 // Nombre de « premiers looks » mis en avant en haut de la page.
 const FIRST_LOOKS = 3;
@@ -25,7 +25,7 @@ export default async function CommunautePage() {
           <h1 className="font-serif text-5xl font-semibold tracking-tight sm:text-6xl">
             La <span className="text-rose">communauté</span>
           </h1>
-          <p className="mt-3 text-lg text-ink-muted">Les looks créés et portés par les membres du vestiaire.</p>
+          <p className="mt-3 text-lg text-ink-muted">Les looks créés et portés par les membres du site.</p>
         </div>
         <Link href="/creer" className="lv-btn rounded-full bg-rose px-6 py-3 font-bold text-cream">
           ＋ Créer mon look
@@ -43,7 +43,7 @@ export default async function CommunautePage() {
           <TeamBadge />
         </div>
         <p className="mt-2 max-w-2xl text-ink-muted">
-          Un compte par style, tenu par l&apos;équipe du Vestiaire : on y range nos looks préférés trouvés dans les
+          Un compte par style, tenu par l&apos;équipe du site : on y range nos looks préférés trouvés dans les
           boutiques.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -93,7 +93,7 @@ async function MemberLooks() {
     <>
       <section className="mt-10">
         <h2 className="font-serif text-3xl font-semibold tracking-tight">Les premiers looks partagés</h2>
-        <p className="mt-2 text-ink-muted">Merci aux membres qui ont publié les tout premiers looks du vestiaire.</p>
+        <p className="mt-2 text-ink-muted">Merci aux membres qui ont publié les tout premiers looks du site.</p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {first.map((creation, i) => (
             <CreationCard

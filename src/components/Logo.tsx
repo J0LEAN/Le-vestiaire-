@@ -1,15 +1,15 @@
-// Logo « le vestiaire » : le nom en minuscules (Bricolage Grotesque),
-// le point du 2e « i » est remplacé par un petit cintre plein vieux rose.
+// Logo « petit cintre » : le nom en minuscules (Bricolage Grotesque),
+// le point du « i » de « cintre » est remplacé par un petit cintre plein vieux rose.
 // Tout est en « em » : le logo suit la taille de texte qu'on lui donne.
 export function Logo({ className = "", hangerClassName = "text-rose" }: { className?: string; hangerClassName?: string }) {
   return (
     <span
       className={`whitespace-nowrap font-serif font-bold lowercase ${className}`}
       style={{ letterSpacing: "-0.035em" }}
-      aria-label="Le vestiaire"
+      aria-label="Petit cintre"
     >
       <span aria-hidden="true">
-        le vestia{"\u0131"}
+        petit c{"\u0131"}
         <span className="relative inline-block w-0" style={{ verticalAlign: "0.54em" }}>
           <svg
             viewBox="-16 -25 32 27"
@@ -20,7 +20,7 @@ export function Logo({ className = "", hangerClassName = "text-rose" }: { classN
             <path d="M0-10v-2c0-2.2 4.4-2.8 4.4-6.2a4.4 4.4 0 0 0-8.8 0" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
           </svg>
         </span>
-        re
+        ntre
       </span>
     </span>
   );

@@ -24,7 +24,7 @@ export async function getTrending(limit = 10): Promise<Trending> {
   return { ranked: false, looks: await getSelection(limit) };
 }
 
-// Notre sélection : les looks mis en avant par Le vestiaire.
+// Notre sélection : les looks mis en avant par Petit cintre.
 export async function getSelection(limit = 10): Promise<Look[]> {
   const looks = await getLooks();
   return [...looks].sort((a, b) => b.buzz - a.buzz).slice(0, limit);

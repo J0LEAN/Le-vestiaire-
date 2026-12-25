@@ -18,7 +18,7 @@ import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import { getProfile } from "@/lib/profiles";
 import { getSavedStyle } from "@/lib/user-style";
 
-export const metadata: Metadata = { title: "Mon compte · Le vestiaire" };
+export const metadata: Metadata = { title: "Mon compte · Petit cintre" };
 
 export default function ComptePage() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { NewPasswordForm } from "@/components/PasswordResetForms";
 
-export const metadata: Metadata = { title: "Nouveau mot de passe · Le vestiaire", robots: { index: false } };
+export const metadata: Metadata = { title: "Nouveau mot de passe · Petit cintre", robots: { index: false } };
 
 export default function NouveauMotDePassePage() {
   return (

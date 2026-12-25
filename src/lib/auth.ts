@@ -18,7 +18,8 @@ import { resetPasswordEmail, sendEmail, siteUrl } from "@/lib/email";
 const secret =
   process.env.BETTER_AUTH_SECRET ||
   (databaseUrl
-    ? createHash("sha256").update(`le-vestiaire:${databaseUrl}`).digest("base64url")
+    ? // « le-vestiaire » est l'ancien nom du site : le garder, sinon tout le monde serait déconnecté.
+      createHash("sha256").update(`le-vestiaire:${databaseUrl}`).digest("base64url")
     : undefined);
 
 const vercelOrigins = [

@@ -15,12 +15,13 @@ const titre = Bricolage_Grotesque({ variable: "--font-titre", subsets: ["latin"]
 const texte = Figtree({ variable: "--font-texte", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Le vestiaire",
-  description: "Des looks composés d'articles, classés par style et par événement.",
+  // « petit cintre » seul fait penser à l'objet : le titre dit ce que fait le site.
+  title: "Petit cintre · Des tenues complètes à copier",
+  description: "Tu ne sais pas quoi porter ? Des tenues complètes, par style, occasion et budget, avec de vraies pièces à acheter.",
   // Aperçu quand on envoie un lien du site.
   metadataBase: new URL(siteUrl()),
   openGraph: {
-    siteName: "Le vestiaire",
+    siteName: "Petit cintre",
     locale: "fr_FR",
     type: "website",
     images: [{ url: "/api/apercu/site", width: 1200, height: 630 }],

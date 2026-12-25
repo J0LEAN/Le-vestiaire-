@@ -8,6 +8,8 @@ import { useSyncExternalStore } from "react";
 
 export type GuestPicks = { liked: string[]; saved: string[] }; // le plus récent d'abord
 
+// « vestiaire: » vient de l'ancien nom du site. Ne pas le changer, ici ni ailleurs :
+// les personnes sans compte perdraient ce qu'elles ont gardé dans leur navigateur.
 const KEY = "vestiaire:invite";
 const MAX = 300;
 const EMPTY: GuestPicks = { liked: [], saved: [] };

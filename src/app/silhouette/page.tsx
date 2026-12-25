@@ -5,7 +5,7 @@ import { SilhouetteQuiz } from "@/components/silhouette/SilhouetteQuiz";
 import { silhouettes } from "@/lib/silhouettes";
 
 export const metadata: Metadata = {
-  title: "Conseils selon ta silhouette · Le vestiaire",
+  title: "Conseils selon ta silhouette · Petit cintre",
   description: "Choisis la silhouette qui te ressemble : on te montre les coupes et les looks qui la mettent en valeur, avec la raison.",
 };
 

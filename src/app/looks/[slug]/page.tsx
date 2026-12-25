@@ -33,8 +33,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/looks/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const look = await getLookBySlug(slug);
-  if (!look) return { title: "Look introuvable · Le vestiaire" };
-  const title = `${look.title} · Le vestiaire`;
+  if (!look) return { title: "Look introuvable · Petit cintre" };
+  const title = `${look.title} · Petit cintre`;
   return {
     title,
     description: look.description,
@@ -196,7 +196,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
       <Link href="/looks" className="lv-btn glass inline-block rounded-full px-4 py-2 text-sm font-bold">
-        ← Retour au vestiaire
+        ← Tous les looks
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
@@ -238,7 +238,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           {look.withdrawn && (
             <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
               Ce look n&apos;est plus complet chez la boutique (pièce principale plus vendue ou photo retirée). Il
-              n&apos;apparaît plus dans le vestiaire, mais tu peux encore voir les pièces qui restent et leurs
+              n&apos;apparaît plus dans les listes, mais tu peux encore voir les pièces qui restent et leurs
               alternatives.
             </p>
           )}
@@ -327,7 +327,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
                 Pour compléter <em className="text-rose not-italic">la tenue</em>
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Proposées par Le vestiaire pour aller avec ce look. Ce ne sont pas les pièces portées sur la photo.
+                Proposées par Petit cintre pour aller avec ce look. Ce ne sont pas les pièces portées sur la photo.
               </p>
               <ul className="mt-4 space-y-3">{completions.map((article) => pieceRow(article))}</ul>
               <p className="mt-4 flex items-center justify-between px-6 text-sm font-semibold text-ink-muted">
@@ -371,7 +371,7 @@ export default async function LookPage({ params }: PageProps<"/looks/[slug]">) {
           <p className="mt-3 text-xs leading-relaxed text-ink/50">
             Les prix et les stocks sont vérifiés chaque nuit sur le site des boutiques, quand elles le
             permettent (sinon, prix relevés le {checkedAt}). Ils peuvent avoir changé depuis.
-            Certains liens sont affiliés : si tu achètes après avoir cliqué, Le vestiaire peut toucher une
+            Certains liens sont affiliés : si tu achètes après avoir cliqué, Petit cintre peut toucher une
             petite commission, sans surcoût pour toi.
           </p>
         </div>

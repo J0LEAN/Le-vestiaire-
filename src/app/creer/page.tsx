@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Créer un look · Le vestiaire" };
+export const metadata: Metadata = { title: "Créer un look · Petit cintre" };
 
 const methods = [
   {
@@ -13,7 +13,7 @@ const methods = [
   {
     href: "/creer/articles",
     title: "Une photo par article",
-    text: "Ajoute séparément la photo de chaque pièce (capture de la boutique, photo à plat…) avec son lien. Ton look s'affiche comme ceux du vestiaire.",
+    text: "Ajoute séparément la photo de chaque pièce (capture de la boutique, photo à plat…) avec son lien. Ton look s'affiche comme ceux du site.",
     badge: "Comme les looks du site",
   },
 ];

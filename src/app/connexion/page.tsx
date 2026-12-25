@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AuthPage } from "@/components/AuthPage";
 
-export const metadata: Metadata = { title: "Se connecter · Le vestiaire" };
+export const metadata: Metadata = { title: "Se connecter · Petit cintre" };
 
 export default function ConnexionPage() {
   return (

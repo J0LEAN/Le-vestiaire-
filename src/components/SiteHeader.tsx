@@ -23,7 +23,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="glass-strong mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2">
-        <Link href="/" className="pt-1 text-[1.75rem] leading-none" aria-label="Le vestiaire, accueil">
+        <Link href="/" className="pt-1 text-[1.75rem] leading-none" aria-label="Petit cintre, accueil">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-1 text-[15px] font-bold whitespace-nowrap lg:flex">

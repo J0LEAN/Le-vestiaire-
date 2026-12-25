@@ -9,7 +9,7 @@ export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/vote/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const title = "Laquelle je mets ? · Le vestiaire";
+  const title = "Laquelle je mets ? · Petit cintre";
   const description = "J'hésite entre deux tenues. Vote pour ta préférée, sans compte.";
   return {
     title,

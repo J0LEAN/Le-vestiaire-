@@ -5,8 +5,8 @@ import { TextSection } from "@/components/TextSection";
 import { editeur } from "@/data/editeur";
 
 export const metadata: Metadata = {
-  title: "Confidentialité · Le vestiaire",
-  description: "Ce que Le vestiaire garde, et pourquoi.",
+  title: "Confidentialité · Petit cintre",
+  description: "Ce que Petit cintre garde, et pourquoi.",
 };
 
 const linkClass = "font-bold text-rose underline underline-offset-4";

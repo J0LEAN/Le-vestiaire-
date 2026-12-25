@@ -14,7 +14,7 @@ export function SiteFooter() {
           <p className="pt-2 text-4xl leading-none">
             <Logo hangerClassName="text-halo-rose" />
           </p>
-          <p className="mt-2 max-w-xs text-cream/70">Des looks à composer, aimer et garder. Laisse ton manteau, prends ton ticket.</p>
+          <p className="mt-2 max-w-xs text-cream/70">Des looks à composer, aimer et garder.</p>
         </div>
         <div>
           <p className="font-hand text-xl text-halo-rose">Explorer</p>
@@ -37,7 +37,7 @@ export function SiteFooter() {
       </div>
       <p className="border-t border-cream/15 px-5 py-4 text-center text-xs text-cream/50">
         Chaque pièce renvoie vers la page de l&apos;article sur le site de la boutique ; prix relevés à la
-        date indiquée sur chaque look. Le vestiaire peut percevoir une commission sur les achats faits
+        date indiquée sur chaque look. Petit cintre peut percevoir une commission sur les achats faits
         via ces liens (liens affiliés), sans surcoût pour toi.{" "}
         <Link href="/confidentialite" className="underline underline-offset-4 hover:text-halo-rose">
           Confidentialité

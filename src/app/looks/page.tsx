@@ -20,7 +20,7 @@ import { getEvents, getLooks, getStyles } from "@/lib/looks";
 import { getSilhouette, silhouettes } from "@/lib/silhouettes";
 
 export const metadata: Metadata = {
-  title: "Les looks · Le vestiaire",
+  title: "Les looks · Petit cintre",
   description: "Tous les looks, à filtrer par style, événement, budget, couleur et matière.",
 };
 

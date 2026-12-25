@@ -11,7 +11,7 @@ import { getSavedStyle } from "@/lib/user-style";
 import { getWardrobe } from "@/lib/wardrobe-store";
 
 export const metadata: Metadata = {
-  title: "Ta tenue du jour · Le vestiaire",
+  title: "Ta tenue du jour · Petit cintre",
   description: "Une idée de tenue chaque jour, selon le temps qu'il fait et les vêtements que tu as déjà.",
 };
 

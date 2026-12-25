@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PhotoLookEditor } from "@/components/create/PhotoLookEditor";
 import { CreateGate } from "@/components/create/CreateGate";
 
-export const metadata: Metadata = { title: "Créer un look · Le vestiaire" };
+export const metadata: Metadata = { title: "Créer un look · Petit cintre" };
 
 export default function Page() {
   return (
